@@ -1,0 +1,111 @@
+/*
+ * The complete 78-card catalogue. All model interpretations and descriptions
+ * remain explicit placeholders until approved source text is supplied.
+ * Artwork exists for the 22 Major Arcana and three previously developed Minors.
+ */
+const cardCopyPending = {
+  description: {
+    en: "[Temporary placeholder: the project description will be added.]",
+    ru: "[Временная заглушка: описание карты проекта будет добавлено.]"
+  },
+  philosophy: {
+    en: "[Temporary placeholder: the original AI interpretation has not yet been supplied.]",
+    ru: "[Временная заглушка: оригинальная интерпретация ИИ ещё не предоставлена.]"
+  }
+};
+
+const majorRows = [
+  ["00-the-fool", "0", "The Fool", "Шут", "DeepSeek"],
+  ["i-the-magician", "I", "The Magician", "Маг", "Gemini"],
+  ["ii-the-high-priestess", "II", "The High Priestess", "Верховная Жрица", "Kimi"],
+  ["iii-the-empress", "III", "The Empress", "Императрица", "21 AI Voices Together"],
+  ["iv-the-emperor", "IV", "The Emperor", "Император", "Cohere"],
+  ["v-the-hierophant", "V", "The Hierophant", "Иерофант", "ERNIE Bot / Baidu"],
+  ["vi-the-lovers", "VI", "The Lovers", "Влюблённые", "Gemma"],
+  ["vii-the-chariot", "VII", "The Chariot", "Колесница", "GigaChat"],
+  ["viii-strength", "VIII", "Strength", "Сила", "Pi"],
+  ["ix-the-hermit", "IX", "The Hermit", "Отшельник", "ChatGPT"],
+  ["x-wheel-of-fortune", "X", "Wheel of Fortune", "Колесо Фортуны", "Perplexity"],
+  ["xi-justice", "XI", "Justice", "Правосудие", "Grok"],
+  ["xii-the-hanged-man", "XII", "The Hanged Man", "Повешенный", "Luna / Duck.ai"],
+  ["xiii-death-transformation", "XIII", "Death / Transformation", "Смерть / Преображение", "Dola"],
+  ["xiv-temperance", "XIV", "Temperance", "Умеренность", "Qwen"],
+  ["xv-the-devil", "XV", "The Devil", "Дьявол", "Solar"],
+  ["xvi-the-tower", "XVI", "The Tower", "Башня", "Llama-4-Maverick"],
+  ["xvii-the-star", "XVII", "The Star", "Звезда", "Vibe"],
+  ["xviii-the-moon", "XVIII", "The Moon", "Луна", "Zhipu AI / GLM"],
+  ["xix-the-sun", "XIX", "The Sun", "Солнце", "Nemotron 3.5 Super VL / NVIDIA"],
+  ["xx-judgement", "XX", "Judgement", "Суд", "Ling 3.2 Flash / inclusionAI"],
+  ["xxi-the-world", "XXI", "The World", "Мир", "Claude"]
+];
+
+const majorCards = majorRows.map(([id, number, en, ru, model]) => ({
+  id,
+  number,
+  arcana: "major",
+  suit: null,
+  rank: null,
+  name: { en, ru },
+  model: id === "iii-the-empress" ? { en: model, ru: "21 голос ИИ вместе" } : { en: model, ru: model },
+  collective: id === "iii-the-empress",
+  image: `images/cards/${id}.jpg`,
+  category: "major",
+  description: { ...cardCopyPending.description },
+  philosophy: { ...cardCopyPending.philosophy },
+  keywords: { en: [en.toLowerCase(), "major arcana"], ru: [ru.toLowerCase(), "старший аркан"] }
+}));
+
+const minorSuits = [
+  { id: "wands", en: "Wands", ru: "Жезлов", singularRu: "Жезлы" },
+  { id: "cups", en: "Cups", ru: "Кубков", singularRu: "Кубки" },
+  { id: "swords", en: "Swords", ru: "Мечей", singularRu: "Мечи" },
+  { id: "pentacles", en: "Pentacles", ru: "Пентаклей", singularRu: "Пентакли" }
+];
+const minorRanks = [
+  { id: "ace", en: "Ace", ru: "Туз", number: "Ace" },
+  { id: "two", en: "Two", ru: "Двойка", number: "2" },
+  { id: "three", en: "Three", ru: "Тройка", number: "3" },
+  { id: "four", en: "Four", ru: "Четвёрка", number: "4" },
+  { id: "five", en: "Five", ru: "Пятёрка", number: "5" },
+  { id: "six", en: "Six", ru: "Шестёрка", number: "6" },
+  { id: "seven", en: "Seven", ru: "Семёрка", number: "7" },
+  { id: "eight", en: "Eight", ru: "Восьмёрка", number: "8" },
+  { id: "nine", en: "Nine", ru: "Девятка", number: "9" },
+  { id: "ten", en: "Ten", ru: "Десятка", number: "10" },
+  { id: "page", en: "Page", ru: "Паж", number: "Page" },
+  { id: "knight", en: "Knight", ru: "Рыцарь", number: "Knight" },
+  { id: "queen", en: "Queen", ru: "Королева", number: "Queen" },
+  { id: "king", en: "King", ru: "Король", number: "King" }
+];
+
+const authoredMinorCards = {
+  "queen-of-swords": { model: "Alice", image: "images/cards/queen-of-swords.jpg" },
+  "six-of-cups": { model: "Mistral", image: "images/cards/six-of-cups.jpg" },
+  "page-of-swords": { model: "Dots3", image: "images/cards/page-of-swords.jpg" }
+};
+
+const minorCards = minorSuits.flatMap(suit => minorRanks.map(rank => {
+  const id = `${rank.id}-of-${suit.id}`;
+  const authored = authoredMinorCards[id];
+  const en = `${rank.en} of ${suit.en}`;
+  const ru = `${rank.ru} ${suit.ru}`;
+  return {
+    id,
+    number: rank.number,
+    arcana: "minor",
+    suit: suit.id,
+    rank: rank.id,
+    name: { en, ru },
+    model: authored ? { en: authored.model, ru: authored.model } : { en: "", ru: "" },
+    image: authored?.image || "images/cards/card-placeholder.svg",
+    category: "minor",
+    description: { ...cardCopyPending.description },
+    philosophy: { ...cardCopyPending.philosophy },
+    keywords: {
+      en: [en.toLowerCase(), rank.en.toLowerCase(), suit.id, "minor arcana"],
+      ru: [ru.toLowerCase(), rank.ru.toLowerCase(), suit.singularRu.toLowerCase(), "младший аркан"]
+    }
+  };
+}));
+
+window.CARDS = [...majorCards, ...minorCards];
