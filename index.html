@@ -340,7 +340,7 @@
     const textureLoader=new THREE.TextureLoader();
     function texture(path){return new Promise(resolve=>{textureLoader.load(path,tx=>{tx.colorSpace=THREE.SRGBColorSpace;resolve(tx)},undefined,()=>resolve(null))})}
     function clearFront(mesh){const surface=mesh?.userData.frontSurface;if(!surface)return;const material=surface.material;if(material&&material!==blankFrontMaterial){material.map?.dispose();material.dispose()}surface.material=blankFrontMaterial}
-    function cardHomeQuaternion(angle){return new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),angle).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2))}
+    function cardHomeQuaternion(angle){return new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),angle).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI))}
     function roundedCardShape(){
       const w=CARD.width,h=CARD.height,r=.075,s=new THREE.Shape();
       s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);
