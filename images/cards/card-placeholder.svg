@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1200" viewBox="0 0 700 1200">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f3eee6"/><stop offset="1" stop-color="#e8e0d4"/></linearGradient>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="8" r=".8" fill="#9c8b72" opacity=".15"/><circle cx="18" cy="19" r=".6" fill="#82755f" opacity=".14"/></pattern>
+  </defs>
+  <rect width="700" height="1200" fill="url(#paper)"/><rect width="700" height="1200" fill="url(#grain)"/>
+  <rect x="28" y="28" width="644" height="1144" rx="8" fill="none" stroke="#aa956e" stroke-width="2"/><rect x="43" y="43" width="614" height="1114" rx="5" fill="none" stroke="#aa956e" opacity=".48"/>
+  <circle cx="350" cy="472" r="153" fill="none" stroke="#c2b49b" stroke-width="2"/><circle cx="350" cy="472" r="122" fill="none" stroke="#c2b49b" opacity=".7"/>
+  <path d="M350 337 383 439l108 1-87 63 33 103-87-63-87 63 33-103-87-63 108-1z" fill="none" stroke="#a88b58" stroke-width="3"/><circle cx="350" cy="472" r="13" fill="#a88b58"/>
+  <text x="350" y="760" text-anchor="middle" fill="#746b5d" font-family="Georgia,serif" font-size="33" letter-spacing="3">АРТКАРТА В РАБОТЕ</text>
+  <text x="350" y="814" text-anchor="middle" fill="#82796d" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">ОРИГИНАЛЬНЫЙ МАКЕТ БУДЕТ ДОБАВЛЕН</text>
+  <text x="350" y="846" text-anchor="middle" fill="#82796d" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">ARTWORK PLACEHOLDER</text>
+  <circle cx="350" cy="1040" r="4" fill="#a88b58"/>
+</svg>
