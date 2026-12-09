@@ -341,8 +341,9 @@
 
 .hero-copy h1{
   animation-name:hero-title-reveal;
-  animation-duration:4.5s;
-  animation-timing-function:ease-in-out;
+  animation-duration:2.2s;
+  animation-timing-function:cubic-bezier(.16,1,.3,1);
+  animation-delay:.5s;
 }
 
 .hero-copy .hero-subtitle{animation-delay:1.8s}
@@ -650,7 +651,7 @@ if(currentCard){
 if(hit)openCard(hit.userData.card);
 });host.addEventListener('keydown',ev=>{if(!sceneCards.length)return;if(ev.key==='ArrowRight'||ev.key==='ArrowDown'){ev.preventDefault();keyboardIndex=(keyboardIndex+1)%sceneCards.length;hovered=sceneCards[keyboardIndex];sceneCards.forEach(m=>m.userData.hover=m===hovered);startRender()}else if(ev.key==='ArrowLeft'||ev.key==='ArrowUp'){ev.preventDefault();keyboardIndex=(keyboardIndex-1+sceneCards.length)%sceneCards.length;hovered=sceneCards[keyboardIndex];sceneCards.forEach(m=>m.userData.hover=m===hovered);startRender()}else if((ev.key==='Enter'||ev.key===' ')&&hovered){ev.preventDefault();openCard(hovered.userData.card)}})}
     function focusCard(c){if(!sceneReady||!selectedMesh)return;const mesh=selectedMesh;faceBack=false;backSide=false;mesh.userData.focus=true;mesh.userData.returning=false;mesh.userData.userRot=0;loadFrontMaterial(mesh,c);sceneCards.forEach(m=>{if(m!==mesh){clearFront(m);m.userData.backSurface.material=m.userData.drawn?dimBackMaterial:backMaterial}});startRender()}
-    async function loadFrontMaterial(mesh,c){const tx=await texture(c.image);if(!tx||!mesh.parent){tx?.dispose();return}clearFront(mesh);const front=new THREE.MeshStandardMaterial({map:tx,roughness:.56,metalness:.02,side:THREE.FrontSide});mesh.userData.frontSurface.material=front;mesh.userData.frontTexture=tx;mesh.userData.frontMaterial=front;startRender();scheduleDetailRender()}
+    async function loadFrontMaterial(mesh,c){const tx=await texture(c.image);if(!tx||!mesh.parent){tx?.dispose();return}clearFront(mesh);const front=new THREE.MeshBasicMaterial({map:tx,side:THREE.FrontSide});mesh.userData.frontSurface.material=front;mesh.userData.frontTexture=tx;mesh.userData.frontMaterial=front;startRender();scheduleDetailRender()}
     function restoreCards(){if(!sceneReady)return;selectedMesh=null;currentCard=null;setDeckActionButtons(false);renderSpread();updateUrl(null);layoutFan([...fanOrder],true);updateDeckState()}
     $('#returnBtn').addEventListener('click',()=>{if(sceneReady&&currentCard&&selectedMesh){selectedMesh.userData.returning=true;startRender();setTimeout(restoreCards,reduced?1:720)}else restoreCards()});
     let detailAssets=null;
