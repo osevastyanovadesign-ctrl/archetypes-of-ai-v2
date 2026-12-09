@@ -282,8 +282,8 @@
   transition:transform .7s var(--ease),filter .35s ease!important;
 }
 .hero-card.one{z-index:2}
-.hero-card.two{z-index:3}
-.hero-card.three{z-index:1}
+.hero-card.two{z-index:1}
+.hero-card.three{z-index:3}
 .hero-card img{
   transition:transform .35s ease,filter .35s ease!important;
 }
@@ -536,7 +536,7 @@ else if('IntersectionObserver'in window){
       const art=$('.hero-art');
       if(!art||art.dataset.shuffleReady)return;
       art.dataset.shuffleReady='true';
-      const positions=['two','one','three'];
+      const positions=['three','one','two'];
       art.addEventListener('click',ev=>{
         const clicked=ev.target.closest('.hero-card');
         if(!clicked)return;
