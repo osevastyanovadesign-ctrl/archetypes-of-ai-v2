@@ -164,7 +164,7 @@
 .curtain-title{
   font:500 clamp(58px,8vw,108px)/1.12 'Cormorant Garamond',serif;
   letter-spacing:.075em;
-  text-shadow:0 2px 3px rgba(112,78,28,.22), 2px 3px 5px rgba(70,50,20,.12);
+  filter:drop-shadow(1px 1px 0 #9c7538) drop-shadow(2px 2px 0 #765321);
   text-transform:uppercase;
   margin:0 0 32px;
   color:#c5a15b;
@@ -188,22 +188,22 @@
 }
 @keyframes curtain-text-seq{
   0%{opacity:0;transform:translateY(8px)}
-  36%{opacity:1;transform:translateY(0)}
-  68%{opacity:1;transform:translateY(0)}
+  20%{opacity:1;transform:translateY(0)}
+  82%{opacity:1;transform:translateY(0)}
   100%{opacity:0;transform:translateY(-3px)}
 }
 @keyframes curtain-veil-seq{
-  0%,68%{opacity:1}
+  0%,82%{opacity:1}
   100%{opacity:0;visibility:hidden;pointer-events:none}
 }
 .deck-section.curtain-playing .curtain-copy{
-  animation:curtain-text-seq 5s ease-in-out forwards;
+  animation:curtain-text-seq 7s ease-in-out forwards;
 }
 .deck-section.curtain-playing .curtain-title{
 animation:title-gold-shimmer 3s ease-in-out .2s both;
 }
 .deck-section.curtain-playing .deck-curtain{
-  animation:curtain-veil-seq 5s ease-in-out forwards;
+  animation:curtain-veil-seq 7s ease-in-out forwards;
 }
     @media(max-width:680px){.deck-section{padding:42px 0 48px}}
 
