@@ -276,6 +276,20 @@
 @media(prefers-reduced-motion:reduce){.deck-curtain{display:none}}
     html.lang-en-pending body{visibility:hidden}
   .canvas-scroll{overflow:visible!important}
+    /* Интерактивная перестановка карт в Hero */
+.hero-card{
+  cursor:pointer;
+  transition:transform .7s var(--ease),filter .35s ease!important;
+}
+.hero-card.one{z-index:2}
+.hero-card.two{z-index:3}
+.hero-card.three{z-index:1}
+.hero-card img{
+  transition:transform .35s ease,filter .35s ease!important;
+}
+.hero-card:hover img{
+  transform:translateY(-5px) scale(1.025);
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
