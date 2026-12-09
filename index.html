@@ -52,6 +52,28 @@
     .curtain-subtitle{font:500 10px var(--sans);letter-spacing:.2em;color:#8f7955;text-transform:uppercase;margin:0 0 20px}
     .curtain-intro{max-width:620px;color:#625d56;font:400 clamp(14px,1.5vw,17px)/1.65 var(--sans);margin:0 0 25px}
     .curtain-intro p{margin:0 0 8px}
+    .curtain-skip{
+  display:inline-block;
+  margin-top:28px;
+  padding:0 0 6px;
+  border:0;
+  border-bottom:1px solid #b7ad9c;
+  background:transparent;
+  color:#746d62;
+  font:500 10px var(--sans);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:color .25s,border-color .25s;
+}
+.curtain-skip:hover{
+  color:#a88953;
+  border-color:#a88953;
+}
+.curtain-skip:focus-visible{
+  outline:1px solid #a88953;
+  outline-offset:5px;
+}
     .deck-curtain .deck-modes{margin:0;pointer-events:auto}
     @keyframes curtain-sweep{0%{transform:translateX(0);filter:blur(0);opacity:1}55%{filter:blur(1px);opacity:1}82%{filter:blur(5px);opacity:.93}100%{transform:translateX(-101%);filter:blur(13px);opacity:.62}}
     @media(prefers-reduced-motion:reduce){.deck-curtain{display:none}}
@@ -187,23 +209,47 @@
   to{background-position:0 0}
 }
 @keyframes curtain-text-seq{
-  0%{opacity:0;transform:translateY(8px)}
-  20%{opacity:1;transform:translateY(0)}
-  82%{opacity:1;transform:translateY(0)}
-  100%{opacity:0;transform:translateY(-3px)}
+  0%{
+    opacity:0;
+    filter:blur(8px);
+    transform:translateY(8px);
+  }
+  14%{
+    opacity:1;
+    filter:blur(0);
+    transform:translateY(0);
+  }
+  64%{
+    opacity:1;
+    filter:blur(0);
+    transform:translateY(0);
+  }
+  100%{
+    opacity:0;
+    filter:blur(16px);
+    transform:translateY(-2px);
+  }
 }
 @keyframes curtain-veil-seq{
-  0%,82%{opacity:1}
-  100%{opacity:0;visibility:hidden;pointer-events:none}
+  0%,62%{
+    opacity:1;
+    filter:blur(0);
+  }
+  100%{
+    opacity:0;
+    filter:blur(18px);
+    visibility:hidden;
+    pointer-events:none;
+  }
 }
 .deck-section.curtain-playing .curtain-copy{
-  animation:curtain-text-seq 3s ease-in-out forwards;
+  animation:curtain-text-seq 5s ease-in-out forwards;
 }
 .deck-section.curtain-playing .curtain-title{
-animation:title-gold-shimmer 3s ease-in-out .2s both;
+  animation:title-gold-shimmer 3s ease-in-out .2s both;
 }
 .deck-section.curtain-playing .deck-curtain{
-  animation:curtain-veil-seq 3s ease-in-out forwards;
+  animation:curtain-veil-seq 5s ease-in-out forwards;
 }
     @media(max-width:680px){
   .deck-section{padding:42px 0 48px}
