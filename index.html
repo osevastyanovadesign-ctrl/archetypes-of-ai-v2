@@ -162,8 +162,9 @@
   margin-bottom:30px;
 }
 .curtain-title{
-  font:500 clamp(52px,7.5vw,100px)/1.12 'Cormorant Garamond',serif;
+  font:500 clamp(58px,8vw,108px)/1.12 'Cormorant Garamond',serif;
   letter-spacing:.075em;
+  text-shadow:0 2px 3px rgba(112,78,28,.22), 2px 3px 5px rgba(70,50,20,.12);
   text-transform:uppercase;
   margin:0 0 32px;
   color:#c5a15b;
@@ -199,13 +200,20 @@
   animation:curtain-text-seq 5s ease-in-out forwards;
 }
 .deck-section.curtain-playing .curtain-title{
-  animation:title-gold-shimmer 2.2s ease-out .2s both;
+animation:title-gold-shimmer 3s ease-in-out .2s both;
 }
 .deck-section.curtain-playing .deck-curtain{
   animation:curtain-veil-seq 5s ease-in-out forwards;
 }
     @media(max-width:680px){.deck-section{padding:42px 0 48px}}
-    @media(prefers-reduced-motion:reduce){.deck-curtain{display:none}}
+
+@media(max-width:680px){
+  .curtain-title{
+    font-size:clamp(58px,16vw,86px);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){.deck-curtain{display:none}}
     html.lang-en-pending body{visibility:hidden}
   .canvas-scroll{overflow:visible!important}
   </style>
