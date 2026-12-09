@@ -186,22 +186,22 @@
 }
 @keyframes curtain-text-seq{
   0%{opacity:0;transform:translateY(8px)}
-  12%{opacity:1;transform:translateY(0)}
-  82%{opacity:1;transform:translateY(0)}
+  36%{opacity:1;transform:translateY(0)}
+  79%{opacity:1;transform:translateY(0)}
   100%{opacity:0;transform:translateY(-3px)}
 }
 @keyframes curtain-veil-seq{
-  0%,58%{opacity:1}
+  0%,79%{opacity:1}
   100%{opacity:0;visibility:hidden;pointer-events:none}
 }
 .deck-section.curtain-playing .curtain-copy{
-  animation:curtain-text-seq 3s ease-in-out forwards;
+  animation:curtain-text-seq 7s ease-in-out forwards;
 }
 .deck-section.curtain-playing .curtain-title{
   animation:title-gold-shimmer 2.2s ease-out .2s both;
 }
 .deck-section.curtain-playing .deck-curtain{
-  animation:curtain-veil-seq 3s ease-in-out forwards;
+  animation:curtain-veil-seq 7s ease-in-out forwards;
 }
     @media(max-width:680px){.deck-section{padding:42px 0 48px}}
     @media(prefers-reduced-motion:reduce){.deck-curtain{display:none}}
@@ -289,7 +289,7 @@
         started=true;
         deckSection.classList.add('curtain-playing');
         curtain.addEventListener('animationend',e=>{if(e.target===curtain&&e.animationName==='curtain-veil-seq')cleanup()},{once:true});
-        setTimeout(cleanup,3400);
+        setTimeout(cleanup,7400);
       };
       window.archetypesDeckReady=()=>{ready=true;begin()};
       if(matchMedia('(prefers-reduced-motion: reduce)').matches)cleanup();
