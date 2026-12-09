@@ -283,8 +283,16 @@
 }
 .hero-card.one{z-index:2}
 .hero-card.two{z-index:1}
-.hero-card.three{z-index:3}
-.hero-card img{
+.hero-card.three{
+  z-index:3;
+  transform:translate(5px,20px) rotate(1deg) scale(1.07);
+}
+
+@media(max-width:680px){
+  .hero-card.three{
+    transform:translate(0,17px) rotate(1deg) scale(1.07);
+  }
+}
   transition:transform .35s ease,filter .35s ease!important;
 }
 .hero-card:hover img{
