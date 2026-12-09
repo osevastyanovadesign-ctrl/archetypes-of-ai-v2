@@ -336,21 +336,27 @@
       if(matchMedia('(prefers-reduced-motion: reduce)').matches)revealHero();
       else Promise.race([Promise.all([decodeHero,fontsReady]),new Promise(res=>setTimeout(res,650))]).then(revealHero);
       if(!deckSection||!curtain)return;
-      let visited=false,ready=false,started=false;
-      const cleanup=()=>{curtain.remove();window.archetypesDeckReady=null};
-      const begin=()=>{
-        if(!visited||!ready||started)return;
-        started=true;
-        deckSection.classList.add('curtain-playing');
-        curtain.addEventListener('animationend',e=>{if(e.target===curtain&&e.animationName==='curtain-veil-seq')cleanup()},{once:true});
-        setTimeout(cleanup,7400);
-      };
-      window.archetypesDeckReady=()=>{ready=true;begin()};
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches)cleanup();
-      else if('IntersectionObserver'in window){
-        const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){visited=true;begin();observer.disconnect()}},{threshold:.12});
-        observer.observe(deckSection);
-      }else{visited=true;begin()}
+      let visited=false,ready=false,started=false,finished=false;
+const cleanup=()=>{
+  if(finished)return;
+  finished=true;
+  curtain.remove();
+  window.archetypesDeckReady=null;
+};
+document.querySelector('#curtainSkip')?.addEventListener('click',cleanup);
+const begin=()=>{
+  if(finished||!visited||!ready||started)return;
+  started=true;
+  deckSection.classList.add('curtain-playing');
+  curtain.addEventListener('animationend',e=>{if(e.target===curtain&&e.animationName==='curtain-veil-seq')cleanup()},{once:true});
+  setTimeout(cleanup,7400);
+};
+window.archetypesDeckReady=()=>{ready=true;begin()};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)cleanup();
+else if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){visited=true;begin();observer.disconnect()}},{threshold:.12});
+  observer.observe(deckSection);
+}else{visited=true;begin()}
     })();
   </script>
   <script type="module">
