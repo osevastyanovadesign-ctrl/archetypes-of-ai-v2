@@ -657,12 +657,9 @@ else if('IntersectionObserver'in window){
       const loop=()=>{
         raf=0;if(!sceneReady)return;
         const tm=performance.now();
-        pointerParallax.x+=(pointerParallax.tx-pointerParallax.x)*.08;
-        pointerParallax.y+=(pointerParallax.ty-pointerParallax.y)*.08;
         camera.position.copy(baseCameraPosition);
-        liveLookAt.set(baseLookAt.x+pointerParallax.x*.22,baseLookAt.y,baseLookAt.z+pointerParallax.y*.22);
-        camera.up.set(0,0,-1);camera.lookAt(liveLookAt);
-        let moving=Math.abs(pointerParallax.tx-pointerParallax.x)+Math.abs(pointerParallax.ty-pointerParallax.y)>.003;
+camera.up.set(0,0,-1);camera.lookAt(baseLookAt);
+let moving=false;
         const tanHalfFov=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
         const inRowReveal=(spreadPhase==='revealing'||spreadPhase==='done')&&pickedCards.length>0;
         const rowCount=pickedCards.length;
@@ -785,7 +782,7 @@ else if('IntersectionObserver'in window){
     }
     $('#shuffleBtn').addEventListener('click',()=>{if(!sceneReady){toast(t('threeDUnavailable'));return}if(spreadPhase==='picking'||spreadPhase==='revealing')return;resetCurrentSpread({keepMode:true});const order=shuffleArray([...fanOrder]);layoutFan(order,true);toast(t('shuffleDone'))});
     function raycastCard(ev){const rect=renderer.domElement.getBoundingClientRect(),x=((ev.clientX-rect.left)/rect.width)*2-1,y=-((ev.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(new THREE.Vector2(x,y),camera);return raycaster.intersectObjects(sceneCards,true)[0]?.object?.userData.cardParent||null}
-    let hovered=null,keyboardIndex=0;rendererEventSetup();function rendererEventSetup(){const host=$('#canvasScroll');host.addEventListener('pointermove',ev=>{if(!sceneReady)return;const rect=host.getBoundingClientRect();pointerParallax.tx=((ev.clientX-rect.left)/Math.max(1,rect.width)-.5)*2;pointerParallax.ty=((ev.clientY-rect.top)/Math.max(1,rect.height)-.5)*2;const hit=raycastCard(ev);if(hovered&&hovered!==hit)hovered.userData.hover=false;hovered=hit;if(hit)hit.userData.hover=true;startRender()});host.addEventListener('pointerleave',()=>{pointerParallax.tx=0;pointerParallax.ty=0;if(hovered)hovered.userData.hover=false;hovered=null;startRender()});$('#deck').addEventListener('click',ev=>{
+    let hovered=null,keyboardIndex=0;rendererEventSetup();function rendererEventSetup(){const host=$('#canvasScroll');host.addEventListener('pointermove',ev=>{if(!sceneReady)return;const rect=host.getBoundingClientRect();const hit=raycastCard(ev);if(hovered&&hovered!==hit)hovered.userData.hover=false;hovered=hit;if(hit)hit.userData.hover=true;startRender()});host.addEventListener('pointerleave',()=>{if(hovered)hovered.userData.hover=false;hovered=null;startRender()});$('#deck').addEventListener('click',ev=>{
   if(ev.target.closest('button,a,input,select,textarea,.result-shell,.deck-head,.deck-modes,.deck-controls'))return;
   if(!sceneReady)return;
   if(spreadPhase==='revealing')return;
