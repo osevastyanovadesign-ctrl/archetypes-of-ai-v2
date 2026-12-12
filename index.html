@@ -407,6 +407,42 @@
     transform:none;
   }
 }
+  
+/* Результат расклада поверх стола */
+.deck-bottom{position:relative}
+
+.spread-results.open{
+  position:absolute;
+  z-index:12;
+  left:50%;
+  top:calc(-1 * clamp(300px, 42vh, 480px));
+  width:min(1000px,90%);
+  margin:0;
+  translate:-50% 0;
+  scale:.9;
+  transform-origin:top center;
+}
+
+.spread-results.open .result-shell{
+  padding:18px 22px;
+  background:rgba(250,248,245,.94);
+  backdrop-filter:blur(10px);
+}
+
+.spread-results.open .result-grid{gap:16px}
+.spread-results.open .result-thumb{max-width:170px}
+
+@media(max-width:700px){
+  .spread-results.open{
+    top:calc(-1 * clamp(230px, 36vh, 340px));
+    width:calc(100% - 12px);
+    scale:.88;
+  }
+  .spread-results.open .result-shell{padding:14px 16px}
+  .spread-results.open .result-grid{gap:12px}
+  .spread-results.open .result-thumb{max-width:130px}
+}
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
