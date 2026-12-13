@@ -101,11 +101,11 @@ const authoredMinorCards = {
   "five-of-wands": { image: "images/cards/five-of-wands.jpg" },
   "six-of-wands": { image: "images/cards/six-of-wands.jpg" },
   "seven-of-wands": { image: "images/cards/seven-of-wands.jpg" },
-  "eight-of-wands": { image: "images/cards/eight-of-wands.jpg" },
+  "eight-of-wands": { image: "images/cards/eight-of-wand.jpg" },
   "nine-of-wands": { image: "images/cards/nine-of-wands.jpg" },
   "ten-of-wands": { image: "images/cards/ten-of-wands.jpg" },
   "page-of-wands": { image: "images/cards/page-of-wands.jpg" },
-  "knight-of-wands": { image: "images/cards/knight-of-wands.jpg" },
+  "knight-of-wands": { image: "images/cards/knight-of-wand.jpg" },
   "queen-of-wands": { image: "images/cards/queen-of-wands.jpg" },
   "king-of-wands": { image: "images/cards/king-of-wands.jpg" }
 };
