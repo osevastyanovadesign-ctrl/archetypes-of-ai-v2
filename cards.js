@@ -92,8 +92,22 @@ const authoredMinorCards = {
   "eight-of-swords": { image: "images/cards/eight-of-swords.jpg" },
   "nine-of-swords": { image: "images/cards/nine-of-swords.jpg" },
   "ten-of-swords": { image: "images/cards/ten-of-swords.jpg" },
-  "knight-of-swords": { image: "images/cards/knight-of-swords.jpg" },
-  "king-of-swords": { image: "images/cards/king-of-swords.jpg" }
+   "knight-of-swords": { image: "images/cards/knight-of-swords.jpg" },
+  "king-of-swords": { image: "images/cards/king-of-swords.jpg" },
+  "ace-of-wands": { image: "images/cards/ace-of-wands.jpg" },
+  "two-of-wands": { image: "images/cards/two-of-wands.jpg" },
+  "three-of-wands": { image: "images/cards/three-of-wands.jpg" },
+  "four-of-wands": { image: "images/cards/four-of-wands.jpg" },
+  "five-of-wands": { image: "images/cards/five-of-wands.jpg" },
+  "six-of-wands": { image: "images/cards/six-of-wands.jpg" },
+  "seven-of-wands": { image: "images/cards/seven-of-wands.jpg" },
+  "eight-of-wands": { image: "images/cards/eight-of-wands.jpg" },
+  "nine-of-wands": { image: "images/cards/nine-of-wands.jpg" },
+  "ten-of-wands": { image: "images/cards/ten-of-wands.jpg" },
+  "page-of-wands": { image: "images/cards/page-of-wands.jpg" },
+  "knight-of-wands": { image: "images/cards/knight-of-wands.jpg" },
+  "queen-of-wands": { image: "images/cards/queen-of-wands.jpg" },
+  "king-of-wands": { image: "images/cards/king-of-wands.jpg" }
 };
 
 const minorCards = minorSuits.flatMap(suit => minorRanks.map(rank => {
