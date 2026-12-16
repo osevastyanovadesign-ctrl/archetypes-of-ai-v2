@@ -408,6 +408,7 @@
   }
 }
     
+
 /* =====================================
    THE ARCHETYPES OF AI — NEW PALETTE
    ===================================== */
@@ -426,37 +427,48 @@
 
 /* ТЁМНЫЙ СТОЛ КОЛОДЫ */
 .deck-section {
-  background-color: #191A1D;
-  background-image:
-    radial-gradient(
-      ellipse at 48% 45%,
-      #292A2D 0%,
-      #1D1E20 62%,
-      #151618 100%
-    );
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #151820;
 }
 
-/* Переходы по краям — сохраняем прежнюю геометрию */
+/* Плавный переход от светлого Hero к тёмному столу */
 .deck-section:before {
-  background:
-    linear-gradient(
-      to bottom,
-      #F4EFE6 0%,
-      rgba(244,239,230,.75) 5%,
-      transparent 23%,
-      transparent 77%,
-      rgba(189,180,167,.75) 95%,
-      #BDB4A7 100%
-    ),
-    linear-gradient(
-      to right,
-      #F4EFE6 0%,
-      rgba(244,239,230,.75) 5%,
-      transparent 19%,
-      transparent 81%,
-      rgba(244,239,230,.75) 95%,
-      #F4EFE6 100%
-    );
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #F4EFE6 0%,
+    rgba(244, 239, 230, .72) 25%,
+    rgba(244, 239, 230, .28) 60%,
+    transparent 100%
+  );
+}
+
+/* Плавный переход от стола к галерее */
+.deck-section:after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(189, 180, 167, .28) 45%,
+    rgba(189, 180, 167, .72) 75%,
+    #BDB4A7 100%
+  );
 }
 
 /* Текст на тёмном фоне */
@@ -478,12 +490,12 @@
 }
 
 .deck-bottom {
-  border-color: rgba(220,210,195,.22);
+  border-color: rgba(220, 210, 195, .22);
 }
 
 .draw-meter {
   color: #D8CDBD;
-  border-color: rgba(220,210,195,.28);
+  border-color: rgba(220, 210, 195, .28);
 }
 
 /* Переключатели режимов */
@@ -502,17 +514,22 @@
 /* Вторичные кнопки на тёмном столе */
 .deck-controls .button.secondary {
   color: #F4EFE6;
-  border-color: rgba(220,210,195,.45);
+  border-color: rgba(220, 210, 195, .45);
   background: transparent;
 }
 
 .deck-controls .button.secondary:hover {
-  background: rgba(244,239,230,.10);
+  background: rgba(244, 239, 230, .10);
 }
 
 /* ГАЛЕРЕЯ — тёплый музейный фон */
 .gallery-section {
-  background: #BDB4A7;
+  background: linear-gradient(
+    to bottom,
+    #BDB4A7 0%,
+    #BDB4A7 calc(100% - 150px),
+    #F4EFE6 100%
+  );
 }
 
 /* Светлые нижние разделы */
@@ -522,6 +539,7 @@
 footer {
   background: #F4EFE6;
 }
+
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
