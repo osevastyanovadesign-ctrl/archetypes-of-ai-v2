@@ -79,6 +79,13 @@ const minorRanks = [
 ];
 
 const authoredMinorCards = {
+  "ace-of-cups": { image: "images/cards/ace-of-cups.jpg" },
+  "two-of-cups": { image: "images/cards/two-of-cups.jpg" },
+  "three-of-cups": { image: "images/cards/three-of-cups.jpg" },
+  "four-of-cups": { image: "images/cards/four-of-cups.jpg" },
+  "five-of-cups": { image: "images/cards/five-of-cups.jpg" },
+  "seven-of-cups": { image: "images/cards/seven-of-cups.jpg" },
+  "eight-of-cups": { image: "images/cards/eight-of-cups.jpg" },
   "queen-of-swords": { model: "Alice", image: "images/cards/queen-of-swords.jpg" },
   "six-of-cups": { model: "Mistral", image: "images/cards/six-of-cups.jpg" },
   "page-of-swords": { model: "Dots3", image: "images/cards/page-of-swords.jpg" },
@@ -92,7 +99,7 @@ const authoredMinorCards = {
   "eight-of-swords": { image: "images/cards/eight-of-swords.jpg" },
   "nine-of-swords": { image: "images/cards/nine-of-swords.jpg" },
   "ten-of-swords": { image: "images/cards/ten-of-swords.jpg" },
-   "knight-of-swords": { image: "images/cards/knight-of-swords.jpg" },
+  "knight-of-swords": { image: "images/cards/knight-of-swords.jpg" },
   "king-of-swords": { image: "images/cards/king-of-swords.jpg" },
   "ace-of-wands": { image: "images/cards/ace-of-wands.jpg" },
   "two-of-wands": { image: "images/cards/two-of-wands.jpg" },
