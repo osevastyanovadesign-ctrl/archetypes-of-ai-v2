@@ -407,6 +407,122 @@
     transform:none;
   }
 }
+    
+/* =====================================
+   THE ARCHETYPES OF AI — NEW PALETTE
+   ===================================== */
+
+/* Общая светлая бумага */
+:root {
+  --paper: #F4EFE6;
+  --line: #D8CDBD;
+  --sand: #D8CDBD;
+}
+
+/* Верхняя панель */
+.topbar {
+  background: rgba(244, 239, 230, .94);
+}
+
+/* ТЁМНЫЙ СТОЛ КОЛОДЫ */
+.deck-section {
+  background-color: #191A1D;
+  background-image:
+    radial-gradient(
+      ellipse at 48% 45%,
+      #292A2D 0%,
+      #1D1E20 62%,
+      #151618 100%
+    );
+}
+
+/* Переходы по краям — сохраняем прежнюю геометрию */
+.deck-section:before {
+  background:
+    linear-gradient(
+      to bottom,
+      #F4EFE6 0%,
+      rgba(244,239,230,.75) 5%,
+      transparent 23%,
+      transparent 77%,
+      rgba(189,180,167,.75) 95%,
+      #BDB4A7 100%
+    ),
+    linear-gradient(
+      to right,
+      #F4EFE6 0%,
+      rgba(244,239,230,.75) 5%,
+      transparent 19%,
+      transparent 81%,
+      rgba(244,239,230,.75) 95%,
+      #F4EFE6 100%
+    );
+}
+
+/* Текст на тёмном фоне */
+.deck-section .section-title {
+  color: #F4EFE6;
+}
+
+.deck-section .section-intro {
+  color: #C6BFB3;
+}
+
+.deck-section .eyebrow {
+  color: #C5A56C;
+}
+
+.deck-count,
+.deck-bottom .status-line {
+  color: #BDB4A7;
+}
+
+.deck-bottom {
+  border-color: rgba(220,210,195,.22);
+}
+
+.draw-meter {
+  color: #D8CDBD;
+  border-color: rgba(220,210,195,.28);
+}
+
+/* Переключатели режимов */
+.mode-button {
+  background: #252629;
+  border-color: #55504A;
+  color: #D8CDBD;
+}
+
+.mode-button.active {
+  background: #D8C29A;
+  border-color: #B99B64;
+  color: #282725;
+}
+
+/* Вторичные кнопки на тёмном столе */
+.deck-controls .button.secondary {
+  color: #F4EFE6;
+  border-color: rgba(220,210,195,.45);
+  background: transparent;
+}
+
+.deck-controls .button.secondary:hover {
+  background: rgba(244,239,230,.10);
+}
+
+/* ГАЛЕРЕЯ — тёплый музейный фон */
+.gallery-section {
+  background: #BDB4A7;
+}
+
+/* Светлые нижние разделы */
+.about-section,
+.editions,
+.personal,
+footer {
+  background: #F4EFE6;
+}
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
