@@ -265,40 +265,240 @@
     .modal-overlay.open{display:flex;animation:modalFadeIn .32s var(--ease-spring) both}
     @keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
 
-    .spread-modal{position:relative;z-index:2;width:min(1180px,100%);max-height:92vh;overflow-y:auto;overflow-x:hidden;border-radius:var(--radius-modal);background:var(--paper);border:1px solid var(--line);box-shadow:0 34px 96px rgba(40,39,37,.28);padding:clamp(18px,2.4vw,32px);scrollbar-width:thin}
-    .spread-modal-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1125}
-    .spread-modal-head{position:sticky;top:-1px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 46px 12px 0;margin-bottom:clamp(10px,1.5vw,18px);background:var(--paper)}
-    .spread-modal-eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
-    .spread-modal-help{font-size:11px;color:var(--muted)}
-    .modal-close-btn{position:sticky;float:right;top:0;z-index:8;width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease-spring),background-color .2s,border-color .2s}
-    .dialog-card .modal-close-btn{position:absolute;float:none;top:16px;right:16px}
-    .modal-close-btn:hover{transform:scale(1.06);background:#f3eee6;border-color:var(--gold)}
+    
+.spread-modal {
+  position: relative;
+  z-index: 2;
+  width: min(1280px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: var(--radius-modal);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 34px 96px rgba(40,39,37,.28);
+  padding: clamp(16px, 2vw, 26px);
+  scrollbar-width: thin;
+}
 
-    .spread-composition{position:relative;z-index:3;display:grid;margin:0 auto;width:100%;justify-content:center;align-items:start}
-    .spread-composition[data-count="1"]{grid-template-columns:clamp(190px,24vw,265px) minmax(0,clamp(300px,42vw,490px));gap:clamp(20px,3.5vw,42px);align-items:center}
-    .spread-composition[data-count="2"]{grid-template-columns:repeat(2,minmax(0,clamp(240px,34vw,370px)));gap:clamp(16px,2.5vw,28px)}
-    .spread-composition[data-count="3"]{grid-template-columns:repeat(3,minmax(0,clamp(205px,27vw,320px)));gap:clamp(14px,2vw,24px)}
+.spread-modal-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1125;
+}
 
-    .spread-slot{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;width:100%}
-    .spread-composition[data-count="1"] .spread-slot{display:contents}
-    .slot-3d-box{position:relative;width:100%;max-width:260px;aspect-ratio:9/16;border-radius:16px;cursor:grab;touch-action:none;outline:none;z-index:4;transition:transform .2s}
-    .spread-composition[data-count="1"] .slot-3d-box{max-width:clamp(180px,24vw,255px);justify-self:center}
-    .spread-composition[data-count="2"] .slot-3d-box{max-width:clamp(148px,16.5vw,190px)}
-    .spread-composition[data-count="3"] .slot-3d-box{max-width:clamp(134px,13.5vw,166px)}
-    .slot-3d-box.dragging{cursor:grabbing}
-    .slot-3d-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;opacity:0;pointer-events:none}
-    .slot-3d-box.no-webgl .slot-3d-fallback{opacity:1}
+.spread-modal-head {
+  position: sticky;
+  top: -1px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 46px 12px 0;
+  margin-bottom: 14px;
+  background: var(--paper);
+}
 
-    /* Individual Push-Up Windows anchored cleanly to each card's width & coordinates */
-    .pushup-card{width:100%;min-width:min(100%,var(--slot-card-w,210px));padding:18px 20px;border-radius:var(--radius-modal);background:var(--white);border:1px solid var(--line);box-shadow:0 18px 42px rgba(40,39,37,.09),0 2px 8px rgba(40,39,37,.04);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(28px) scale(.98);transition:opacity .55s var(--ease),transform .6s var(--ease-spring)}
-    .pushup-card.is-revealed{opacity:1;transform:translateY(0) scale(1)}
-    .pushup-meta{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;overflow-wrap:anywhere}
-    .pushup-title{margin:0;font:500 clamp(22px,2.2vw,30px)/1.06 var(--serif);color:var(--ink);overflow-wrap:anywhere}
-    .pushup-text{margin:2px 0 6px;font-size:13px;line-height:1.58;color:#54504a;overflow-wrap:anywhere;word-break:break-word}
-    .pushup-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:4px}
-    .pushup-actions .button{min-height:38px;padding:0 16px;font-size:9px}
-    .pushup-link{font-size:11px;color:var(--gold);border-bottom:1px solid rgba(168,137,83,.4);padding-bottom:2px;cursor:pointer;background:transparent;border-top:0;border-left:0;border-right:0}
-    .pushup-link:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.spread-modal-eyebrow {
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.spread-modal-help {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.modal-close-btn {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 8;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .2s var(--ease-spring), background-color .2s, border-color .2s;
+}
+
+.dialog-card .modal-close-btn {
+  position: absolute;
+  float: none;
+  top: 16px;
+  right: 16px;
+}
+
+.modal-close-btn:hover {
+  transform: scale(1.06);
+  background: #f3eee6;
+  border-color: var(--gold);
+}
+
+.spread-composition {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  margin: 0 auto;
+  width: 100%;
+  justify-content: center;
+  align-items: start;
+}
+
+.spread-composition[data-count="1"] {
+  grid-template-columns: clamp(210px, 25vw, 290px) minmax(0, clamp(280px, 42vw, 490px));
+  gap: clamp(22px, 3vw, 40px);
+  align-items: center;
+}
+
+.spread-composition[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 38px);
+}
+
+.spread-composition[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.spread-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.spread-composition[data-count="1"] .spread-slot {
+  display: contents;
+}
+
+.slot-3d-box {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 9/16;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  z-index: 4;
+  transition: transform .2s;
+}
+
+.spread-composition[data-count="1"] .slot-3d-box {
+  max-width: clamp(190px, 25vw, 270px);
+  justify-self: center;
+}
+
+.spread-composition[data-count="2"] .slot-3d-box {
+  max-width: 250px;
+}
+
+.spread-composition[data-count="3"] .slot-3d-box {
+  max-width: 230px;
+}
+
+.slot-3d-box.dragging {
+  cursor: grabbing;
+}
+
+.slot-3d-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-3d-box.no-webgl .slot-3d-fallback {
+  opacity: 1;
+}
+
+/* Compact text without separate panels */
+.pushup-card {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: 0;
+  transform: translateY(28px) scale(.98);
+  transition: opacity .55s var(--ease), transform .6s var(--ease-spring);
+}
+
+.pushup-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pushup-meta {
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pushup-title {
+  margin: 0;
+  font: 500 clamp(20px, 2vw, 26px)/1.08 var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.pushup-text {
+  margin: 2px 0 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #54504a;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pushup-question {
+  margin-top: 5px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(168,137,83,.25);
+}
+
+.pushup-question-label {
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.pushup-question p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--ink);
+}
 
     /* Rounded Threshold & Boosty Modals */
     .dialog-card{position:relative;width:min(490px,100%);padding:34px 32px 30px;border-radius:var(--radius-modal);background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 32px 84px rgba(40,39,37,.24);animation:dialogPop .38s var(--ease-spring) both}
@@ -390,8 +590,17 @@
       .spread-composition[data-count="2"],.spread-composition[data-count="3"]{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(250px,78vw,305px);justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:10px;gap:14px;padding:4px 10px 8px;scrollbar-width:none}
       .spread-composition[data-count="2"]::-webkit-scrollbar,.spread-composition[data-count="3"]::-webkit-scrollbar{display:none}
       .spread-composition[data-count="2"] .spread-slot,.spread-composition[data-count="3"] .spread-slot{scroll-snap-align:center}
-      .slot-3d-box,.spread-composition[data-count="1"] .slot-3d-box,.spread-composition[data-count="2"] .slot-3d-box,.spread-composition[data-count="3"] .slot-3d-box{max-width:clamp(132px,36vw,154px)}
-      .pushup-card{padding:14px 16px;gap:6px}
+      .slot-3d-box,
+.spread-composition[data-count="1"] .slot-3d-box,
+.spread-composition[data-count="2"] .slot-3d-box,
+.spread-composition[data-count="3"] .slot-3d-box {
+  max-width: clamp(180px, 58vw, 220px);
+}
+
+.pushup-card {
+  padding: 4px 2px 0;
+  gap: 6px;
+}
       .pushup-title{font-size:clamp(21px,5.5vw,25px)}
       .pushup-text{font-size:12.5px;line-height:1.5;margin:0 0 4px}
       .about-video-stage{aspect-ratio:4/3}
@@ -847,6 +1056,7 @@
         copied: 'Card link copied.',
         shareFailed: 'Copy the link from your browser address bar.',
         personalReadingLink: 'Order extended reading ↗',
+        cardQuestionLabel: 'A Question to Reflect On',
         thresholdEyebrow: 'Daily Spread Limit',
         thresholdTitle: 'Today’s 3 spreads are complete',
         thresholdText: 'Free daily spreads renew tomorrow. Browse mode remains open to inspect any card in 3D, or continue with a personal reading or edition on Boosty.',
@@ -977,6 +1187,7 @@ closeBtn: 'Close',
         copied: 'Ссылка на карту скопирована.',
         shareFailed: 'Скопируйте ссылку из адресной строки браузера.',
         personalReadingLink: 'Расширенный разбор ↗',
+        cardQuestionLabel: 'Вопрос для размышления',
         thresholdEyebrow: 'Дневной лимит раскладов',
         thresholdTitle: 'Три расклада на сегодня завершены',
         thresholdText: 'Новые бесплатные расклады откроются завтра. В режиме «Просмотр» вы по-прежнему можете свободно открывать и крутить любую карту колоды, а для углублённой работы доступен индивидуальный разбор или предзаказ колоды.',
@@ -1227,8 +1438,9 @@ function openReadingPage() {
     const val = (obj) => (obj && typeof obj === 'object' ? (obj[lang] ?? obj.en ?? '') : (obj ?? ''));
     const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const nameOf = (c) => val(c.name);
-    const subtitleOf = (c) => val(c.subtitle) || (c.arcana === 'major' ? `${t('filterMajor')} · ${c.number}` : `${c.suit || ''}`);
-    const descOf = (c) => val(c.description);
+const subtitleOf = (c) => val(c.subtitle) || (c.arcana === 'major' ? `${t('filterMajor')} · ${c.number}` : `${c.suit || ''}`);
+const descOf = (c) => val(c.description);
+const questionOf = (c) => val(c.question);
 
     // =========================================================================
     // Unified Instant MediaCache (img.decode() + Shared Three.js Texture Cache)
@@ -1688,10 +1900,12 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
             <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
             <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
             <p class="pushup-text">${escapeHtml(descOf(c))}</p>
-            <div class="pushup-actions">
-              <button class="button secondary" type="button" data-modal-share="${i}">${escapeHtml(t('shareCard'))}</button>
-              <button class="pushup-link" type="button" data-reading-open>${escapeHtml(t('personalReadingLink'))}</button>
-            </div>
+${questionOf(c) ? `
+  <div class="pushup-question">
+    <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+    <p>${escapeHtml(questionOf(c))}</p>
+  </div>
+` : ''}
           </article>
         </div>
       `).join('');
