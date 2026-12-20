@@ -611,7 +611,7 @@
           <h2 data-i18n="personalTitle">Индивидуальный разбор<br>или ваша 79-я карта</h2>
           <p data-i18n="personalText">Закажите глубокий персональный расклад на колоде «Код Арканов» или создание уникальной 79-й карты с вашим портретом и личным сюжетом.</p>
         </div>
-        <button class="button" type="button" data-boosty-open="reading" data-i18n="personalLink">Заказать через Boosty ↗</button>
+        <button class="button" type="button" data-reading-open data-i18n="personalLink">Заказать индивидуальный разбор ↗</button>
       </div>
     </section>
   </main>
@@ -656,7 +656,7 @@
       <h3 class="dialog-title" id="thresholdTitle" data-i18n="thresholdTitle">Три расклада на сегодня завершены</h3>
       <p class="dialog-text" data-i18n="thresholdText">Новые бесплатные расклады откроются завтра. В режиме «Просмотр» вы по-прежнему можете свободно открывать и крутить любую карту колоды, а для углублённой работы доступен индивидуальный разбор или предзаказ колоды.</p>
       <div class="dialog-actions">
-        <button class="button" id="thresholdOrderBtn" type="button" data-boosty-open="reading" data-i18n="orderReading">Заказать индивидуальный разбор</button>
+        <button class="button" id="thresholdOrderBtn" type="button" data-reading-open data-i18n="orderReading">Заказать индивидуальный разбор</button>
         <button class="button secondary" id="thresholdDeckBtn" type="button" data-boosty-open="print" data-i18n="getDeck">Приобрести колоду</button>
       </div>
     </div>
@@ -1069,10 +1069,14 @@
     lava: 'https://app.lava.top/olgadesign'
   },
   en: {
-    lava: 'https://app.lava.top/olgadesign',
-    boosty: 'https://boosty.to/olgadesign'
+    lava: 'https://app.lava.top/olgadesign'
   }
 };
+
+function openReadingPage() {
+  const url = READING_LINKS[lang]?.lava || 'https://app.lava.top/olgadesign';
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
 
     const DIRECTIONS = [
       {
@@ -1345,6 +1349,13 @@
     $('#boostyCancelBtn')?.addEventListener('click', closeBoostyModal);
     $('#boostyModal')?.addEventListener('click', (e) => { if (e.target.id === 'boostyModal') closeBoostyModal(); });
     document.addEventListener('click', (e) => {
+      document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-reading-open]');
+  if (!trigger) return;
+  e.preventDefault();
+  closeThresholdModal();
+  openReadingPage();
+});
       const trigger = e.target.closest('[data-boosty-open]');
       if (trigger) {
         e.preventDefault();
@@ -1569,7 +1580,7 @@
             <p class="pushup-text">${escapeHtml(descOf(c))}</p>
             <div class="pushup-actions">
               <button class="button secondary" type="button" data-modal-share="${i}">${escapeHtml(t('shareCard'))}</button>
-              <button class="pushup-link" type="button" data-boosty-open="reading">${escapeHtml(t('personalReadingLink'))}</button>
+              <button class="pushup-link" type="button" data-reading-open>${escapeHtml(t('personalReadingLink'))}</button>
             </div>
           </article>
         </div>
