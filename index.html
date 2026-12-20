@@ -1349,12 +1349,19 @@ function openReadingPage() {
     $('#boostyCancelBtn')?.addEventListener('click', closeBoostyModal);
     $('#boostyModal')?.addEventListener('click', (e) => { if (e.target.id === 'boostyModal') closeBoostyModal(); });
     document.addEventListener('click', (e) => {
-      document.addEventListener('click', (e) => {
-  const trigger = e.target.closest('[data-reading-open]');
-  if (!trigger) return;
-  e.preventDefault();
-  closeThresholdModal();
-  openReadingPage();
+  const readingTrigger = e.target.closest('[data-reading-open]');
+  if (readingTrigger) {
+    e.preventDefault();
+    closeThresholdModal();
+    openReadingPage();
+    return;
+  }
+
+  const boostyTrigger = e.target.closest('[data-boosty-open]');
+  if (boostyTrigger) {
+    e.preventDefault();
+    openBoostyModal();
+  }
 });
       const trigger = e.target.closest('[data-boosty-open]');
       if (trigger) {
