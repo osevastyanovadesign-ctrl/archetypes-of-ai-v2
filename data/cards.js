@@ -159,15 +159,150 @@
     "queen-of-pentacles": "images/cards/queen-of-pentacles.jpg",
     "king-of-pentacles": "images/cards/king-of-pentacles.jpg"
   };
+  const swordsContent = {
+    "ace-of-swords": {
+      description: {
+        ru: "Первая вспышка ясного разума на рассвете: ночной туман расступается, и мысль становится прямой, честной и точной. Не оружие для нападения, а луч истины, рассекающий иллюзии.",
+        en: "The first flash of clear mind at dawn: night mist parts and thought becomes direct, honest, and precise—not a weapon for attack, but a beam of truth cutting through illusion."
+      },
+      question: {
+        ru: "Что в твоей голове давно просится быть названным одним коротким, честным словом без оправданий?",
+        en: "What in your mind has long been waiting to be named in one short, honest word without excuses?"
+      }
+    },
+    "two-of-swords": {
+      description: {
+        ru: "Тишина перед выбором. Иногда нужно закрыть глаза и остановить внешний шум, чтобы услышать свой собственный честный ответ — прежде чем поднять клинок.",
+        en: "Stillness before choice. Sometimes you must close your eyes and quiet the outer noise to hear your own honest answer before raising the blade."
+      },
+      question: {
+        ru: "Чей голос в твоей голове звучит громче твоего собственного, когда ты пытаешься принять это решение?",
+        en: "Whose voice in your head sounds louder than your own whenever you try to make this choice?"
+      }
+    },
+    "three-of-swords": {
+      description: {
+        ru: "Честная, чистая боль правды, которая освобождает от иллюзий: как холодный горный ветер и утренний дождь, после которого воздух становится прозрачным и даёт дышать по-настоящему.",
+        en: "The clean, honest ache of truth that sets you free from illusion—like a cool mountain wind and morning rain after which the air turns crystal clear and lets you truly breathe."
+      },
+      question: {
+        ru: "Какую красивую сказку о происходящем ты до сих пор бережёшь, хотя от неё давно стало трудно дышать?",
+        en: "What comforting fairy tale about the situation are you still protecting, even though it has long made it hard to breathe?"
+      }
+    },
+    "four-of-swords": {
+      description: {
+        ru: "Даже самому острому клинку нужны ножны и покой. Законная пауза в тишине горного святилища, где мысль остывает, дышит и собирает силы перед следующим шагом.",
+        en: "Even the sharpest blade needs a scabbard and rest. A rightful pause in the stillness of a mountain sanctuary where thought cools, breathes, and gathers strength for the next step."
+      },
+      question: {
+        ru: "О чём ты перестанешь спорить сам с собой, если разрешишь себе просто положить меч в ножны до утра?",
+        en: "What would you stop arguing with yourself about if you simply allowed yourself to sheathe the blade until morning?"
+      }
+    },
+    "five-of-swords": {
+      description: {
+        ru: "Цена пустой победы: ты можешь оставить себе все мечи на холодной скале, но живое тепло и верные спутники уйдут вслед за тем, кто сохранил чистое сердце.",
+        en: "The price of a hollow victory: you may keep every sword on the cold ridge, yet living warmth and loyal companions walk away with the one who kept a pure heart."
+      },
+      question: {
+        ru: "Кого или что ты рискуешь потерять на этой скале, если докажешь свою правоту любой ценой?",
+        en: "Who or what do you risk losing on this cold ridge if you prove yourself right at any cost?"
+      }
+    },
+    "six-of-swords": {
+      description: {
+        ru: "Иногда ясность — это не битва, а тихое решение отплыть от старого берега. Бережная переправа усвоенного опыта по спокойной утренней воде туда, где туман уже рассеялся.",
+        en: "Sometimes clarity is not a battle, but a quiet decision to push off from the old shore—ferrying hard-won experience across calm morning water toward where the mist has already cleared."
+      },
+      question: {
+        ru: "Какой тяжёлый сундук со старого берега ты по привычке пытаешься затащить в лодку, хотя вода просит плыть налегке?",
+        en: "Which heavy chest from the old shore are you still trying to haul into the boat out of habit, when the water asks you to travel light?"
+      }
+    },
+    "seven-of-swords": {
+      description: {
+        ru: "Искусство обойти преграду умом, а не вступать в бессмысленный бой — тихий, выверенный шаг в сторону от лобового столкновения.",
+        en: "The art of bypassing an obstacle with wit rather than pointless force—a quiet, measured step away from a head-on clash."
+      },
+      question: {
+        ru: "Два меча ты оставил у колонны — от кого на самом деле ты сейчас уходишь на цыпочках: от чужих глаз или от собственного ответа?",
+        en: "Two swords were left behind by the pillar—who are you really tiptoeing away from right now: others’ eyes, or your own answer?"
+      }
+    },
+    "eight-of-swords": {
+      description: {
+        ru: "Самая крепкая тюрьма соткана из собственных мыслей, а дверь в ней никогда не была заперта. Стоит сделать один честный шаг на залитую солнцем горную тропу, и стены расступятся.",
+        en: "The strongest prison is woven from one’s own thoughts, yet its door was never locked. Take one honest step toward the sunlit mountain path, and the walls part on their own."
+      },
+      question: {
+        ru: "Лента на глазах завязана нетуго, а тропа впереди свободна — какую мысль ты используешь как предлог, чтобы не сделать шаг?",
+        en: "The blindfold is loosely tied and the path ahead is open—which thought are you using as an excuse not to take a step?"
+      }
+    },
+    "nine-of-swords": {
+      description: {
+        ru: "Ночь сгущает тревоги в тени, но ни один ночной страх не выдерживает первого утреннего луча. Тяжелее всего бывает ровно за пять минут до того, как в окно войдёт рассвет.",
+        en: "Night thickens worries into shadows, yet no nocturnal fear survives the first morning ray. The heaviest hour is always five minutes before dawn enters the window."
+      },
+      question: {
+        ru: "Какой из твоих ночных страхов рассыплется первым, если просто открыть окно навстречу утреннему воздуху?",
+        en: "Which of your midnight fears would dissolve first if you simply opened the window to the morning air?"
+      }
+    },
+    "ten-of-swords": {
+      description: {
+        ru: "Точка, за которой уже некуда падать, и первый вздох нового утра. Прошлые испытания тают, как полупрозрачный утренний лёд на рассвете, уступая место чистой ясности.",
+        en: "The point beyond which there is nowhere left to fall, and the first breath of morning. Past trials melt like translucent dawn ice, giving way to pure clarity."
+      },
+      question: {
+        ru: "Что изменится в твоём утре, если признать: эта история закончилась, и больше не нужно её реанимировать?",
+        en: "What shifts in your morning once you admit this chapter is over and no longer needs to be kept on life support?"
+      }
+    },
+    "knight-of-swords": {
+      description: {
+        ru: "Стремительный ветер идеи на горном перевале: смелый рывок вперёд, в котором важно не потерять из виду главное, ради чего ты начал этот путь.",
+        en: "A swift wind of idea across the mountain pass—a bold surge forward where what matters most is never losing sight of why you began the journey."
+      },
+      question: {
+        ru: "Если ты долетишь до перевала быстрее всех, не окажется ли, что в спешке ты оставил позади сам смысл дороги?",
+        en: "If you reach the mountain pass faster than everyone else, might you find that in your haste you left the very purpose of the road behind?"
+      }
+    },
+    "king-of-swords": {
+      description: {
+        ru: "Истинная зрелость разума не прячется за стенами трона — она выходит в путь. Король Мечей держит свой прозрачный хрустальный меч на открытом перевале и отвечает за каждое решение при ясном утреннем свете.",
+        en: "True maturity of mind does not hide behind throne walls—it walks the road. The King of Swords holds his transparent crystal blade on the open pass, answering for every decision in clear morning light."
+      },
+      question: {
+        ru: "Под каким своим решением ты готов поставить подпись при ярком дневном свете, не прячась за чужие советы?",
+        en: "Which decision of yours are you ready to sign your name under in broad daylight, without hiding behind anyone else’s advice?"
+      }
+    }
+  };
 
+  const swordsMeta = {
+    element: { ru: "Воздух", en: "Air" },
+    direction: { ru: "Восток", en: "East" },
+    season: { ru: "Зима", en: "Winter" },
+    voice: {
+      ru: "Живой диалог · ChatGPT, Gemini, Алиса, Sola",
+      en: "Live Dialogue · ChatGPT, Gemini, Alice, Sola"
+    }
+  };
 
-  const minorCards = suits.flatMap((suit) =>
+    const minorCards = suits.flatMap((suit) =>
     ranks.map((rank) => {
       const id = `${rank.id}-of-${suit.id}`;
       const en = `${rank.en} of ${suit.en}`;
       const ru = `${rank.ru} ${suit.ru}`;
       const labelEn = rank.isCourt ? `${suit.en} · Court Card` : `${suit.en} · ${suit.elementEn}`;
       const labelRu = rank.isCourt ? `${suit.nomRu} · Карта Двора` : `${suit.nomRu} · ${suit.elementRu}`;
+
+      const swordData = suit.id === "swords" ? swordsContent[id] : null;
+      const isAuthoredSword = Boolean(swordData);
+
       return {
         id,
         number: rank.number,
@@ -178,7 +313,11 @@
         name: { en, ru },
         subtitle: { en: labelEn, ru: labelRu },
         image: customMinorImages[id] || "images/cards/card-placeholder.svg",
-        description: AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `${suit.en} Minor Arcana`, `Младший Аркан масти ${suit.ru}`),
+        description: swordData?.description || AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `${suit.en} Minor Arcana`, `Младший Аркан масти ${suit.ru}`),
+        ...(isAuthoredSword ? {
+          question: swordData.question,
+          ...swordsMeta
+        } : {}),
         keywords: {
           en: [en.toLowerCase(), rank.en.toLowerCase(), suit.id, rank.isCourt ? "court" : "minor arcana"],
           ru: [ru.toLowerCase(), rank.ru.toLowerCase(), suit.nomRu.toLowerCase(), rank.isCourt ? "двор" : "младшие арканы"]
