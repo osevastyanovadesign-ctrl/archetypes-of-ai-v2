@@ -2104,7 +2104,7 @@ if (deckBoostyOption) {
 
     function setSpreadMode(mode) {
       if (![0, 1, 2, 3].includes(mode)) return;
-      if (spreadPhase === 'picking' || spreadPhase === 'revealing') return;
+      if ((spreadPhase === 'picking' && pickedCards.length > 0) || spreadPhase === 'revealing') return;
       if (mode > 0 && countDraws() >= DRAW_LIMIT) {
         openThresholdModal();
         spreadMode = 0;
