@@ -1911,7 +1911,12 @@ async function shareSpread() {
       }
 
       const comp = $('#spreadComposition');
-      comp.dataset.count = String(count);
+comp.dataset.count = String(count);
+comp.dataset.mode = mode;
+
+const modalCard = $('#spreadModalCard');
+modalCard.dataset.mode = mode;
+modalCard.dataset.count = String(count);
       const spreadActions = $('#spreadModalActions');
 if (spreadActions) spreadActions.hidden = mode !== 'spread';
       comp.innerHTML = cardsList.map((c, i) => `
