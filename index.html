@@ -1805,8 +1805,7 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
         modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
       }
       modalSlots = [];
-      const exhaustLimit = spreadMode > 0 && countDraws() >= DRAW_LIMIT;
-      resetCurrentSpread({ keepMode: !exhaustLimit });
+      resetCurrentSpread({ keepMode: false });
       modalReturnFocus?.focus?.();
       modalReturnFocus = null;
     }
