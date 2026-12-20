@@ -93,12 +93,73 @@
     { id: "king", en: "King", ru: "Король", number: "King", isCourt: true }
   ];
 
+  
   const customMinorImages = {
+    // WANDS — Жезлы
+    "ace-of-wands": "images/cards/ace-of-wands.jpg",
+    "two-of-wands": "images/cards/two-of-wands.jpg",
+    "three-of-wands": "images/cards/three-of-wands.jpg",
+    "four-of-wands": "images/cards/four-of-wands.jpg",
+    "five-of-wands": "images/cards/five-of-wands.jpg",
+    "six-of-wands": "images/cards/six-of-wands.jpg",
+    "seven-of-wands": "images/cards/seven-of-wands.jpg",
+    "eight-of-wands": "images/cards/eight-of-wand.jpg",
+    "nine-of-wands": "images/cards/nine-of-wands.jpg",
+    "ten-of-wands": "images/cards/ten-of-wands.jpg",
+    "page-of-wands": "images/cards/page-of-wands.jpg",
+    "knight-of-wands": "images/cards/knight-of-wand.jpg",
+    "queen-of-wands": "images/cards/queen-of-wands.jpg",
+    "king-of-wands": "images/cards/king-of-wands.jpg",
+
+    // CUPS — Кубки
     "ace-of-cups": "images/cards/ace-of-cups.svg",
+    "two-of-cups": "images/cards/two-of-cups.jpg",
+    "three-of-cups": "images/cards/three-of-cups.jpg",
+    "four-of-cups": "images/cards/four-of-cups.jpg",
+    "five-of-cups": "images/cards/five-of-cups.jpg",
     "six-of-cups": "images/cards/six-of-cups.jpg",
+    "seven-of-cups": "images/cards/seven-of-cups.jpg",
+    "eight-of-cups": "images/cards/eight-of-cups.jpg",
+    "nine-of-cups": "images/cards/nine-of-cups.jpg",
+    "ten-of-cups": "images/cards/ten-of-cups.jpg",
+    "page-of-cups": "images/cards/page-of-cups.jpg",
+    "knight-of-cups": "images/cards/knight-of-cups.jpg",
+    "queen-of-cups": "images/cards/queen-of-cups.jpg",
+    "king-of-cups": "images/cards/king-of-cups.jpg",
+
+    // SWORDS — Мечи
+    "ace-of-swords": "images/cards/ace-of-swords.jpg",
+    "two-of-swords": "images/cards/two-of-swords.jpg",
+    "three-of-swords": "images/cards/three-of-swords.jpg",
+    "four-of-swords": "images/cards/four-of-swords.jpg",
+    "five-of-swords": "images/cards/five-of-swords.jpg",
+    "six-of-swords": "images/cards/six-of-swords.jpg",
+    "seven-of-swords": "images/cards/seven-of-swords.jpg",
+    "eight-of-swords": "images/cards/eight-of-swords.jpg",
+    "nine-of-swords": "images/cards/nine-of-swords.jpg",
+    "ten-of-swords": "images/cards/ten-of-swords.jpg",
     "page-of-swords": "images/cards/page-of-swords.jpg",
-    "queen-of-swords": "images/cards/queen-of-swords.jpg"
+    "knight-of-swords": "images/cards/knight-of-swords.jpg",
+    "queen-of-swords": "images/cards/queen-of-swords.jpg",
+    "king-of-swords": "images/cards/king-of-swords.jpg",
+
+    // PENTACLES — Пентакли
+    "ace-of-pentacles": "images/cards/ace-of-pentacles.jpg",
+    "two-of-pentacles": "images/cards/two-of-pentacles.jpg",
+    "three-of-pentacles": "images/cards/three-of-pentacles.jpg",
+    "four-of-pentacles": "images/cards/four-of-pentacles.jpg",
+    "five-of-pentacles": "images/cards/five-of-pentacles.jpg",
+    "six-of-pentacles": "images/cards/six-of-pentacles.jpg",
+    "seven-of-pentacles": "images/cards/seven-of-pentacles.jpg",
+    "eight-of-pentacles": "images/cards/eight-of-pentacles.jpg",
+    "nine-of-pentacles": "images/cards/nine-of-pentacles.jpg",
+    "ten-of-pentacles": "images/cards/ten-of-pentacles.jpg",
+    "page-of-pentacles": "images/cards/page-of-pentacles.jpg",
+    "knight-of-pentacles": "images/cards/knight-of-pentacles.jpg",
+    "queen-of-pentacles": "images/cards/queen-of-pentacles.jpg",
+    "king-of-pentacles": "images/cards/king-of-pentacles.jpg"
   };
+
 
   const minorCards = suits.flatMap((suit) =>
     ranks.map((rank) => {
