@@ -269,7 +269,7 @@
 .spread-modal {
   position: relative;
   z-index: 2;
-  width: min(1240px, 100%);
+  width: min(1440px, 100%);
   max-height: 92vh;
   overflow-y: auto;
   overflow-x: hidden;
@@ -279,6 +279,20 @@
   box-shadow: 0 34px 96px rgba(40,39,37,.28);
   padding: clamp(16px, 2vw, 26px);
   scrollbar-width: none;
+}
+
+.spread-modal[data-mode="browse"] {
+  width: min(1000px, 100%);
+}
+
+.spread-modal[data-mode="browse"] .spread-composition {
+  justify-content: start;
+  align-items: start;
+}
+
+.spread-modal[data-mode="browse"] .slot-3d-box {
+  justify-self: start;
+  align-self: start;
 }
 
 .spread-modal-canvas {
