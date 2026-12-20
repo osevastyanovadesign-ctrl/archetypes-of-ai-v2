@@ -306,6 +306,28 @@
     .dialog-title{margin:10px 0 12px;font:500 clamp(28px,3.2vw,36px)/1.08 var(--serif)}
     .dialog-text{margin:0 0 24px;font-size:14.5px;line-height:1.65;color:#54504a}
     .dialog-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .spread-modal-actions {
+  justify-content: center;
+  align-items: center;
+  margin: 28px auto 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.spread-modal-actions[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .spread-modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .spread-modal-actions .button {
+    width: 100%;
+  }
+}
 
     /* Hidden Author Preview Floating Panel (?preview=all) */
     .preview-dock{position:fixed;right:20px;bottom:20px;z-index:1050;display:none;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100vw - 40px);padding:12px 16px;border-radius:var(--radius-card);background:var(--white);border:1px solid var(--gold);box-shadow:0 20px 50px rgba(40,39,37,.2)}
@@ -645,6 +667,11 @@
         <div class="spread-modal-help" data-i18n="modalRotateHelp">Нажмите на 3D-карту для переворота на рубашку · Потяните, чтобы рассмотреть объём</div>
       </div>
       <div class="spread-composition" id="spreadComposition" data-count="1"></div>
+      <div class="dialog-actions spread-modal-actions" id="spreadModalActions" hidden>
+  <button class="button" id="spreadOrderReadingBtn" type="button" data-reading-open data-i18n="orderReading">Заказать индивидуальный разбор</button>
+  <button class="button secondary" id="spreadOrderDeckBtn" type="button" data-i18n="getDeck">Приобрести колоду</button>
+  <button class="button secondary" id="spreadCloseBtn" type="button" data-i18n="closeBtn">Закрыть</button>
+</div>
     </div>
   </div>
 
@@ -683,6 +710,20 @@
     <button type="button" id="previewTestBoosty" data-i18n="previewBoostyBtn">Модалка Boosty</button>
     <button type="button" id="previewResetDraws" data-i18n="previewResetBtn">Сбросить (0/3)</button>
     <button type="button" id="previewCloseDock" aria-label="Закрыть панель">×</button>
+  </div>
+    <!-- DECK ORDER PLATFORM MODAL -->
+  <div class="modal-overlay" id="deckOrderModal" role="dialog" aria-modal="true" aria-labelledby="deckOrderTitle">
+    <div class="dialog-card">
+      <button class="modal-close-btn" id="deckOrderClose" type="button" aria-label="Закрыть">×</button>
+      <div class="eyebrow" data-i18n="deckOrderEyebrow">The Arcana Code</div>
+      <h3 class="dialog-title" id="deckOrderTitle" data-i18n="deckOrderTitle">Заказать колоду</h3>
+      <p class="dialog-text" data-i18n="deckOrderText">Выберите удобную платформу для заказа.</p>
+      <div class="dialog-actions">
+        <a class="button" href="https://app.lava.top/olgadesign" target="_blank" rel="noopener noreferrer" data-i18n="deckOrderLava">Перейти на Lava ↗</a>
+        <a class="button secondary" id="deckOrderBoostyOption" href="https://boosty.to/olgadesign" target="_blank" rel="noopener noreferrer" data-i18n="deckOrderBoosty" hidden>Перейти на Boosty ↗</a>
+        <button class="button secondary" id="deckOrderCancel" type="button" data-i18n="closeBtn">Закрыть</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -802,7 +843,12 @@
         boostyTitle: 'Continue to Boosty',
         boostyText: 'Digital and print editions of The Arcana Code, personal readings, and project notes from The Archetypes of AI are available on the author’s Boosty page.',
         boostyGo: 'Open boosty.to ↗',
-        closeBtn: 'Close',
+deckOrderEyebrow: 'THE ARCANA CODE',
+deckOrderTitle: 'Order the Deck',
+deckOrderText: 'Choose your preferred platform to order the deck.',
+deckOrderLava: 'Continue to Lava ↗',
+deckOrderBoosty: 'Continue to Boosty ↗',
+closeBtn: 'Close',
         previewBadge: 'Author Preview',
         previewLimitBtn: 'Limit 3/3 Modal',
         previewBoostyBtn: 'Boosty Modal',
@@ -926,7 +972,12 @@
         boostyTitle: 'Перейти на страницу проекта',
         boostyText: 'Цифровое и печатное издания колоды «Код Арканов», персональные расклады и материалы проекта «Архетипы ИИ» доступны на странице автора на Boosty.',
         boostyGo: 'Перейти на boosty.to ↗',
-        closeBtn: 'Закрыть',
+deckOrderEyebrow: 'КОД АРКАНОВ',
+deckOrderTitle: 'Заказать колоду',
+deckOrderText: 'Выберите удобную платформу для заказа колоды.',
+deckOrderLava: 'Перейти на Lava ↗',
+deckOrderBoosty: 'Перейти на Boosty ↗',
+closeBtn: 'Закрыть',
         previewBadge: 'Режим автора',
         previewLimitBtn: 'Лимит 3/3',
         previewBoostyBtn: 'Модалка Boosty',
@@ -998,6 +1049,10 @@
           const k = el.dataset.i18n;
           if (dict[k]) el.innerHTML = dict[k];
         });
+        const deckBoostyOption = document.querySelector('#deckOrderBoostyOption');
+if (deckBoostyOption) {
+  deckBoostyOption.hidden = initLang !== 'en';
+}
         document.documentElement.classList.remove('lang-en-pending');
       }
 
@@ -1571,6 +1626,8 @@ function openReadingPage() {
 
       const comp = $('#spreadComposition');
       comp.dataset.count = String(count);
+      const spreadActions = $('#spreadModalActions');
+if (spreadActions) spreadActions.hidden = mode !== 'spread';
       comp.innerHTML = cardsList.map((c, i) => `
         <div class="spread-slot" data-slot="${i}">
           <div class="slot-3d-box" tabindex="0" role="img" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" data-slot-idx="${i}">
@@ -1683,6 +1740,7 @@ function openReadingPage() {
     }
 
     function closeSpreadModal() {
+      
       if (!modalOpen) return;
       modalTimers.forEach((id) => clearTimeout(id));
       modalTimers = [];
@@ -1701,7 +1759,24 @@ function openReadingPage() {
       modalReturnFocus?.focus?.();
       modalReturnFocus = null;
     }
+function openDeckOrderModal() {
+  $('#deckOrderModal')?.classList.add('open');
+  $('#deckOrderClose')?.focus();
+}
 
+function closeDeckOrderModal() {
+  $('#deckOrderModal')?.classList.remove('open');
+}
+
+$('#spreadOrderDeckBtn')?.addEventListener('click', openDeckOrderModal);
+$('#spreadCloseBtn')?.addEventListener('click', closeSpreadModal);
+
+$('#deckOrderClose')?.addEventListener('click', closeDeckOrderModal);
+$('#deckOrderCancel')?.addEventListener('click', closeDeckOrderModal);
+
+$('#deckOrderModal')?.addEventListener('click', (e) => {
+  if (e.target.id === 'deckOrderModal') closeDeckOrderModal();
+});
     $('#spreadModalClose')?.addEventListener('click', closeSpreadModal);
     $('#spreadModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'spreadModal') closeSpreadModal();
@@ -1736,6 +1811,10 @@ function openReadingPage() {
         const key = el.dataset.i18n;
         if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
       });
+      const deckBoostyOption = $('#deckOrderBoostyOption');
+if (deckBoostyOption) {
+  deckBoostyOption.hidden = lang !== 'en';
+}
       $$('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
       $('#searchInput')?.setAttribute('aria-label', t('searchLabel'));
 
@@ -2067,6 +2146,10 @@ function openReadingPage() {
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if ($('#deckOrderModal')?.classList.contains('open')) {
+  closeDeckOrderModal();
+  return;
+}
         if ($('#thresholdModal')?.classList.contains('open')) closeThresholdModal();
         if ($('#boostyModal')?.classList.contains('open')) closeBoostyModal();
         if (modalOpen) closeSpreadModal();
