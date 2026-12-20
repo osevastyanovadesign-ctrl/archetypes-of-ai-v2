@@ -679,6 +679,7 @@
       </div>
       <div class="spread-composition" id="spreadComposition" data-count="1"></div>
       <div class="dialog-actions spread-modal-actions" id="spreadModalActions" hidden>
+        <button class="button secondary" id="spreadShareBtn" type="button" data-i18n="shareSpread">Поделиться раскладом</button>
   <button class="button" id="spreadOrderReadingBtn" type="button" data-reading-open data-i18n="orderReading">Индивидуальный разбор</button>
   <button class="button secondary" id="spreadOrderDeckBtn" type="button" data-i18n="getDeck">Приобрести колоду</button>
   <button class="button secondary" id="spreadCloseBtn" type="button" data-i18n="closeBtn">Закрыть</button>
@@ -841,7 +842,8 @@
         modalHeadingBrowse: 'Card Inspection · Browse Mode',
         modalHeadingSpread: 'Your {count}-Card Spread',
         modalRotateHelp: 'Click 3D card to flip to its back · Drag to inspect angle',
-        shareCard: 'Share card',
+        shareCard: 'Share',
+        shareSpread: 'Share spread',
         copied: 'Card link copied.',
         shareFailed: 'Copy the link from your browser address bar.',
         personalReadingLink: 'Order extended reading ↗',
@@ -971,6 +973,7 @@ closeBtn: 'Close',
         modalHeadingSpread: 'Расклад из {count} карт',
         modalRotateHelp: 'Нажмите на 3D-карту для переворота на рубашку · Потяните, чтобы рассмотреть объём',
         shareCard: 'Поделиться',
+        shareSpread: 'Поделиться раскладом',
         copied: 'Ссылка на карту скопирована.',
         shareFailed: 'Скопируйте ссылку из адресной строки браузера.',
         personalReadingLink: 'Расширенный разбор ↗',
@@ -1367,25 +1370,62 @@ function openReadingPage() {
       return u.href;
     }
 
-    async function shareCard(card) {
-      const url = cardUrl(card);
-      try {
-        if (navigator.share) {
-          await navigator.share({ title: nameOf(card), url });
-          return;
-        }
-        await navigator.clipboard.writeText(url);
-        toast(t('copied'));
-      } catch (error) {
-        if (error?.name === 'AbortError') return;
-        try {
-          await navigator.clipboard.writeText(url);
-          toast(t('copied'));
-        } catch {
-          toast(t('shareFailed'));
-        }
-      }
+async function shareCard(card) {
+  const url = cardUrl(card);
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: nameOf(card), url });
+      return;
     }
+    await navigator.clipboard.writeText(url);
+    toast(t('copied'));
+  } catch (error) {
+    if (error?.name === 'AbortError') return;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast(t('copied'));
+    } catch {
+      toast(t('shareFailed'));
+    }
+  }
+}
+
+function spreadUrl(cardsList) {
+  const u = new URL(location.href);
+  u.searchParams.delete('card');
+  u.searchParams.set('spread', cardsList.map(c => c.id).join(','));
+  return u.href;
+}
+
+async function shareSpread() {
+  const spreadCards = modalSlots.map(slot => slot.card);
+
+  if (modalMode !== 'spread' || !spreadCards.length) return;
+
+  const url = spreadUrl(spreadCards);
+  const title = lang === 'ru'
+    ? 'Мой расклад — Код Арканов'
+    : 'My Spread — The Arcana Code';
+
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, url });
+      return;
+    }
+
+    await navigator.clipboard.writeText(url);
+    toast(t('copied'));
+  } catch (error) {
+    if (error?.name === 'AbortError') return;
+
+    try {
+      await navigator.clipboard.writeText(url);
+      toast(t('copied'));
+    } catch {
+      toast(t('shareFailed'));
+    }
+  }
+}
 
     // =========================================================================
     // Modals: Threshold (3/3) & Boosty
@@ -1781,6 +1821,7 @@ function closeDeckOrderModal() {
 
 $('#spreadOrderDeckBtn')?.addEventListener('click', openDeckOrderModal);
 $('#spreadCloseBtn')?.addEventListener('click', closeSpreadModal);
+$('#spreadShareBtn')?.addEventListener('click', shareSpread);
 
 $('#deckOrderClose')?.addEventListener('click', closeDeckOrderModal);
 $('#deckOrderCancel')?.addEventListener('click', closeDeckOrderModal);
@@ -2582,14 +2623,30 @@ if (deckBoostyOption) {
       await initThree();
 
       const params = new URLSearchParams(location.search);
-      const slug = params.get('card');
-      const nav = performance.getEntriesByType('navigation')[0];
-      const isReload = nav?.type === 'reload';
-      if (slug && !isReload) {
-        const c = cards.find((x) => x.id === slug);
-        if (c) openSpreadModal([c], { mode: 'browse', autoFlip: false });
-      }
-    }
+const slug = params.get('card');
+const sharedSpread = params.get('spread');
+
+const nav = performance.getEntriesByType('navigation')[0];
+const isReload = nav?.type === 'reload';
+
+if (sharedSpread) {
+  const ids = sharedSpread.split(',').filter(Boolean);
+  const sharedCards = ids.map(id => cards.find(c => c.id === id));
+
+  if (
+    ids.length >= 1 &&
+    ids.length <= 3 &&
+    sharedCards.every(Boolean)
+  ) {
+    openSpreadModal(sharedCards, { mode: 'spread', autoFlip: false });
+  }
+} else if (slug && !isReload) {
+  const c = cards.find((x) => x.id === slug);
+  if (c) openSpreadModal([c], { mode: 'browse', autoFlip: false });
+}
+}
+
+initialize();
 
     initialize();
   </script>
