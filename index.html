@@ -351,6 +351,20 @@
   background: #f3eee6;
   border-color: var(--gold);
 }
+    .spread-modal {
+  position: relative;
+  z-index: 2;
+  width: min(1440px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: var(--radius-modal);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 34px 96px rgba(40,39,37,.28);
+  padding: clamp(16px, 2vw, 26px);
+  scrollbar-width: none;
+}
 
 .spread-composition {
   position: relative;
@@ -363,19 +377,19 @@
 }
 
 .spread-composition[data-count="1"] {
-  grid-template-columns: clamp(210px, 25vw, 290px) minmax(0, clamp(280px, 42vw, 490px));
-  gap: clamp(22px, 3vw, 40px);
+  grid-template-columns: clamp(280px, 30vw, 360px) minmax(0, clamp(280px, 42vw, 490px));
+  gap: 24px;
   align-items: center;
 }
 
 .spread-composition[data-count="2"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 38px);
+  gap: 12px;
 }
 
 .spread-composition[data-count="3"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
+  gap: 12px;
 }
 
 .spread-slot {
@@ -394,7 +408,7 @@
 .slot-3d-box {
   position: relative;
   width: 100%;
-  max-width: 260px;
+  max-width: 360px;
   aspect-ratio: 9/16;
   border-radius: 16px;
   cursor: grab;
@@ -405,18 +419,18 @@
 }
 
 .spread-composition[data-count="1"] .slot-3d-box {
-  max-width: 280px;
+  max-width: 360px;
   justify-self: center;
 }
 
 .spread-composition[data-count="2"] .slot-3d-box {
-  max-width: 260px;
+  max-width: 390px;
   justify-self: center;
 }
 
 .spread-composition[data-count="3"] .slot-3d-box {
   width: 100%;
-  max-width: 245px;
+  max-width: 340px;
   justify-self: center;
 }
 
