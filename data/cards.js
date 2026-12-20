@@ -112,7 +112,7 @@
     "king-of-wands": "images/cards/king-of-wands.jpg",
 
     // CUPS — Кубки
-    "ace-of-cups": "images/cards/ace-of-cups.svg",
+    "ace-of-cups": "images/cards/ace-of-cups.jpg",
     "two-of-cups": "images/cards/two-of-cups.jpg",
     "three-of-cups": "images/cards/three-of-cups.jpg",
     "four-of-cups": "images/cards/four-of-cups.jpg",
