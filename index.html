@@ -307,8 +307,13 @@
     .dialog-text{margin:0 0 24px;font-size:14.5px;line-height:1.65;color:#54504a}
     .dialog-actions{display:flex;flex-wrap:wrap;gap:10px}
     .spread-modal-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   justify-content: center;
   align-items: center;
+  gap: 10px;
+  width: 100%;
   margin: 28px auto 4px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
@@ -318,10 +323,16 @@
   display: none !important;
 }
 
+.spread-modal-actions .button {
+  flex: 0 1 auto;
+  width: auto;
+  white-space: nowrap;
+}
+
 @media (max-width: 760px) {
   .spread-modal-actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
   }
 
   .spread-modal-actions .button {
