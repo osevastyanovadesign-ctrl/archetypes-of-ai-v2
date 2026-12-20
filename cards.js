@@ -79,6 +79,20 @@ const minorRanks = [
 ];
 
 const authoredMinorCards = {
+  "ace-of-pentacles": { image: "images/cards/ace-of-pentacles.jpg" },
+  "two-of-pentacles": { image: "images/cards/two-of-pentacles.jpg" },
+  "three-of-pentacles": { image: "images/cards/three-of-pentacles.jpg" },
+  "four-of-pentacles": { image: "images/cards/four-of-pentacles.jpg" },
+  "five-of-pentacles": { image: "images/cards/five-of-pentacles.jpg" },
+  "six-of-pentacles": { image: "images/cards/six-of-pentacles.jpg" },
+  "seven-of-pentacles": { image: "images/cards/seven-of-pentacles.jpg" },
+  "eight-of-pentacles": { image: "images/cards/eight-of-pentacles.jpg" },
+  "nine-of-pentacles": { image: "images/cards/nine-of-pentacles.jpg" },
+  "ten-of-pentacles": { image: "images/cards/ten-of-pentacles.jpg" },
+  "page-of-pentacles": { image: "images/cards/page-of-pentacles.jpg" },
+  "knight-of-pentacles": { image: "images/cards/knight-of-pentacles.jpg" },
+  "queen-of-pentacles": { image: "images/cards/queen-of-pentacles.jpg" },
+  "king-of-pentacles": { image: "images/cards/king-of-pentacles.jpg" },
   "ace-of-cups": { image: "images/cards/ace-of-cups.jpg" },
   "two-of-cups": { image: "images/cards/two-of-cups.jpg" },
   "three-of-cups": { image: "images/cards/three-of-cups.jpg" },
