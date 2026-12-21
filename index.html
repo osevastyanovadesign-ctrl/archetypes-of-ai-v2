@@ -545,6 +545,31 @@
   line-height: 1.48;
   color: var(--ink);
 }
+    
+/* Refined typography — gallery only */
+.spread-modal[data-mode="browse"] .pushup-card {
+  gap: 5px;
+}
+
+.spread-modal[data-mode="browse"] .pushup-title {
+  font-size: clamp(22px, 2vw, 28px);
+}
+
+.spread-modal[data-mode="browse"] .pushup-text {
+  margin: 0 0 2px;
+  line-height: 1.44;
+}
+
+.spread-modal[data-mode="browse"] .pushup-question {
+  margin-top: 3px;
+  padding-top: 6px;
+}
+
+.spread-modal[data-mode="browse"] .pushup-question p {
+  margin-top: 3px;
+  line-height: 1.42;
+}
+
 
     /* Rounded Threshold & Boosty Modals */
     .dialog-card{position:relative;width:min(490px,100%);padding:34px 32px 30px;border-radius:var(--radius-modal);background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 32px 84px rgba(40,39,37,.24);animation:dialogPop .38s var(--ease-spring) both}
