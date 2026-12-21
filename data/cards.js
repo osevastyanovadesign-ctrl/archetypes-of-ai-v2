@@ -291,7 +291,158 @@
       en: "Live Dialogue · ChatGPT, Gemini, Alice, Sola"
     }
   };
+  const pentaclesContent = {
+    "ace-of-pentacles": {
+      description: {
+        ru: "Любой большой сад начинается с одного семени, а любое мастерство — с первого шага. Туз Пентаклей не обещает готового урожая без труда, но даёт самое главное — честную опору под ногами, чистое зерно в ладони и право начать своё дело прямо сейчас.",
+        en: "Every great garden begins with a single seed, and every mastery with the first step. The Ace of Pentacles does not promise a harvest without labor, yet it offers what matters most: honest ground beneath your feet, pure grain in your palm, and the right to begin your work right now."
+      },
+      question: {
+        ru: "Готов ли ты посадить чистое зерно своего дела прямо сейчас, опираясь на честную землю под ногами?",
+        en: "Are you ready to plant the pure seed of your work right now, standing on honest ground beneath your feet?"
+      }
+    },
+    "two-of-pentacles": {
+      description: {
+        ru: "Живое равновесие честного труда. Двойка Пентаклей — это не суета из последних сил, а спокойная уверенность мастера, который уже держит одно дело у сердца, а второе с улыбкой выносит на свет. Настоящее мастерство измеряется не тем, сколько задач ты схватил, а тем, как легко и достойно ты несёшь их вес.",
+        en: "The living balance of honest work. The Two of Pentacles is not frantic scrambling, but the calm confidence of a maker who holds one task close to the heart while bringing the second into the light with a smile. True mastery is measured not by how many tasks you grab, but by how lightly and gracefully you carry their weight."
+      },
+      question: {
+        ru: "Насколько легко и достойно ты несёшь вес тех дел, которые сейчас держишь в руках?",
+        en: "How lightly and gracefully are you carrying the weight of the tasks currently in your hands?"
+      }
+    },
+    "three-of-pentacles": {
+      description: {
+        ru: "Большое дело не строится в одиночку — оно рождается там, где встречаются разные руки, опыт и один общий замысел. Тройка Пентаклей — это честное артельное ремесло, уважение к таланту другого и тихая гордость от того, как под общим трудом камень, дерево и золото складываются в нечто большее, чем каждый мог бы сделать сам.",
+        en: "Great work is never built alone—it is born where different hands, experiences, and a single shared design meet. The Three of Pentacles is honest guild craft, respect for another’s talent, and quiet pride in seeing stone, wood, and gold become something greater than any one person could create alone."
+      },
+      question: {
+        ru: "С кем и в каком общем замысле твоё мастерство сложится в нечто большее, чем ты мог бы сделать в одиночку?",
+        en: "With whom and in what shared design will your craft grow into something greater than you could build alone?"
+      }
+    },
+    "four-of-pentacles": {
+      description: {
+        ru: "Когда ты заработал своё честным трудом, хочется сжать это в ладонях и никого не подпускать. Четвёрка Пентаклей не осуждает за бережливость, но напоминает о том, как важно не превратить разумную опору для дома в страх разжать пальцы.",
+        en: "When you have earned what is yours through honest labor, it is natural to hold it tight and let no one near. The Four of Pentacles does not condemn thrift, yet it reminds you how vital it is not to turn a wise foundation for home into the fear of unclenching your fingers."
+      },
+      question: {
+        ru: "Где проходит граница между разумной опорой, которую ты сохраняешь для дома, и страхом разжать пальцы, превращающим плоды труда в тяжёлую ношу?",
+        en: "Where lies the line between a wise foundation kept for home and the fear of unclenching your fingers that turns the fruits of labor into a heavy burden?"
+      }
+    },
+    "five-of-pentacles": {
+      description: {
+        ru: "Бывают осенние дни, когда силы на исходе, сумка пуста, а промозглый ветер заставляет опустить голову. Но Пятёрка Пентаклей — это не приговор безнадёжности, а напоминание: даже в самую трудную пору ты не один, а тепло и помощь часто ближе, чем кажется — нужно лишь поднять взгляд от мокрой дороги и постучать в освещённое окно.",
+        en: "There are autumn days when strength runs low, the satchel is empty, and a chilly wind bows the head. Yet the Five of Pentacles is no sentence of hopelessness, but a reminder: even in the hardest season you are not alone, and warmth and help are often closer than they seem—you only need to lift your gaze from the wet road and knock at the lit window."
+      },
+      question: {
+        ru: "Готов ли ты поднять взгляд от мокрой дороги и постучать в тёплое освещённое окно, которое уже рядом?",
+        en: "Are you ready to lift your gaze from the wet road and knock at the warm, lit window already close by?"
+      }
+    },
+    "six-of-pentacles": {
+      description: {
+        ru: "Достаток проверяется тем, умеешь ли ты разделить его без гордыни и счёта. Шестёрка Пентаклей — это честный круговорот труда и щедрости: когда у мастера-пекаря полна печь и полна ладонь, и он с открытым сердцем делится тёплым хлебом и равной долей золота с теми, кто пришёл с осенней дороги — не деля гостей на «важных» и «малых». Добро, отданное вовремя, всегда находит дорогу обратно.",
+        en: "Abundance is tested by whether you can share it without pride or tally. The Six of Pentacles is an honest circle of labor and generosity: when the baker’s oven and palm are full, and with an open heart he shares warm bread and an equal measure of gold with travelers from the autumn road—dividing guests neither into “great” nor “small.” Kindness given in time always finds its way back."
+      },
+      question: {
+        ru: "Умеешь ли ты разделить свой достаток с открытым сердцем — без гордыни, счёта и деления людей на «важных» и «малых»?",
+        en: "Can you share your abundance with an open heart—without pride, tally, or dividing people into “great” and “small”?"
+      }
+    },
+    "seven-of-pentacles": {
+      description: {
+        ru: "Плодам нужно время, чтобы налиться соком и светом — нельзя ускорить осень, дёргая дерево за ветви. Семёрка Пентаклей — это мудрая пауза садовника, который честно сделал свою работу, опёрся на лопату и спокойно смотрит, как зреет урожай. Доверяй тем корням, которые ты уже заложил, и дай времени довершить начатое.",
+        en: "Fruits need time to fill with juice and light—you cannot hurry autumn by pulling at the branches. The Seven of Pentacles is the wise pause of a gardener who has done his honest work, leans on his spade, and calmly watches the harvest ripen. Trust the roots you have already laid, and let time complete what you began."
+      },
+      question: {
+        ru: "Хватает ли тебе терпения доверять заложенным корням и дать времени спокойно довершить начатое?",
+        en: "Do you have the patience to trust the roots you have laid and let time calmly complete what you began?"
+      }
+    },
+    "eight-of-pentacles": {
+      description: {
+        ru: "Настоящее мастерство рождается не из вдохновения на один час, а из тихой, честной любви к своему ремеслу. Восьмёрка Пентаклей — это труд как покой: когда руки заняты делом, шум мира стихает, а каждый новый штрих резца ложится точнее предыдущего. Здесь человек не гонится за быстрой наградой — он просто делает свою работу так хорошо, как только умеет, и в этом обретает силу.",
+        en: "True mastery is born not from an hour’s fleeting inspiration, but from a quiet, honest love for one’s craft. The Eight of Pentacles is labor as peace: when the hands are busy with work, the noise of the world fades and each new stroke of the chisel lands truer than the last. Here one chases no quick reward—one simply does the work as well as possible, and finds strength in that."
+      },
+      question: {
+        ru: "В каком деле тихая, честная любовь к ремеслу без гонки за быстрой наградой вернёт тебе внутреннюю силу?",
+        en: "In what work will quiet, honest love for your craft—without chasing quick reward—restore your inner strength?"
+      }
+    },
+    "nine-of-pentacles": {
+      description: {
+        ru: "Высшая награда за честный труд — не праздность, а тихая, независимая свобода стоять на своей земле и знать: всё вокруг создано твоими руками. Девятка Пентаклей — это зрелый покой хозяйки, которой не нужно никому ничего доказывать; она сама вырастила свой сад, собрала урожай и теперь с достоинством принимает плоды своей силы, ума и терпения.",
+        en: "The highest reward for honest work is not idleness, but the quiet, independent freedom of standing on your own land knowing everything around was created by your own hands. The Nine of Pentacles is the mature peace of a keeper who needs to prove nothing to anyone; she grew her own garden, gathered the harvest, and now receives with dignity the fruits of her strength, mind, and patience."
+      },
+      question: {
+        ru: "Умеешь ли ты стоять на своей земле и с тихим достоинством принимать плоды собственной силы, ума и терпения?",
+        en: "Can you stand on your own ground and receive with quiet dignity the fruits of your own strength, mind, and patience?"
+      }
+    },
+    "ten-of-pentacles": {
+      description: {
+        ru: "Высшая полнота земного пути — когда плоды твоих рук становятся тёплым домом для тех, кто идёт следом. Десятка Пентаклей — это не сундук, запертый на замок, а живой семейный круг, ремесло, переданное детям, и тихая уверенность в завтрашнем дне: всё лучшее, что ты построил, вырастил и сберёг, пустило глубокие корни и продолжает жить в родных людях.",
+        en: "The highest fullness of the earthly path is when the fruits of your hands become a warm home for those who follow. The Ten of Pentacles is not a locked chest, but a living family circle, a craft passed on, and quiet confidence in tomorrow: everything best you have built, grown, and kept has sunk deep roots and lives on in the people dear to you."
+      },
+      question: {
+        ru: "Что из построенного, выращенного и сбережённого тобой пустило глубокие корни и станет тёплым домом для тех, кто идёт следом?",
+        en: "What that you have built, grown, and kept has sunk deep roots to become a warm home for those who follow?"
+      }
+    },
+    "page-of-pentacles": {
+      description: {
+        ru: "Большое дело начинается не с громких обещаний, а с честного ученичества и ясных, увлечённых глаз. Паж Пентаклей напоминает: не бойся быть новичком, когда держишь в руках свой первый замысел — иногда самый прочный успех вырастает из тихого восхищения тем, как устроен мир.",
+        en: "A great endeavor begins not with loud promises, but with honest apprenticeship and clear, eager eyes. The Page of Pentacles reminds you: do not fear being a beginner when holding your first design—sometimes the most lasting success grows from quiet wonder at how the world is made."
+      },
+      question: {
+        ru: "Не боишься ли ты быть новичком с ясными, увлечёнными глазами, держа в руках свой первый замысел?",
+        en: "Are you unafraid to be a beginner with clear, eager eyes while holding your first design in your hands?"
+      }
+    },
+    "knight-of-pentacles": {
+      description: {
+        ru: "Когда впереди туман и непонятно, куда сделать следующий шаг, не жди знака с неба — просто берись за своё дело и делай его на совесть. Рыцарь Пентаклей напоминает: неважно, какое именно ремесло или задачу ты держишь в руках — именно честный труд, терпение и ответственность за результат сами становятся тем светом, который прокладывает тебе дорогу и даёт твёрдую опору под ногами.",
+        en: "When fog lies ahead and the next step seems unclear, do not wait for a sign from the sky—simply take up your work and do it conscientiously. The Knight of Pentacles reminds you: no matter what craft or task you hold, honest labor, patience, and responsibility for the outcome become the very light that clears your road and gives firm ground beneath your feet."
+      },
+      question: {
+        ru: "Готов ли ты прямо сейчас взяться за своё дело на совесть, чтобы сам твой труд стал светом, прокладывающим дорогу сквозь туман?",
+        en: "Are you ready to take up your work conscientiously right now so your labor itself becomes the light clearing your path through the fog?"
+      }
+    },
+    "queen-of-pentacles": {
+      description: {
+        ru: "Высшая власть в мире земли принадлежит не тому, кто унаследовал чужое богатство, а тому, кто вырастил, построил и создал всё сам — и от этого умеет делиться от чистого сердца. Королева Пентаклей — это мудрая, сильная женщина-труженица, прошедшая весь путь мастерства своими руками: она знает цену каждому плоду и каждой монете, поэтому её дом всегда открыт, стол полон, а щедрость не истощает её, потому что опирается на собственную силу.",
+        en: "True sovereignty in the realm of earth belongs not to one who inherited another’s wealth, but to one who grew, built, and created everything herself—and therefore knows how to share from a pure heart. The Queen of Pentacles is a wise, strong woman of craft who walked the entire path with her own hands: knowing the worth of every fruit and every coin, her home is always open, her table full, and her generosity never depletes her because it rests on her own strength."
+      },
+      question: {
+        ru: "Кого согреет твой открытый дом и щедрость от чистого сердца, опирающаяся на твою собственную силу?",
+        en: "Whom will your open home and pure-hearted generosity warm, resting as they do on your own strength?"
+      }
+    },
+    "king-of-pentacles": {
+      description: {
+        ru: "Высшая зрелость в мире земли — это не власть ради власти, а спокойная сила человека, который сам прошёл путь от первого шага до большого дела, построил надёжный дом для многих и отвечает за каждое своё слово. Король Пентаклей напоминает: истинный хозяин своей жизни не суетится и не хвастает богатством — он умеет превращать замыслы в прочную реальность, защищать тех, кто рядом, и оставлять после себя плодородную, живую землю.",
+        en: "True maturity in the realm of earth is not power for its own sake, but the calm strength of one who walked the road from the first step to a great work, built a reliable home for many, and answers for every word. The King of Pentacles reminds you: the true master of his life neither rushes nor boasts of wealth—he turns designs into lasting reality, protects those beside him, and leaves fertile, living earth behind."
+      },
+      question: {
+        ru: "Какую прочную реальность ты выстраиваешь сегодня, оставляя после себя плодородную, живую землю для тех, кто рядом?",
+        en: "What lasting reality are you building today, leaving fertile, living earth behind for those beside you?"
+      }
+    }
+  };
 
+  const pentaclesMeta = {
+    element: { ru: "Земля", en: "Earth" },
+    direction: { ru: "Север", en: "North" },
+    season: { ru: "Осень", en: "Autumn" },
+    voice: {
+      ru: "Живой диалог · ChatGPT, Gemini",
+      en: "Live Dialogue · ChatGPT, Gemini"
+    }
+  };
     const minorCards = suits.flatMap((suit) =>
     ranks.map((rank) => {
       const id = `${rank.id}-of-${suit.id}`;
@@ -300,8 +451,15 @@
       const labelEn = rank.isCourt ? `${suit.en} · Court Card` : `${suit.en} · ${suit.elementEn}`;
       const labelRu = rank.isCourt ? `${suit.nomRu} · Карта Двора` : `${suit.nomRu} · ${suit.elementRu}`;
 
-      const swordData = suit.id === "swords" ? swordsContent[id] : null;
-      const isAuthoredSword = Boolean(swordData);
+            const swordData = suit.id === "swords" ? swordsContent[id] : null;
+      const pentacleData = suit.id === "pentacles" ? pentaclesContent[id] : null;
+
+      const authoredData = swordData || pentacleData;
+      const authoredMeta = swordData
+        ? swordsMeta
+        : pentacleData
+          ? pentaclesMeta
+          : null;
 
       return {
         id,
@@ -313,10 +471,10 @@
         name: { en, ru },
         subtitle: { en: labelEn, ru: labelRu },
         image: customMinorImages[id] || "images/cards/card-placeholder.svg",
-        description: swordData?.description || AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `${suit.en} Minor Arcana`, `Младший Аркан масти ${suit.ru}`),
-        ...(isAuthoredSword ? {
-          question: swordData.question,
-          ...swordsMeta
+        description: authoredData?.description || AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `${suit.en} Minor Arcana`, `Младший Аркан масти ${suit.ru}`),
+        ...(authoredData ? {
+        question: authoredData.question,
+        ...authoredMeta
         } : {}),
         keywords: {
           en: [en.toLowerCase(), rank.en.toLowerCase(), suit.id, rank.isCourt ? "court" : "minor arcana"],
