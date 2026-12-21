@@ -1420,8 +1420,9 @@ readingContinue: 'Continue',
         shareFailed: 'Copy the link from your browser address bar.',
         personalReadingLink: 'Order extended reading ↗',
         cardManifestoLabel: 'Manifesto',
-cardMeaningLabel: 'Meaning',
-cardQuestionLabel: 'A Question to Reflect On',
+        cardMeaningLabel: 'Meaning',
+        cardVoiceLabel: 'AI Voice',
+        cardQuestionLabel: 'A Question to Reflect On',
         thresholdEyebrow: 'Daily Spread Limit',
         thresholdTitle: 'Today’s 3 spreads are complete',
         thresholdText: 'Free daily spreads renew tomorrow. Browse mode remains open to inspect any card in 3D, or continue with a personal reading or edition on Boosty.',
@@ -1431,12 +1432,12 @@ cardQuestionLabel: 'A Question to Reflect On',
         boostyTitle: 'Continue to Boosty',
         boostyText: 'Digital and print editions of The Arcana Code, personal readings, and project notes from The Archetypes of AI are available on the author’s Boosty page.',
         boostyGo: 'Open boosty.to ↗',
-deckOrderEyebrow: 'THE ARCANA CODE',
-deckOrderTitle: 'Order the Deck',
-deckOrderText: 'Choose your preferred platform to order the deck.',
-deckOrderLava: 'Continue to Lava ↗',
-deckOrderBoosty: 'Continue to Boosty ↗',
-closeBtn: 'Close',
+        deckOrderEyebrow: 'THE ARCANA CODE',
+        deckOrderTitle: 'Order the Deck',
+        deckOrderText: 'Choose your preferred platform to order the deck.',
+        deckOrderLava: 'Continue to Lava ↗',
+        deckOrderBoosty: 'Continue to Boosty ↗',
+        closeBtn: 'Close',
         previewBadge: 'Author Preview',
         previewLimitBtn: 'Limit 3/3 Modal',
         previewBoostyBtn: 'Boosty Modal',
@@ -1541,21 +1542,21 @@ closeBtn: 'Close',
         personalText: 'Закажите глубокий персональный расклад на колоде «Код Арканов» или создание уникальной 79-й карты с вашим портретом и личным сюжетом.',
         personalLink: 'Заказать через Boosty ↗',
         personalLink: 'Выбрать формат разбора ↗',
-readingEyebrow: 'Индивидуальное прочтение',
-readingTitle: 'Ключи к вопросу',
-readingSubtitle: 'Выберите глубину прочтения. Каждый Аркан открывает новую грань вашего вопроса.',
-readingQuestionLabel: 'Ваш вопрос',
-readingQuestionPlaceholder: 'Напишите вопрос, который хотите исследовать...',
-readingEmailLabel: 'Ваш e-mail *',
-readingEmailNote: 'На этот адрес мы отправим электронный чек об оплате.',
-readingPlan1Title: 'Один Аркан — Первый ключ',
-readingPlan1Text: 'Один символ открывает дверь к ответу.',
-readingPlan2Title: 'Два Аркана — Два ключа',
-readingPlan2Text: 'Два символа раскрывают скрытые связи.',
-readingPlan3Title: 'Три Аркана — Три ключа',
-readingPlan3Text: 'Три символа складываются в целостную картину.',
-readingPaymentNote: 'Выберите формат. Переход к оплате появится после подключения платёжных ссылок.',
-readingContinue: 'Продолжить',
+        readingEyebrow: 'Индивидуальное прочтение',
+        readingTitle: 'Ключи к вопросу',
+        readingSubtitle: 'Выберите глубину прочтения. Каждый Аркан открывает новую грань вашего вопроса.',
+        readingQuestionLabel: 'Ваш вопрос',
+        readingQuestionPlaceholder: 'Напишите вопрос, который хотите исследовать...',
+        readingEmailLabel: 'Ваш e-mail *',
+        readingEmailNote: 'На этот адрес мы отправим электронный чек об оплате.',
+        readingPlan1Title: 'Один Аркан — Первый ключ',
+        readingPlan1Text: 'Один символ открывает дверь к ответу.',
+        readingPlan2Title: 'Два Аркана — Два ключа',
+        readingPlan2Text: 'Два символа раскрывают скрытые связи.',
+        readingPlan3Title: 'Три Аркана — Три ключа',
+        readingPlan3Text: 'Три символа складываются в целостную картину.',
+        readingPaymentNote: 'Выберите формат. Переход к оплате появится после подключения платёжных ссылок.',
+        readingContinue: 'Продолжить',
         portfolio: 'Портфолио ↗',
         previewLink: 'Режим автора',
         footerCopy: '«Код Арканов» · The Arcana Code',
@@ -1570,6 +1571,7 @@ readingContinue: 'Продолжить',
         personalReadingLink: 'Расширенный разбор ↗',
         cardManifestoLabel: 'Манифест',
         cardMeaningLabel: 'Значение',
+        cardVoiceLabel: 'Голос ИИ',
         cardQuestionLabel: 'Вопрос для размышления',
         thresholdEyebrow: 'Дневной лимит раскладов',
         thresholdTitle: 'Три расклада на сегодня завершены',
@@ -1809,12 +1811,12 @@ if (deckBoostyOption) {
     const val = (obj) => (obj && typeof obj === 'object' ? (obj[lang] ?? obj.en ?? '') : (obj ?? ''));
     const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const nameOf = (c) => val(c.name);
-const subtitleOf = (c) => val(c.subtitle) || (c.arcana === 'major' ? `${t('filterMajor')} · ${c.number}` : `${c.suit || ''}`);
-const descOf = (c) => val(c.description);
-const manifestoOf = (c) => val(c.manifesto);
-const meaningOf = (c) => val(c.meaning);
-const questionOf = (c) => val(c.question);
-
+    const subtitleOf = (c) => val(c.subtitle) || (c.arcana === 'major' ? `${t('filterMajor')} · ${c.number}` : `${c.suit || ''}`);
+    const descOf = (c) => val(c.description);
+    const manifestoOf = (c) => val(c.manifesto);
+    const meaningOf = (c) => val(c.meaning);
+    const questionOf = (c) => val(c.question);
+    const voiceOf = (c) => val(c.voice);
     // =========================================================================
     // Unified Instant MediaCache (img.decode() + Shared Three.js Texture Cache)
     // =========================================================================
@@ -2477,6 +2479,12 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
           <article class="pushup-card" data-pushup-idx="${i}">
             <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
             <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
+            ${voiceOf(c) ? `
+  <div class="pushup-question">
+    <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
+    <p>${escapeHtml(voiceOf(c))}</p>
+  </div>
+` : ''}
             ${manifestoOf(c) || meaningOf(c) ? `
   ${manifestoOf(c) ? `
     <div class="pushup-question">
@@ -2729,6 +2737,7 @@ if (deckBoostyOption) {
           </div>
           <h3>${escapeHtml(nameOf(c))}</h3>
           <div class="model-line">${escapeHtml(subtitleOf(c))}</div>
+        ${voiceOf(c) ? `<div class="model-line">${escapeHtml(voiceOf(c))}</div>` : ''}
         </button>
       `).join('');
 
