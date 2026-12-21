@@ -70,11 +70,11 @@
   }));
 
   const suits = [
-    { id: "wands", en: "Wands", ru: "Жезлов", nomRu: "Жезлы", elementEn: "South · Fire", elementRu: "Юг · Огонь" },
-    { id: "cups", en: "Cups", ru: "Кубков", nomRu: "Кубки", elementEn: "West · Water", elementRu: "Запад · Вода" },
-    { id: "swords", en: "Swords", ru: "Мечей", nomRu: "Мечи", elementEn: "East · Air", elementRu: "Восток · Воздух" },
-    { id: "pentacles", en: "Pentacles", ru: "Пентаклей", nomRu: "Пентакли", elementEn: "North · Earth", elementRu: "Север · Земля" }
-  ];
+  { id: "wands", en: "Wands", ru: "Жезлов", nomRu: "Жезлы", elementEn: "South · Fire", elementRu: "Юг · Огонь" },
+  { id: "cups", en: "Cups", ru: "Кубков", nomRu: "Кубки", elementEn: "East · Water", elementRu: "Восток · Вода" },
+  { id: "swords", en: "Swords", ru: "Мечей", nomRu: "Мечи", elementEn: "North · Air", elementRu: "Север · Воздух" },
+  { id: "pentacles", en: "Pentacles", ru: "Пентаклей", nomRu: "Пентакли", elementEn: "West · Earth", elementRu: "Запад · Земля" }
+];
 
   const ranks = [
     { id: "ace", en: "Ace", ru: "Туз", number: "Ace", isCourt: false },
@@ -289,6 +289,148 @@
     voice: {
       ru: "Живой диалог · ChatGPT, Gemini, Алиса, Sola",
       en: "Live Dialogue · ChatGPT, Gemini, Alice, Sola"
+    }
+  };
+    const cupsContent = {
+    "ace-of-cups": {
+      description: {
+        ru: "Первый чистый глоток радости, когда сердце открыто без страха и расчёта. Туз Кубков напоминает: полнота жизни не ждёт особого повода — она переливается через край прямо сейчас, в этом самом мгновении.",
+        en: "The first pure sip of joy when the heart is open without fear or calculation. The Ace of Cups reminds you: the fullness of life waits for no special occasion—it overflows right now, in this very moment."
+      },
+      question: {
+        ru: "Готов ли ты открыть сердце живому мгновению без страха и расчёта прямо сейчас?",
+        en: "Are you ready to open your heart to the living moment without fear or calculation right now?"
+      }
+    },
+    "two-of-cups": {
+      description: {
+        ru: "Встреча двух живых миров на равных. Двойка Кубков — это не потеря себя в другом, а тихая радость, когда два человека поднимают чаши навстречу друг другу в общем тёплом моменте.",
+        en: "The meeting of two living worlds as equals. The Two of Cups is not losing yourself in another, but the quiet joy of two people raising their cups toward each other in a shared warm moment."
+      },
+      question: {
+        ru: "Умеешь ли ты поднять чашу навстречу другому на равных, не теряя себя в этом союзе?",
+        en: "Can you raise your cup toward another as an equal without losing yourself in the bond?"
+      }
+    },
+    "three-of-cups": {
+      description: {
+        ru: "Радость, разделённая с близкими, умножается. Тройка Кубков — это тёплый круг единомышленников, лёгкий смех без оглядки и благодарность за тех, с кем можно просто праздновать живой миг.",
+        en: "Joy shared with those close to you multiplies. The Three of Cups is a warm circle of kindred spirits, easy laughter without looking back, and gratitude for those with whom you can simply celebrate the living moment."
+      },
+      question: {
+        ru: "Позволяешь ли ты себе просто праздновать живой миг в кругу тех, кто разделяет твою радость?",
+        en: "Do you allow yourself to simply celebrate the living moment in the circle of those who share your joy?"
+      }
+    },
+    "four-of-cups": {
+      description: {
+        ru: "Иногда сердце устаёт от впечатлений и закрывается от нового, не замечая тихого дара, который жизнь протягивает прямо сейчас. Четвёрка Кубков просит поднять взгляд от собственных раздумий и увидеть живой свет вокруг.",
+        en: "Sometimes the heart grows tired of impressions and closes off from the new, missing the quiet gift life is extending right now. The Four of Cups asks you to lift your gaze from inward brooding and see the living light around you."
+      },
+      question: {
+        ru: "Поднимешь ли ты взгляд от собственных раздумий, чтобы увидеть тихий дар, который жизнь протягивает прямо сейчас?",
+        en: "Will you lift your gaze from inward brooding to see the quiet gift life is extending to you right now?"
+      }
+    },
+    "five-of-cups": {
+      description: {
+        ru: "В нашей философии живого отклика Пятёрка Кубков — это не безысходное отчаяние, а честное проживание утраты, которое не закрывает глаза на то, что ещё живо и наполнено. Когда часть воды пролилась, важно дать себе погрустить, но потом обернуться и увидеть два полных кубка за спиной и живой мост через реку.",
+        en: "In our philosophy of living response, the Five of Cups is not hopeless despair, but an honest living through loss that does not blind itself to what remains alive and full. When part of the water has spilled, it matters to let yourself grieve—and then turn around to see two full cups behind you and a living bridge across the river."
+      },
+      question: {
+        ru: "Готов ли ты, честно прожив утрату, обернуться и увидеть два полных кубка за спиной и живой мост через реку?",
+        en: "Having honestly grieved your loss, are you ready to turn around and see the two full cups behind you and the living bridge across the river?"
+      }
+    },
+    "seven-of-cups": {
+      description: {
+        ru: "Когда перед глазами сразу семь заманчивых отражений, легко потеряться в грёзах и забыть, что реально, а что — лишь дымка на воде. Семёрка Кубков учит отличать живой зов сердца от красивых иллюзий.",
+        en: "When seven tempting reflections appear before your eyes at once, it is easy to get lost in daydreams and forget what is real and what is merely mist upon the water. The Seven of Cups teaches you to tell the living call of the heart from pretty illusions."
+      },
+      question: {
+        ru: "Отличишь ли ты живой зов своего сердца от красивой, но пустой дымки на воде?",
+        en: "Can you tell the living call of your heart apart from pretty yet empty mist upon the water?"
+      }
+    },
+    "eight-of-cups": {
+      description: {
+        ru: "Иногда даже у тихой, наполненной воды наступает вечер, когда сердце чувствует: прежняя гавань уже прожита до дна, и пора уйти навстречу более глубокой правде. Восьмёрка Кубков — это не бегство от любви, а честное прощание с тем, что больше не даёт расти.",
+        en: "Sometimes even beside quiet, full waters an evening arrives when the heart knows the old harbor has been lived to its depths, and it is time to walk toward a deeper truth. The Eight of Cups is not fleeing from love, but an honest farewell to what no longer lets you grow."
+      },
+      question: {
+        ru: "Хватит ли тебе честности проститься с гаванью, которая уже прожита до дна, и уйти навстречу более глубокой правде?",
+        en: "Have you the honesty to bid farewell to a harbor already lived to its depths and walk toward a deeper truth?"
+      }
+    },
+    "nine-of-cups": {
+      description: {
+        ru: "Счастье не требует громких фанфар — оно живёт в умении по-настоящему насладиться тем, что уже есть в твоих руках. Девятка Кубков — это тёплая благодарность за прожитый путь и вкус сегодняшнего вечера.",
+        en: "Happiness requires no loud fanfare—it lives in the ability to truly savor what is already in your hands. The Nine of Cups is warm gratitude for the path walked and the taste of this very evening."
+      },
+      question: {
+        ru: "Умеешь ли ты по-настоящему насладиться тем, что уже держишь в руках, с тихой благодарностью за прожитый путь?",
+        en: "Can you truly savor what you already hold in your hands with quiet gratitude for the path you have walked?"
+      }
+    },
+    "ten-of-cups": {
+      description: {
+        ru: "Высшая радость Кубков — это чувство настоящего дома и живой связи с теми, кто рядом. Десятка Кубков напоминает: когда в сердце мир и благодарность, свет над головой складывается в радугу.",
+        en: "The highest joy of Cups is the feeling of a true home and living bond with those beside you. The Ten of Cups reminds you: when peace and gratitude live in the heart, the light overhead gathers into a rainbow."
+      },
+      question: {
+        ru: "Что наполняет твоё сердце тем миром и благодарностью, от которых свет над головой складывается в радугу?",
+        en: "What fills your heart with the peace and gratitude that turn the light overhead into a rainbow?"
+      }
+    },
+    "page-of-cups": {
+      description: {
+        ru: "Вдохновение приходит туда, где нет бронежилета из цинизма. Паж Кубков напоминает: не бойся выглядеть наивным, когда мир предлагает тебе чудо — иногда самое важное начинается с тихого удивления.",
+        en: "Inspiration arrives where there is no armor of cynicism. The Page of Cups reminds you: do not fear looking naive when the world offers you a wonder—sometimes what matters most begins with quiet astonishment."
+      },
+      question: {
+        ru: "Готов ли ты снять броню цинизма и позволить себе тихое удивление, когда мир предлагает чудо?",
+        en: "Are you ready to take off the armor of cynicism and allow yourself quiet astonishment when the world offers a wonder?"
+      }
+    },
+    "knight-of-cups": {
+      description: {
+        ru: "Движение, в котором нет спешки и завоевания. Рыцарь Кубков не мчится в атаку — он спокойно идёт навстречу миру, неся полную золотую чашу так, чтобы не расплескать ни капли.",
+        en: "Movement without haste or conquest. The Knight of Cups does not charge into battle—he walks calmly toward the world, carrying a full golden cup so as not to spill a single drop."
+      },
+      question: {
+        ru: "Несёшь ли ты свою полную чашу навстречу миру бережно и без суеты, не расплескав ни капли?",
+        en: "Are you carrying your full cup toward the world gently and without haste, without spilling a single drop?"
+      }
+    },
+    "queen-of-cups": {
+      description: {
+        ru: "Настоящая эмпатия не тонет в чужих бурях — она становится тихой гаванью. Королева Кубков умеет слушать сердцем, не теряя собственной опоры, и щедро делится теплом с теми, кто рядом.",
+        en: "True empathy does not drown in another’s storms—it becomes a quiet harbor. The Queen of Cups knows how to listen with the heart without losing her own ground, generously sharing warmth with those nearby."
+      },
+      question: {
+        ru: "Умеешь ли ты слушать чужую бурю сердцем, оставаясь тихой гаванью и не теряя собственной опоры?",
+        en: "Can you listen to another’s storm with your heart while remaining a quiet harbor and keeping your own ground?"
+      }
+    },
+    "king-of-cups": {
+      description: {
+        ru: "Мудрость сердца — это способность оставаться спокойным, даже когда вокруг поднимается ветер. Король Кубков не подавляет чувства, а управляет ими с достоинством и щедростью, превращая опыт в опору для других.",
+        en: "Wisdom of the heart is the ability to remain calm even when wind rises all around. The King of Cups does not suppress feelings, but guides them with dignity and generosity, turning experience into support for others."
+      },
+      question: {
+        ru: "Сохраняешь ли ты спокойствие и достоинство сердца посреди ветра, превращая свой опыт в опору для других?",
+        en: "Do you keep calm and dignity of heart amidst the wind, turning your experience into support for others?"
+      }
+    }
+  };
+
+  const cupsMeta = {
+    element: { ru: "Вода", en: "Water" },
+    direction: { ru: "Восток", en: "East" },
+    season: { ru: "Весна", en: "Spring" },
+    voice: {
+      ru: "Живой диалог · ChatGPT, Gemini",
+      en: "Live Dialogue · ChatGPT, Gemini"
     }
   };
   const pentaclesContent = {
