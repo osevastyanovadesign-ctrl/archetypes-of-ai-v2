@@ -1205,28 +1205,45 @@ gap: 5px;
         placeholder="Напишите вопрос, который хотите исследовать..."
       ></textarea>
 
-      <div class="reading-plans" role="group" aria-label="Reading format">
-        <button class="reading-plan" type="button" data-reading-plan="1" aria-pressed="false">
-          <span class="reading-plan-number">I</span>
-          <span class="reading-plan-title" data-i18n="readingPlan1Title">Один Аркан — Первый ключ</span>
-          <span class="reading-plan-description" data-i18n="readingPlan1Text">Один символ открывает дверь к ответу.</span>
-          <span class="reading-plan-price" data-reading-price="1">190 ₽</span>
-        </button>
+      
+<div class="reading-plans" role="group" aria-label="Reading format">
+  <button class="reading-plan" type="button" data-reading-plan="1" aria-pressed="false">
+    <span class="reading-plan-number">I</span>
+    <span class="reading-plan-title" data-i18n="readingPlan1Title">Один Аркан — Первый ключ</span>
+    <span class="reading-plan-description" data-i18n="readingPlan1Text">Один символ открывает дверь к ответу.</span>
+    <span class="reading-plan-price" data-reading-price="1">190 ₽</span>
+  </button>
 
-        <button class="reading-plan" type="button" data-reading-plan="2" aria-pressed="false">
-          <span class="reading-plan-number">II</span>
-          <span class="reading-plan-title" data-i18n="readingPlan2Title">Два Аркана — Два ключа</span>
-          <span class="reading-plan-description" data-i18n="readingPlan2Text">Два символа раскрывают скрытые связи.</span>
-          <span class="reading-plan-price" data-reading-price="2">390 ₽</span>
-        </button>
+  <button class="reading-plan" type="button" data-reading-plan="2" aria-pressed="false">
+    <span class="reading-plan-number">II</span>
+    <span class="reading-plan-title" data-i18n="readingPlan2Title">Два Аркана — Два ключа</span>
+    <span class="reading-plan-description" data-i18n="readingPlan2Text">Два символа раскрывают скрытые связи.</span>
+    <span class="reading-plan-price" data-reading-price="2">390 ₽</span>
+  </button>
 
-        <button class="reading-plan" type="button" data-reading-plan="3" aria-pressed="false">
-          <span class="reading-plan-number">III</span>
-          <span class="reading-plan-title" data-i18n="readingPlan3Title">Три Аркана — Три ключа</span>
-          <span class="reading-plan-description" data-i18n="readingPlan3Text">Три символа складываются в целостную картину.</span>
-          <span class="reading-plan-price" data-reading-price="3">590 ₽</span>
-        </button>
-      </div>
+  <button class="reading-plan" type="button" data-reading-plan="3" aria-pressed="false">
+    <span class="reading-plan-number">III</span>
+    <span class="reading-plan-title" data-i18n="readingPlan3Title">Три Аркана — Три ключа</span>
+    <span class="reading-plan-description" data-i18n="readingPlan3Text">Три символа складываются в целостную картину.</span>
+    <span class="reading-plan-price" data-reading-price="3">590 ₽</span>
+  </button>
+</div>
+
+<div class="reading-email-wrap">
+  <label class="reading-question-label" for="readingEmail" data-i18n="readingEmailLabel">Ваш e-mail</label>
+  <input
+    class="reading-question reading-email"
+    id="readingEmail"
+    type="email"
+    maxlength="254"
+    autocomplete="email"
+    inputmode="email"
+    required
+    data-i18n-placeholder="readingEmailPlaceholder"
+    placeholder="name@example.com"
+  >
+</div>
+
 
       <p class="reading-payment-note" data-i18n="readingPaymentNote">Выберите формат. Переход к оплате появится после подключения платёжных ссылок.</p>
       <button class="button reading-continue" id="readingContinue" type="button" disabled data-i18n="readingContinue">Продолжить</button>
