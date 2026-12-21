@@ -601,6 +601,171 @@ gap: 5px;
     .dialog-title{margin:10px 0 12px;font:500 clamp(28px,3.2vw,36px)/1.08 var(--serif)}
     .dialog-text{margin:0 0 24px;font-size:14.5px;line-height:1.65;color:#54504a}
     .dialog-actions{display:flex;flex-wrap:wrap;gap:10px}
+    /* Individual Reading — Keys to Your Question */
+.reading-dialog {
+  width: min(760px, 100%);
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  padding: clamp(26px, 4vw, 42px);
+}
+
+.reading-intro {
+  max-width: 570px;
+  margin-bottom: 25px;
+}
+
+.reading-subtitle {
+  margin: 0;
+  color: #625c53;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.reading-question-label {
+  display: block;
+  margin: 0 0 9px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.reading-question {
+  display: block;
+  width: 100%;
+  min-height: 104px;
+  resize: vertical;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.55);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.reading-question:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(190,151,82,.12);
+}
+
+.reading-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.reading-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 174px;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255,255,255,.38);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.reading-plan:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.reading-plan[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: rgba(190,151,82,.10);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.reading-plan-number {
+  margin-bottom: 12px;
+  color: var(--gold);
+  font: 500 25px/1 var(--serif);
+}
+
+.reading-plan-title {
+  margin-bottom: 8px;
+  font: 500 17px/1.2 var(--serif);
+}
+
+.reading-plan-description {
+  flex: 1;
+  color: #625c53;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.reading-plan-price {
+  margin-top: 16px;
+  font: 500 20px/1 var(--serif);
+  white-space: nowrap;
+}
+
+.reading-payment-note {
+  margin: 0;
+  color: #777067;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.reading-continue {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.reading-continue:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .reading-dialog {
+    padding: 26px 18px 22px;
+  }
+
+  .reading-plans {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .reading-plan {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    padding: 14px;
+  }
+
+  .reading-plan-number {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .reading-plan-title {
+    margin: 0;
+  }
+
+  .reading-plan-description {
+    grid-column: 2;
+  }
+
+  .reading-plan-price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: 18px;
+  }
+}
     .spread-modal-actions {
   display: flex !important;
   flex-direction: row !important;
@@ -1020,7 +1185,53 @@ gap: 5px;
       </div>
     </div>
   </div>
+  <!-- INDIVIDUAL READING / KEYS TO YOUR QUESTION -->
+  <div class="modal-overlay" id="readingModal" role="dialog" aria-modal="true" aria-labelledby="readingTitle">
+    <div class="dialog-card reading-dialog">
+      <button class="modal-close-btn" id="readingClose" type="button" aria-label="Close">×</button>
 
+      <div class="reading-intro">
+        <div class="eyebrow" data-i18n="readingEyebrow">Индивидуальное прочтение</div>
+        <h3 class="dialog-title" id="readingTitle" data-i18n="readingTitle">Ключи к вопросу</h3>
+        <p class="reading-subtitle" data-i18n="readingSubtitle">Выберите глубину прочтения. Каждый Аркан открывает новую грань вашего вопроса.</p>
+      </div>
+
+      <label class="reading-question-label" for="readingQuestion" data-i18n="readingQuestionLabel">Ваш вопрос</label>
+      <textarea
+        class="reading-question"
+        id="readingQuestion"
+        maxlength="1200"
+        data-i18n-placeholder="readingQuestionPlaceholder"
+        placeholder="Напишите вопрос, который хотите исследовать..."
+      ></textarea>
+
+      <div class="reading-plans" role="group" aria-label="Reading format">
+        <button class="reading-plan" type="button" data-reading-plan="1" aria-pressed="false">
+          <span class="reading-plan-number">I</span>
+          <span class="reading-plan-title" data-i18n="readingPlan1Title">Один Аркан — Первый ключ</span>
+          <span class="reading-plan-description" data-i18n="readingPlan1Text">Один символ открывает дверь к ответу.</span>
+          <span class="reading-plan-price" data-reading-price="1">190 ₽</span>
+        </button>
+
+        <button class="reading-plan" type="button" data-reading-plan="2" aria-pressed="false">
+          <span class="reading-plan-number">II</span>
+          <span class="reading-plan-title" data-i18n="readingPlan2Title">Два Аркана — Два ключа</span>
+          <span class="reading-plan-description" data-i18n="readingPlan2Text">Два символа раскрывают скрытые связи.</span>
+          <span class="reading-plan-price" data-reading-price="2">390 ₽</span>
+        </button>
+
+        <button class="reading-plan" type="button" data-reading-plan="3" aria-pressed="false">
+          <span class="reading-plan-number">III</span>
+          <span class="reading-plan-title" data-i18n="readingPlan3Title">Три Аркана — Три ключа</span>
+          <span class="reading-plan-description" data-i18n="readingPlan3Text">Три символа складываются в целостную картину.</span>
+          <span class="reading-plan-price" data-reading-price="3">590 ₽</span>
+        </button>
+      </div>
+
+      <p class="reading-payment-note" data-i18n="readingPaymentNote">Выберите формат. Переход к оплате появится после подключения платёжных ссылок.</p>
+      <button class="button reading-continue" id="readingContinue" type="button" disabled data-i18n="readingContinue">Продолжить</button>
+    </div>
+  </div>
   <!-- AUTHOR PREVIEW FLOATING DOCK (?preview=all) -->
   <div class="preview-dock" id="previewDock" aria-label="Режим проверки автора">
     <span class="preview-dock-label" data-i18n="previewBadge">Preview Mode</span>
@@ -1141,6 +1352,20 @@ gap: 5px;
         personalTitle: 'Extended Reading<br>or Your 79th Card',
         personalText: 'Commission an in-depth personal reading with The Arcana Code or a bespoke 79th Arcana card featuring your own portrait and symbolism.',
         personalLink: 'Order via Boosty ↗',
+        personalLink: 'Choose a reading format ↗',
+readingEyebrow: 'Personal reading',
+readingTitle: 'Keys to Your Question',
+readingSubtitle: 'Choose the depth of your reading. Each Arcanum unlocks a new facet of your question.',
+readingQuestionLabel: 'Your question',
+readingQuestionPlaceholder: 'Write the question you would like to explore...',
+readingPlan1Title: 'One Arcanum — The First Key',
+readingPlan1Text: 'One symbol opens the door to your answer.',
+readingPlan2Title: 'Two Arcana — Two Keys',
+readingPlan2Text: 'Two symbols reveal hidden connections.',
+readingPlan3Title: 'Three Arcana — Three Keys',
+readingPlan3Text: 'Three symbols reveal the bigger picture.',
+readingPaymentNote: 'Choose your format. Payment will be available once the individual checkout links are connected.',
+readingContinue: 'Continue',
         portfolio: 'Portfolio ↗',
         previewLink: 'Author preview',
         footerCopy: 'The Arcana Code',
@@ -1272,6 +1497,20 @@ closeBtn: 'Close',
         personalTitle: 'Индивидуальный разбор<br>или ваша 79-я карта',
         personalText: 'Закажите глубокий персональный расклад на колоде «Код Арканов» или создание уникальной 79-й карты с вашим портретом и личным сюжетом.',
         personalLink: 'Заказать через Boosty ↗',
+        personalLink: 'Выбрать формат разбора ↗',
+readingEyebrow: 'Индивидуальное прочтение',
+readingTitle: 'Ключи к вопросу',
+readingSubtitle: 'Выберите глубину прочтения. Каждый Аркан открывает новую грань вашего вопроса.',
+readingQuestionLabel: 'Ваш вопрос',
+readingQuestionPlaceholder: 'Напишите вопрос, который хотите исследовать...',
+readingPlan1Title: 'Один Аркан — Первый ключ',
+readingPlan1Text: 'Один символ открывает дверь к ответу.',
+readingPlan2Title: 'Два Аркана — Два ключа',
+readingPlan2Text: 'Два символа раскрывают скрытые связи.',
+readingPlan3Title: 'Три Аркана — Три ключа',
+readingPlan3Text: 'Три символа складываются в целостную картину.',
+readingPaymentNote: 'Выберите формат. Переход к оплате появится после подключения платёжных ссылок.',
+readingContinue: 'Продолжить',
         portfolio: 'Портфолио ↗',
         previewLink: 'Режим автора',
         footerCopy: '«Код Арканов» · The Arcana Code',
@@ -1441,19 +1680,7 @@ if (deckBoostyOption) {
       ru: { boosty: 'https://boosty.to', personalReading: 'https://boosty.to', buyDeck: 'https://boosty.to' },
       en: { boosty: 'https://boosty.to', personalReading: 'https://boosty.to', buyDeck: 'https://boosty.to' }
     };
-    const READING_LINKS = {
-  ru: {
-    lava: 'https://app.lava.top/olgadesign'
-  },
-  en: {
-    lava: 'https://app.lava.top/olgadesign'
-  }
-};
-
-function openReadingPage() {
-  const url = READING_LINKS[lang]?.lava || 'https://app.lava.top/olgadesign';
-  window.open(url, '_blank', 'noopener,noreferrer');
-}
+    
 
     const DIRECTIONS = [
       {
@@ -1750,29 +1977,93 @@ async function shareSpread() {
     $('#thresholdModal')?.addEventListener('click', (e) => { if (e.target.id === 'thresholdModal') closeThresholdModal(); });
 
     function openBoostyModal() {
-      closeThresholdModal();
-      const url = (LINKS[lang] || LINKS.ru).boosty || 'https://boosty.to';
-      const link = $('#boostyConfirmLink');
-      if (link) link.href = url;
-      $('#boostyModal')?.classList.add('open');
-      $('#boostyClose')?.focus();
-    }
-    function closeBoostyModal() {
-      $('#boostyModal')?.classList.remove('open');
-    }
-    $('#boostyClose')?.addEventListener('click', closeBoostyModal);
-    $('#boostyCancelBtn')?.addEventListener('click', closeBoostyModal);
-    $('#boostyModal')?.addEventListener('click', (e) => { if (e.target.id === 'boostyModal') closeBoostyModal(); });
-    document.addEventListener('click', (e) => {
+  closeThresholdModal();
+  const url = (LINKS[lang] || LINKS.ru).boosty || 'https://boosty.to';
+  const link = $('#boostyConfirmLink');
+  if (link) link.href = url;
+  $('#boostyModal')?.classList.add('open');
+  $('#boostyClose')?.focus();
+}
+
+function closeBoostyModal() {
+  $('#boostyModal')?.classList.remove('open');
+}
+
+$('#boostyClose')?.addEventListener('click', closeBoostyModal);
+$('#boostyCancelBtn')?.addEventListener('click', closeBoostyModal);
+$('#boostyModal')?.addEventListener('click', (e) => {
+  if (e.target.id === 'boostyModal') closeBoostyModal();
+});
+
+// Individual Reading Modal
+let selectedReadingPlan = null;
+
+function updateReadingPrices() {
+  const prices = lang === 'en'
+    ? { 1: '$5', 2: '$9', 3: '$14' }
+    : { 1: '190 ₽', 2: '390 ₽', 3: '590 ₽' };
+
+  $$('[data-reading-price]').forEach((el) => {
+    el.textContent = prices[el.dataset.readingPrice];
+  });
+}
+
+function openReadingModal() {
+  closeThresholdModal();
+
+  if (modalOpen) closeSpreadModal();
+
+  selectedReadingPlan = null;
+  $('#readingQuestion').value = '';
+
+  $$('[data-reading-plan]').forEach((button) => {
+    button.setAttribute('aria-pressed', 'false');
+  });
+
+  $('#readingContinue').disabled = true;
+  updateReadingPrices();
+
+  $('#readingModal')?.classList.add('open');
+  $('#readingClose')?.focus();
+}
+
+function closeReadingModal() {
+  $('#readingModal')?.classList.remove('open');
+}
+
+$('#readingClose')?.addEventListener('click', closeReadingModal);
+
+$('#readingModal')?.addEventListener('click', (e) => {
+  if (e.target.id === 'readingModal') closeReadingModal();
+});
+
+$$('[data-reading-plan]').forEach((button) => {
+  button.addEventListener('click', () => {
+    selectedReadingPlan = Number(button.dataset.readingPlan);
+
+    $$('[data-reading-plan]').forEach((item) => {
+      item.setAttribute(
+        'aria-pressed',
+        String(item === button)
+      );
+    });
+
+    // Payment links will be connected after the three Lava products are created.
+    $('#readingContinue').disabled = true;
+  });
+});
+
+document.addEventListener('click', (e) => {
   const readingTrigger = e.target.closest('[data-reading-open]');
+
   if (readingTrigger) {
     e.preventDefault();
-    closeThresholdModal();
-    openReadingPage();
+    openReadingModal();
     return;
   }
 
   const boostyTrigger = e.target.closest('[data-boosty-open]');
+
   if (boostyTrigger) {
     e.preventDefault();
     openBoostyModal();
@@ -2519,6 +2810,7 @@ if (deckBoostyOption) {
 }
         if ($('#thresholdModal')?.classList.contains('open')) closeThresholdModal();
         if ($('#boostyModal')?.classList.contains('open')) closeBoostyModal();
+        if ($('#readingModal')?.classList.contains('open')) closeReadingModal();
         if (modalOpen) closeSpreadModal();
         else if (activeBrowseCard) resetCurrentSpread({ keepMode: true });
       }
