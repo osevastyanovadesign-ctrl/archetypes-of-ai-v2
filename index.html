@@ -553,7 +553,7 @@
 /* Premium editorial layout — single card modal */
 @media (min-width: 761px) {
   .spread-modal[data-mode="browse"] .spread-composition {
-    grid-template-columns: minmax(300px, 360px) minmax(0, 490px);
+    grid-template-columns: minmax(320px, 380px) minmax(0, 490px);
     gap: clamp(32px, 4vw, 64px);
     align-items: center;
     justify-content: center;
@@ -563,6 +563,7 @@
     justify-self: center;
     align-self: center;
     margin-left: 0;
+    max-width: 380px;
   }
 
   .spread-modal[data-mode="browse"] .pushup-card {
@@ -610,11 +611,7 @@
   margin-top: 5px;
 }
 
-
-
-
-
-    /* Rounded Threshold & Boosty Modals */
+  /* Rounded Threshold & Boosty Modals */
     .dialog-card{position:relative;width:min(490px,100%);padding:34px 32px 30px;border-radius:var(--radius-modal);background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 32px 84px rgba(40,39,37,.24);animation:dialogPop .38s var(--ease-spring) both}
     @keyframes dialogPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
     .dialog-title{margin:10px 0 12px;font:500 clamp(28px,3.2vw,36px)/1.08 var(--serif)}
