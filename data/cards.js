@@ -21,11 +21,11 @@
   };
 
   function makePlaceholderDescription(enName, ruName, arcanaLabelEn, arcanaLabelRu) {
-    return {
-      en: `${enName} (${arcanaLabelEn}) unfolds within the Red Cat Tarot visual canon, watched over by the Maine Coon and the Red Dachshund. Its full author commentary is being prepared for publication and will explore how this archetype guides quiet daily reflection and intuitive reading.`,
-      ru: `Карта «${ruName}» (${arcanaLabelRu}) принадлежит авторскому канону колоды «Рыжий Кот» со сквозными хранителями — мейн-куном и рыжей таксой. Полный художественный текст этого Аркана готовится к публикации и раскроет его тихий символ, настроение и подсказку в раскладе.`
-    };
-  }
+  return {
+    en: `The full description of ${enName} (${arcanaLabelEn}) is being prepared for publication. It will explore the card's symbolism, atmosphere, and guidance for the reading.`,
+    ru: `Описание карты «${ruName}» (${arcanaLabelRu}) готовится к публикации. В полной версии будут раскрыты её символика, настроение и подсказка для расклада.`
+  };
+}
 
   const majorSpecs = [
     ["00-the-fool", "0", "The Fool", "Шут", "images/cards/00-the-fool.jpg"],
@@ -585,6 +585,159 @@
       en: "Live Dialogue · ChatGPT, Gemini"
     }
   };
+    const wandsContent = {
+    "ace-of-wands": {
+      description: {
+        ru: "Всякое большое приключение начинается не с готового расчёта, а с внезапной искры внутри — того самого живого толчка, когда сердце вдруг загорается и говорит: «Пора!». Туз Жезлов напоминает: жизнь не ждёт, пока исчезнут все сомнения и страхи; лови этот первый жар прямо сейчас, бери свой посох и делай шаг навстречу ветру, пока внутри горит смелость начинать с нуля.",
+        en: "Every great adventure begins not with a finished calculation, but with a sudden spark within—that living pulse when the heart catches fire and says, “Now!” The Ace of Wands reminds you: life does not wait for all doubts and fears to vanish; catch this first heat right now, take up your staff, and step into the wind while the courage to begin from scratch burns inside."
+      },
+      question: {
+        ru: "Готов ли ты шагнуть навстречу ветру прямо сейчас, не дожидаясь, пока исчезнут все сомнения?",
+        en: "Are you ready to step into the wind right now without waiting for every doubt to vanish?"
+      }
+    },
+    "two-of-wands": {
+      description: {
+        ru: "Ты уже стоишь на высоте и видишь перед собой весь мир, но в руках у тебя по-прежнему два выбора: остаться в привычной, безопасной гавани или шагнуть за край знакомой карты. Двойка Жезлов напоминает: настоящий путь начинается не тогда, когда ты долго смотришь вдаль и взвешиваешь шансы, а в ту секунду, когда ты принимаешь решение и выбираешь свой горизонт.",
+        en: "You already stand on high ground and see the whole world before you, yet two choices still rest in your hands: remain in a familiar, safe harbor or step beyond the edge of the known map. The Two of Wands reminds you: the true journey begins not while gazing into the distance weighing odds, but in the very second you decide and choose your horizon."
+      },
+      question: {
+        ru: "Что ты выберешь: остаться в привычной гавани или шагнуть за край знакомой карты?",
+        en: "What will you choose: staying in a familiar harbor or stepping beyond the edge of the known map?"
+      }
+    },
+    "three-of-wands": {
+      description: {
+        ru: "Твоя смелость уже пустила первые корни: ты отправил свои замыслы и гонцов в большой мир и теперь спокойно сидишь на перекрёстке дорог, наблюдая, как ветер несёт их к цели. Тройка Жезлов напоминает: не суетись и не дёргай судьбу за рукав — ты сделал свой ход честно, теперь дай миру ответить и смотри на горизонт широко, с тихой уверенностью человека, который знает цену своему замыслу.",
+        en: "Your courage has already taken its first roots: you have sent your plans and messengers out into the wide world and now sit calmly at the crossroads, watching the wind carry them toward their mark. The Three of Wands reminds you: do not fret or tug at fate’s sleeve—you made your move honestly, now let the world answer and look broadly to the horizon with the quiet confidence of one who knows the worth of their vision."
+      },
+      question: {
+        ru: "Умеешь ли ты спокойно ждать ветра перемен, не дёргая судьбу за рукав после того, как ход уже сделан?",
+        en: "Can you calmly await the wind of change without tugging at fate’s sleeve once your move is made?"
+      }
+    },
+    "four-of-wands": {
+      description: {
+        ru: "Победа и свобода ничего не стоят, если их не с кем разделить. Четвёрка Жезлов — это встреча путников с четырёх разных дорог у одного костра: момент, когда ты позволяешь себе выдохнуть, воткнуть посох в землю и сесть у огня с теми, кто тоже идёт своей дорогой. Здесь не нужно ничего доказывать и никуда бежать: разные люди, разные судьбы, но один тёплый огонь, на который можно опереться.",
+        en: "Victory and freedom mean little if there is no one to share them with. The Four of Wands is the gathering of travelers from four different roads around a single campfire—a moment to exhale, plant your staff in the earth, and sit by the fire with others walking their own paths. Here nothing needs proving and nowhere needs rushing: different people, different fates, yet one warm flame to lean on."
+      },
+      question: {
+        ru: "Позволяешь ли ты себе остановиться у общего костра и разделить тепло с теми, кто идёт рядом?",
+        en: "Do you allow yourself to pause by the shared campfire and share warmth with those walking beside you?"
+      }
+    },
+    "five-of-wands": {
+      description: {
+        ru: "Когда за одним костром собираются равные по силе характеры, спор неизбежен — у каждого свой корабль за спиной, свой опыт и свой взгляд на карту. Пятёрка Жезлов напоминает: не бойся жара разногласий и честного столкновения мнений. Это не вражда на уничтожение, а живой совет равных, в котором отсекаются слабые решения, рождается верный курс и закаляется твой собственный характер.",
+        en: "When characters equal in strength gather around one fire, debate is inevitable—each brings their own ship, experience, and reading of the map. The Five of Wands reminds you: do not fear the heat of disagreement and an honest clash of views. This is not hostility meant to destroy, but a living council of equals where weak choices fall away, the truest course is forged, and your own character is tempered."
+      },
+      question: {
+        ru: "Готов ли ты войти в честный спор равных, чтобы отсечь слабые решения и найти верный курс?",
+        en: "Are you ready to enter an honest debate among equals to cut away weak choices and find the truest course?"
+      }
+    },
+    "six-of-wands": {
+      description: {
+        ru: "После споров и риска ты сделал свой ход и вернулся с победой. Шестёрка Жезлов — это момент открытого признания, когда твоя смелость приносит зримый плод, а люди вокруг разделяют твою радость. Но главный урок карты в том, чтобы держать голову ясной: венок победителя греет лишь того, кто помнит, ради чего зажигал свой факел, и делит успех с теми, кто шёл рядом.",
+        en: "After debate and risk, you made your move and returned victorious. The Six of Wands is a moment of open recognition when your courage bears visible fruit and those around share your joy. Yet the card’s deeper lesson is to keep a clear head: the victor’s wreath warms only the one who remembers why they lit their torch and shares success with those who walked beside them."
+      },
+      question: {
+        ru: "Помнишь ли ты, ради чего зажигал свой факел, и с кем разделишь свет этой победы?",
+        en: "Do you remember why you first lit your torch, and with whom will you share the light of this victory?"
+      }
+    },
+    "seven-of-wands": {
+      description: {
+        ru: "Когда ты поднимаешься выше остальных, всегда находятся те, кто хочет потеснить тебя, потянуть за край плаща или сбить с выбранного курса. Семёрка Жезлов напоминает: настоящая сила не суетится и не кричит. Ты уже заслужил свою высоту — просто встань твёрдо, упри свой закалённый посох в камень и держи выбранный рубеж спокойно. У тебя есть ясность, опыт и преимущество высоты, а значит, тебе не нужно никому ничего доказывать — достаточно не отступать от своего выбора.",
+        en: "When you climb higher than the rest, there are always those who try to crowd you, tug at your cloak, or knock you off course. The Seven of Wands reminds you: true strength neither panics nor shouts. You have already earned your high ground—simply stand firm, plant your tempered staff into the stone, and hold your chosen line calmly. You hold clarity, experience, and the vantage of height, so you need prove nothing to anyone—only hold fast to your choice."
+      },
+      question: {
+        ru: "Готов ли ты спокойно и твёрдо защищать свою высоту и свой путь, даже когда стоишь один против ветра?",
+        en: "Are you ready to calmly and firmly defend your high ground and your path, even when standing alone against the wind?"
+      }
+    },
+          "eight-of-wands": {
+      description: {
+        ru: "Когда туман сомнений рассеялся, а высота удержана, мир сам подхватывает тебя попутным ветром. Восьмёрка Жезлов — это момент чистого ускорения, когда твои замыслы, вести и действия летят прямо к цели без преград на пути. Не пытайся тормозить или всё контролировать из страха: расправь паруса, доверься потоку и лети в такт собственному огню — сейчас скорость и ясность работают на тебя.",
+        en: "Once the fog of doubt clears and the high ground is held, the world itself catches you in a tailwind. The Eight of Wands is a moment of pure acceleration when your plans, news, and actions fly straight to their mark with no obstacles in the way. Do not brake or over-control out of fear: spread your sails, trust the current, and move in rhythm with your own fire—speed and clarity are on your side now."
+      },
+      question: {
+        ru: "Хватит ли тебе смелости расправить паруса и довериться попутному ветру, не пытаясь всё удержать в кулаке?",
+        en: "Have you the courage to spread your sails and trust the tailwind instead of holding everything in a closed fist?"
+      }
+    },
+    "nine-of-wands": {
+      description: {
+        ru: "За плечами уже штормы, ссадины и долгий переход, и сил, кажется, осталось только на последний выдох. Девятка Жезлов напоминает: ты зашёл так далеко не для того, чтобы сдаться в двух шагах от рассвета. Даже если ты устал и настороже, твой внутренний огонь не погас — упрись в свой закалённый посох, выпрями спину и держи свой рубеж до конца. Твоя выдержка и верность себе — главный щит перед финальным рывком.",
+        en: "Storms, scrapes, and a long crossing already lie behind you, and strength seems down to its final breath. The Nine of Wands reminds you: you have come this far not to surrender two steps before dawn. Even if you are weary and on guard, your inner fire has not gone out—lean on your tempered staff, straighten your back, and hold your line to the end. Your endurance and fidelity to yourself are your strongest shield before the final push."
+      },
+      question: {
+        ru: "Устоишь ли ты на своём рубеже до рассвета, опираясь на закалённый опыт и неугасимый огонь внутри?",
+        en: "Will you hold your line until dawn, leaning on your tempered experience and the unquenchable fire within?"
+      }
+    },
+    "ten-of-wands": {
+      description: {
+        ru: "Когда ты по-настоящему загорелся большим делом, легко взвалить на плечи всё сразу — и свою цель, и чужие бумаги, и бесконечные ожидания всех вокруг. Десятка Жезлов напоминает: ты уже довёл это дело до самых ворот, до порога отстроенного дома. Истинная сила огня не в том, чтобы надорваться под чужим грузом, а в том, чтобы донести главное и вовремя освободить руки.",
+        en: "When you truly catch fire with a great endeavor, it is easy to hoist everything onto your shoulders at once—your own goal, other people’s papers, and everyone’s endless expectations. The Ten of Wands reminds you: you have already carried the work to the very gates, to the threshold of the finished house. The true strength of fire is not breaking under someone else’s load, but carrying what matters most and freeing your hands in time."
+      },
+      question: {
+        ru: "Что из этой ноши действительно твоё, а что пора с облегчением сложить у самого порога?",
+        en: "What in this load is truly yours, and what is ready to be laid down with relief right at the threshold?"
+      }
+    },
+    "page-of-wands": {
+      description: {
+        ru: "Пройдя через бури, сомнения и тяжесть чужих ожиданий, легко зачерстветь и устать от мира. Но Паж Жезлов открывает высшую ступень огня как чудо второго рождения: это способность сбросить груз прошлого, снова присесть у живого костра на рассвете и смотреть на открытый мир с чистым сердцем, нерастраченным любопытством и светлой улыбкой. Карта напоминает: настоящая зрелость не в тяжести лица, а в умении сохранить внутри себя живую искру, которой снова хочется пробовать, удивляться и идти вперёд.",
+        en: "Having walked through storms, doubts, and the weight of others’ expectations, it is easy to grow hardened and weary of the world. Yet the Page of Wands opens the higher stage of fire as the miracle of a second birth: the ability to drop the weight of the past, sit once more by a living campfire at dawn, and look upon the open world with a pure heart, unspent curiosity, and a bright smile. True maturity lies not in a heavy face, but in keeping alive the spark that still longs to explore, wonder, and step forward."
+      },
+      question: {
+        ru: "Сохранил ли ты после всех пройденных дорог лёгкость чистого сердца и живое любопытство к миру?",
+        en: "After all the roads you have walked, have you kept the lightness of a pure heart and living curiosity toward the world?"
+      }
+    },
+    "knight-of-wands": {
+      description: {
+        ru: "Рыцарь Жезлов — это живая лавина решимости, когда раздумья закончены, поводья отпущены, а впереди лежит открытая дорога без страховки. Карта напоминает: великие перемены не начинаются с идеального расчёта — они начинаются с горящего сердца, которое готово прыгнуть в седло, взять преграду с ходу и пробить стену инерции. Действуй смело, быстро и страстно, но крепко держи поводья в руке, чтобы твой огонь освещал путь вперёд, а не сжигал мосты за спиной.",
+        en: "The Knight of Wands is a living avalanche of resolve when hesitation is over, the reins are loosed, and an open road lies ahead without a safety net. Great change begins not with a flawless calculation, but with a burning heart ready to leap into the saddle, clear obstacles in stride, and break through the wall of inertia. Act boldly, swiftly, and passionately, yet keep a firm grip on the reins so your fire lights the road ahead rather than burning bridges behind."
+      },
+      question: {
+        ru: "Хватит ли тебе твёрдости удержать поводья на полном скаку, чтобы твой огонь освещал путь, а не сжигал мосты?",
+        en: "Have you the steadiness to hold the reins at full gallop so your fire lights the way rather than burning bridges behind?"
+      }
+    },
+    "queen-of-wands": {
+      description: {
+        ru: "Яркая, живая, притягательная женщина-странница и вдохновительница, в чьих руках кованый жезл горит ровным солнечным светом. Она никому ничего не доказывает — она просто живёт в полную силу, зажигая сердца вокруг своим теплом и свободой.",
+        en: "A radiant, vibrant, magnetic wanderer and muse in whose hands the forged wand burns with steady solar light. She proves nothing to anyone—she simply lives at full strength, kindling the hearts around her with her warmth and freedom."
+      },
+      question: {
+        ru: "Кого и что вокруг тебя согреет и зажжёт твой живой солнечный огонь прямо сейчас?",
+        en: "Whom and what around you will your living solar fire warm and kindle right now?"
+      }
+    },
+    "king-of-wands": {
+      description: {
+        ru: "Зрелый первопроходец и вождь экспедиций, который превратил юношеский азарт в мудрую, созидательную волю. Он видит картину целиком, умеет вести за собой людей и держит в руке вечное солнце, не обжигая никого вокруг.",
+        en: "A mature trailblazer and leader of expeditions who has forged youthful daring into wise, creative will. He sees the whole horizon, knows how to lead others forward, and holds an eternal sun in his hand without scorching anyone around."
+      },
+      question: {
+        ru: "Как ты распоряжаешься своим огнём на вершине: освещаешь путь тем, кто идёт следом, или жжёшь впустую?",
+        en: "How do you wield your fire at the summit: lighting the path for those who follow, or burning in vain?"
+      }
+    }
+  };
+
+  const wandsMeta = {
+    element: { ru: "Огонь", en: "Fire" },
+    direction: { ru: "Юг", en: "South" },
+    season: { ru: "Лето", en: "Summer" },
+    voice: {
+      ru: "Живой диалог · ChatGPT, Gemini",
+      en: "Live Dialogue · ChatGPT, Gemini"
+    }
+  };
+  
     const minorCards = suits.flatMap((suit) =>
     ranks.map((rank) => {
       const id = `${rank.id}-of-${suit.id}`;
