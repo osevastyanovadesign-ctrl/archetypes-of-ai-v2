@@ -1,8 +1,8 @@
 /*
- * Complete 78-card catalog for "Таро «Рыжий Кот»" / "The Red Cat Tarot".
+ * Complete 78-card catalog for "The Arcana Code".
  * 22 Major Arcana + 56 Minor Arcana (Wands, Cups, Swords, Pentacles).
- * Flagship cards carry complete literary copy; remaining cards hold balanced
- * editorial placeholders of matching length until final manuscripts arrive.
+ * Cards with completed manuscripts carry their full literary descriptions.
+ * Other cards use neutral editorial placeholders until final manuscripts arrive.
  */
 (function () {
   const AUTHORED_DESCRIPTIONS = {
@@ -747,17 +747,21 @@
       const labelRu = rank.isCourt ? `${suit.nomRu} · Карта Двора` : `${suit.nomRu} · ${suit.elementRu}`;
 
                   const swordData = suit.id === "swords" ? swordsContent[id] : null;
-      const pentacleData = suit.id === "pentacles" ? pentaclesContent[id] : null;
-      const cupData = suit.id === "cups" ? cupsContent[id] : null;
+const pentacleData = suit.id === "pentacles" ? pentaclesContent[id] : null;
+const cupData = suit.id === "cups" ? cupsContent[id] : null;
+const wandData = suit.id === "wands" ? wandsContent[id] : null;
 
-      const authoredData = swordData || pentacleData || cupData;
-      const authoredMeta = swordData
-        ? swordsMeta
-        : pentacleData
-          ? pentaclesMeta
-          : cupData
-            ? cupsMeta
-            : null;
+const authoredData = swordData || pentacleData || cupData || wandData;
+
+const authoredMeta = swordData
+  ? swordsMeta
+  : pentacleData
+    ? pentaclesMeta
+    : cupData
+      ? cupsMeta
+      : wandData
+        ? wandsMeta
+        : null;
 
       return {
         id,
