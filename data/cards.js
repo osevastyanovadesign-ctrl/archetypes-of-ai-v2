@@ -64,9 +64,9 @@
     image,
     description: AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `Major Arcana ${number}`, `Старший Аркан ${number}`),
     keywords: {
-      en: [en.toLowerCase(), "major arcana", "red cat tarot", "maine coon", "dachshund"],
-      ru: [ru.toLowerCase(), "старшие арканы", "рыжий кот", "мейн-кун", "такса"]
-    }
+  en: [en.toLowerCase(), "major arcana"],
+  ru: [ru.toLowerCase(), "старшие арканы"]
+}
   }));
 
   const suits = [
