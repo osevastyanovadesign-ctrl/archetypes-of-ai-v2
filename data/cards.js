@@ -432,7 +432,30 @@ Object.assign(AUTHORED_TEXTS, {
     ["xx-judgement", "XX", "Judgement", "Суд", "images/cards/xx-judgement.jpg"],
     ["xxi-the-world", "XXI", "The World", "Мир", "images/cards/xxi-the-world.jpg"]
   ];
-
+  const MAJOR_VOICES = {
+  "00-the-fool": { ru: "DeepSeek", en: "DeepSeek" },
+  "i-the-magician": { ru: "Gemini", en: "Gemini" },
+  "ii-the-high-priestess": { ru: "Kimi", en: "Kimi" },
+  "iii-the-empress": { ru: "21 нейросеть", en: "21 neural networks" },
+  "iv-the-emperor": { ru: "Cohere", en: "Cohere" },
+  "v-the-hierophant": { ru: "ERNIE · Baidu", en: "ERNIE · Baidu" },
+  "vi-the-lovers": { ru: "Gemma", en: "Gemma" },
+  "vii-the-chariot": { ru: "GigaChat", en: "GigaChat" },
+  "viii-strength": { ru: "Pi", en: "Pi" },
+  "ix-the-hermit": { ru: "ChatGPT", en: "ChatGPT" },
+  "x-wheel-of-fortune": { ru: "Perplexity", en: "Perplexity" },
+  "xi-justice": { ru: "Grok", en: "Grok" },
+  "xii-the-hanged-man": { ru: "Luna · Duck.ai", en: "Luna · Duck.ai" },
+  "xiii-death-transformation": { ru: "Dola", en: "Dola" },
+  "xiv-temperance": { ru: "Qwen", en: "Qwen" },
+  "xv-the-devil": { ru: "Solar", en: "Solar" },
+  "xvi-the-tower": { ru: "Llama 4 Maverick", en: "Llama 4 Maverick" },
+  "xvii-the-star": { ru: "Vibe", en: "Vibe" },
+  "xviii-the-moon": { ru: "Zhipu · GLM", en: "Zhipu · GLM" },
+  "xix-the-sun": { ru: "Nemotron 3.5 Super VL", en: "Nemotron 3.5 Super VL" },
+  "xx-judgement": { ru: "Ling 3.2 Flash", en: "Ling 3.2 Flash" },
+  "xxi-the-world": { ru: "Claude", en: "Claude" }
+};
   const majorCards = majorSpecs.map(([id, number, en, ru, image]) => ({
   id,
   number,
@@ -447,6 +470,7 @@ Object.assign(AUTHORED_TEXTS, {
   manifesto: AUTHORED_TEXTS[id]?.manifesto,
   meaning: AUTHORED_TEXTS[id]?.meaning,
   question: AUTHORED_TEXTS[id]?.question,
+  voice: MAJOR_VOICES[id],
   keywords: {
     en: [en.toLowerCase(), "major arcana"],
     ru: [ru.toLowerCase(), "старшие арканы"]
@@ -1161,9 +1185,7 @@ const authoredMeta = swordData
         manifesto: AUTHORED_TEXTS[id]?.manifesto,
         meaning: AUTHORED_TEXTS[id]?.meaning,
         question: AUTHORED_TEXTS[id]?.question || authoredData?.question,
-        ...(authoredData ? {
-          ...authoredMeta
-        } : {}),
+        ...(authoredMeta || {}),
         keywords: {
           en: [en.toLowerCase(), rank.en.toLowerCase(), suit.id, rank.isCourt ? "court" : "minor arcana"],
           ru: [ru.toLowerCase(), rank.ru.toLowerCase(), suit.nomRu.toLowerCase(), rank.isCourt ? "двор" : "младшие арканы"]
