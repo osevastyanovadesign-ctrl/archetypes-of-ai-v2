@@ -914,6 +914,74 @@
       .hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-subtitle,.hero-copy .hero-description,.hero-copy .hero-note,.hero-copy .actions,.reveal-on-scroll,.pushup-card{opacity:1;transform:none;filter:none;animation:none}
     }
     html.lang-en-pending body{visibility:hidden}
+    /* Shared text layout for 2–3 card spreads only */
+.spread-modal[data-mode="spread"] .spread-composition[data-shared="true"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  width: 100%;
+}
+
+.spread-modal[data-mode="spread"] .spread-cards-row {
+  display: grid;
+  grid-template-columns: repeat(var(--spread-count), minmax(0, 1fr));
+  align-items: start;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 36px);
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.spread-modal[data-mode="spread"] .spread-cards-row .spread-slot {
+  min-width: 0;
+  width: 100%;
+}
+
+.spread-modal[data-mode="spread"] .spread-cards-row .slot-3d-box {
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+  cursor: pointer;
+  transition: transform .3s ease, filter .3s ease;
+}
+
+.spread-modal[data-mode="spread"] .spread-cards-row .slot-3d-box.is-active {
+  transform: translateY(-9px);
+  filter: drop-shadow(0 10px 12px rgba(151, 112, 49, .2));
+}
+
+.spread-modal[data-mode="spread"] .spread-shared-text {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 4px 8px 12px;
+}
+
+.spread-modal[data-mode="spread"] .spread-shared-text .pushup-title {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 760px) {
+  .spread-modal[data-mode="spread"] .spread-composition[data-shared="true"] {
+    gap: 20px;
+  }
+
+  .spread-modal[data-mode="spread"] .spread-cards-row {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .spread-modal[data-mode="spread"] .spread-cards-row .slot-3d-box {
+    max-width: 100%;
+    border-radius: 9px;
+  }
+
+  .spread-modal[data-mode="spread"] .spread-shared-text {
+    width: 100%;
+    padding: 4px 2px 10px;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -2460,176 +2528,358 @@ document.addEventListener('click', (e) => {
       slot.targetRotY = slot.isBack ? baseTurn + Math.PI : baseTurn;
       scheduleModalRender();
     }
+function renderSpreadCardText(c) {
+  return `
+    <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
+    <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
 
+    ${voiceOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
+        <p>${escapeHtml(voiceOf(c))}</p>
+      </div>
+    ` : ''}
+
+    ${manifestoOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
+        <p>${escapeHtml(manifestoOf(c))}</p>
+      </div>
+    ` : ''}
+
+    ${meaningOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
+        <p>${escapeHtml(meaningOf(c))}</p>
+      </div>
+    ` : ''}
+
+    ${questionOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+        <p>${escapeHtml(questionOf(c))}</p>
+      </div>
+    ` : (!manifestoOf(c) && !meaningOf(c) ? `
+      <p class="pushup-text">${escapeHtml(descOf(c))}</p>
+    ` : '')}
+  `;
+}
     function openSpreadModal(cardsList, { mode = 'browse', origin = null, autoFlip = false } = {}) {
-      if (!cardsList || !cardsList.length) return;
-      modalTimers.forEach((id) => clearTimeout(id));
-      modalTimers = [];
-      modalReturnFocus = origin || document.activeElement;
-      modalMode = mode;
-      modalOpen = true;
+  if (!cardsList || !cardsList.length) return;
 
-      if (modalScene) {
-        modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
-      }
-      modalSlots = [];
+  modalTimers.forEach((id) => clearTimeout(id));
+  modalTimers = [];
+  modalReturnFocus = origin || document.activeElement;
+  modalMode = mode;
+  modalOpen = true;
 
-      const count = cardsList.length;
-      const heading = $('#spreadModalHeading');
-      if (heading) {
-        heading.textContent = mode === 'spread'
-          ? t('modalHeadingSpread').replace('{count}', count)
-          : t('modalHeadingBrowse');
-      }
+  if (modalScene) {
+    modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
+  }
+  modalSlots = [];
 
-      const comp = $('#spreadComposition');
-comp.dataset.count = String(count);
-comp.dataset.mode = mode;
+  const count = cardsList.length;
+  const sharedSpread = mode === 'spread' && count > 1;
 
-const modalCard = $('#spreadModalCard');
-modalCard.dataset.mode = mode;
-modalCard.dataset.count = String(count);
-      const spreadActions = $('#spreadModalActions');
-if (spreadActions) spreadActions.hidden = mode !== 'spread';
-      comp.innerHTML = cardsList.map((c, i) => `
-        <div class="spread-slot" data-slot="${i}">
-          <div class="slot-3d-box" tabindex="0" role="img" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" data-slot-idx="${i}">
-            <img class="slot-3d-fallback" src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}">
+  const heading = $('#spreadModalHeading');
+  if (heading) {
+    heading.textContent = mode === 'spread'
+      ? t('modalHeadingSpread').replace('{count}', count)
+      : t('modalHeadingBrowse');
+  }
+
+  const comp = $('#spreadComposition');
+  comp.dataset.count = String(count);
+  comp.dataset.mode = mode;
+  comp.dataset.shared = sharedSpread ? 'true' : 'false';
+
+  const modalCard = $('#spreadModalCard');
+  modalCard.dataset.mode = mode;
+  modalCard.dataset.count = String(count);
+
+  const spreadActions = $('#spreadModalActions');
+  if (spreadActions) spreadActions.hidden = mode !== 'spread';
+
+  const renderCardText = (c) => `
+    <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
+    <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
+
+    ${voiceOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
+        <p>${escapeHtml(voiceOf(c))}</p>
+      </div>
+    ` : ''}
+
+    ${manifestoOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
+        <p>${escapeHtml(manifestoOf(c))}</p>
+      </div>
+    ` : ''}
+
+    ${meaningOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
+        <p>${escapeHtml(meaningOf(c))}</p>
+      </div>
+    ` : ''}
+
+    ${questionOf(c) ? `
+      <div class="pushup-question">
+        <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+        <p>${escapeHtml(questionOf(c))}</p>
+      </div>
+    ` : (!manifestoOf(c) && !meaningOf(c) ? `
+      <p class="pushup-text">${escapeHtml(descOf(c))}</p>
+    ` : '')}
+  `;
+
+  if (sharedSpread) {
+    comp.innerHTML = `
+      <div class="spread-cards-row" style="--spread-count:${count}">
+        ${cardsList.map((c, i) => `
+          <div class="spread-slot" data-slot="${i}">
+            <div
+              class="slot-3d-box${i === 0 ? ' is-active' : ''}"
+              tabindex="0"
+              role="button"
+              aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}"
+              aria-pressed="${i === 0 ? 'true' : 'false'}"
+              data-slot-idx="${i}"
+            >
+              <img
+                class="slot-3d-fallback"
+                src="${escapeHtml(c.image)}"
+                alt="${escapeHtml(nameOf(c))}"
+              >
+            </div>
           </div>
-          <article class="pushup-card" data-pushup-idx="${i}">
-            <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
-            <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
-            ${voiceOf(c) ? `
-  <div class="pushup-question">
-    <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
-    <p>${escapeHtml(voiceOf(c))}</p>
-  </div>
-` : ''}
-            ${manifestoOf(c) || meaningOf(c) ? `
-  ${manifestoOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
-      <p>${escapeHtml(manifestoOf(c))}</p>
-    </div>
-  ` : ''}
-  ${meaningOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
-      <p>${escapeHtml(meaningOf(c))}</p>
-    </div>
-  ` : ''}
-  ${questionOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
-      <p>${escapeHtml(questionOf(c))}</p>
-    </div>
-  ` : ''}
-` : `
-  <p class="pushup-text">${escapeHtml(descOf(c))}</p>
-  ${questionOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
-      <p>${escapeHtml(questionOf(c))}</p>
-    </div>
-  ` : ''}
-`}
-          </article>
+        `).join('')}
+      </div>
+
+      <article class="pushup-card spread-shared-text" data-pushup-idx="0">
+        ${renderCardText(cardsList[0])}
+      </article>
+    `;
+  } else {
+    comp.innerHTML = cardsList.map((c, i) => `
+      <div class="spread-slot" data-slot="${i}">
+        <div
+          class="slot-3d-box"
+          tabindex="0"
+          role="img"
+          aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}"
+          data-slot-idx="${i}"
+        >
+          <img
+            class="slot-3d-fallback"
+            src="${escapeHtml(c.image)}"
+            alt="${escapeHtml(nameOf(c))}"
+          >
         </div>
-      `).join('');
 
-      const hasWebGL = Boolean(ensureModalRenderer());
-      cardsList.forEach((c, i) => {
-        const boxEl = comp.querySelector(`[data-slot-idx="${i}"]`);
-        const pushupEl = comp.querySelector(`[data-pushup-idx="${i}"]`);
-        if (!hasWebGL) boxEl.classList.add('no-webgl');
+        <article class="pushup-card" data-pushup-idx="${i}">
+          ${renderCardText(c)}
+        </article>
+      </div>
+    `).join('');
+  }
 
-        const mesh = hasWebGL ? createModalCardMesh(c, i) : { root: new THREE.Group(), cardGroup: new THREE.Group() };
-        // Start face-down if autoFlip spread, or smooth front-reveal in browse
-        const slot = {
-          card: c,
-          mesh,
-          boxEl,
-          pushupEl,
-          isBack: autoFlip,
-          targetRotY: autoFlip ? Math.PI : Math.PI,
-          targetRotX: 0
-        };
-        modalSlots.push(slot);
+  const sharedText = sharedSpread
+    ? comp.querySelector('[data-pushup-idx="0"]')
+    : null;
 
-        // Pointer drag to inspect in 3D + click to flip to back
-        const dState = { active: false, moved: false, sx: 0, sy: 0, x: 0, y: 0 };
-        boxEl.addEventListener('pointerdown', (e) => {
-          dState.active = true;
-          dState.moved = false;
-          dState.sx = e.clientX;
-          dState.sy = e.clientY;
-          dState.x = e.clientX;
-          dState.y = e.clientY;
-          boxEl.setPointerCapture(e.pointerId);
-        });
-        boxEl.addEventListener('pointermove', (e) => {
-          if (!dState.active) return;
-          if (Math.hypot(e.clientX - dState.sx, e.clientY - dState.sy) > 5) {
-            dState.moved = true;
-            boxEl.classList.add('dragging');
-          }
-          if (!dState.moved) return;
-          slot.targetRotY += (e.clientX - dState.x) * 0.013;
-          slot.targetRotX = THREE.MathUtils.clamp(slot.targetRotX + (e.clientY - dState.y) * 0.009, -0.55, 0.55);
-          slot.mesh.cardGroup.rotation.y = slot.targetRotY;
-          slot.mesh.cardGroup.rotation.x = slot.targetRotX;
-          slot.isBack = Math.cos(slot.targetRotY) < 0;
-          dState.x = e.clientX;
-          dState.y = e.clientY;
-          scheduleModalRender();
-        });
-        const finishDrag = (e) => {
-          if (!dState.active) return;
-          const wasClick = !dState.moved && e.type === 'pointerup';
-          dState.active = false;
-          boxEl.classList.remove('dragging');
-          if (wasClick) flipModalSlot(slot);
-        };
-        boxEl.addEventListener('pointerup', finishDrag);
-        boxEl.addEventListener('pointercancel', finishDrag);
-        boxEl.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            flipModalSlot(slot);
-          }
-        });
+  const selectSpreadCard = (index) => {
+    if (!sharedSpread || !sharedText) return;
 
-        // Reveal animation: sequential 200ms flip & synchronized Push-Up card emergence
-        const flipDelay = reduced ? 0 : (autoFlip ? 180 + i * 200 : 120 + i * 160);
-        modalTimers.push(setTimeout(() => {
-          slot.isBack = false;
-          slot.targetRotY = 0;
-          scheduleModalRender();
-          pushupEl.classList.add('is-revealed');
-        }, flipDelay));
-      });
+    sharedText.innerHTML = renderCardText(cardsList[index]);
 
-      const syncPushupMetrics = () => {
-        modalSlots.forEach((s) => {
-          const r = s.boxEl.getBoundingClientRect();
-          if (r.width > 0) s.pushupEl.style.setProperty('--slot-card-w', `${Math.round(r.width)}px`);
-        });
-      };
+    modalSlots.forEach((slot, i) => {
+      slot.boxEl.classList.toggle('is-active', i === index);
+      slot.boxEl.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
 
-      comp.querySelectorAll('[data-modal-share]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const card = cardsList[Number(btn.dataset.modalShare)];
-          if (card) shareCard(card);
-        });
-      });
+    sharedText.classList.remove('is-revealed');
+    requestAnimationFrame(() => {
+      sharedText.classList.add('is-revealed');
+    });
+  };
 
-      const overlay = $('#spreadModal');
-      overlay.classList.add('open');
-      $('#spreadModalCard').addEventListener('scroll', scheduleModalRender, { passive: true });
-      comp.addEventListener('scroll', scheduleModalRender, { passive: true });
-      requestAnimationFrame(() => { syncPushupMetrics(); scheduleModalRender(); });
-      $('#spreadModalClose')?.focus();
-    }
+  const hasWebGL = Boolean(ensureModalRenderer());
+
+  cardsList.forEach((c, i) => {
+    const boxEl = comp.querySelector(`[data-slot-idx="${i}"]`);
+    const pushupEl = sharedSpread
+      ? sharedText
+      : comp.querySelector(`[data-pushup-idx="${i}"]`);
+
+    if (!hasWebGL) boxEl.classList.add('no-webgl');
+
+    const mesh = hasWebGL
+      ? createModalCardMesh(c, i)
+      : { root: new THREE.Group(), cardGroup: new THREE.Group() };
+
+    const slot = {
+      card: c,
+      mesh,
+      boxEl,
+      pushupEl,
+      isBack: autoFlip,
+      targetRotY: Math.PI,
+      targetRotX: 0
+    };
+
+    modalSlots.push(slot);
+
+    const dState = {
+      active: false,
+      moved: false,
+      sx: 0,
+      sy: 0,
+      x: 0,
+      y: 0
+    };
+
+    boxEl.addEventListener('pointerdown', (e) => {
+      dState.active = true;
+      dState.moved = false;
+      dState.sx = e.clientX;
+      dState.sy = e.clientY;
+      dState.x = e.clientX;
+      dState.y = e.clientY;
+      boxEl.setPointerCapture(e.pointerId);
+    });
+
+    boxEl.addEventListener('pointermove', (e) => {
+      if (!dState.active) return;
+
+      if (Math.hypot(e.clientX - dState.sx, e.clientY - dState.sy) > 5) {
+        dState.moved = true;
+        boxEl.classList.add('dragging');
+      }
+
+      if (!dState.moved) return;
+
+      slot.targetRotY += (e.clientX - dState.x) * 0.013;
+
+      slot.targetRotX = THREE.MathUtils.clamp(
+        slot.targetRotX + (e.clientY - dState.y) * 0.009,
+        -0.55,
+        0.55
+      );
+
+      slot.mesh.cardGroup.rotation.y = slot.targetRotY;
+      slot.mesh.cardGroup.rotation.x = slot.targetRotX;
+      slot.isBack = Math.cos(slot.targetRotY) < 0;
+
+      dState.x = e.clientX;
+      dState.y = e.clientY;
+
+      scheduleModalRender();
+    });
+
+    const finishDrag = (e) => {
+      if (!dState.active) return;
+
+      const wasClick = !dState.moved && e.type === 'pointerup';
+
+      dState.active = false;
+      boxEl.classList.remove('dragging');
+
+      if (wasClick) {
+        if (sharedSpread) {
+          selectSpreadCard(i);
+        } else {
+          flipModalSlot(slot);
+        }
+      }
+    };
+
+    boxEl.addEventListener('pointerup', finishDrag);
+    boxEl.addEventListener('pointercancel', finishDrag);
+
+    boxEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+
+        if (sharedSpread) {
+          selectSpreadCard(i);
+        } else {
+          flipModalSlot(slot);
+        }
+      }
+
+      if (e.key === ' ') {
+        e.preventDefault();
+        flipModalSlot(slot);
+      }
+    });
+
+    const flipDelay = reduced
+      ? 0
+      : (autoFlip ? 180 + i * 200 : 120 + i * 160);
+
+    modalTimers.push(setTimeout(() => {
+      slot.isBack = false;
+      slot.targetRotY = 0;
+
+      scheduleModalRender();
+
+      if (sharedSpread) {
+        if (i === count - 1) {
+          sharedText.classList.add('is-revealed');
+        }
+      } else {
+        pushupEl.classList.add('is-revealed');
+      }
+    }, flipDelay));
+  });
+
+  const syncPushupMetrics = () => {
+    if (sharedSpread) return;
+
+    modalSlots.forEach((s) => {
+      const r = s.boxEl.getBoundingClientRect();
+
+      if (r.width > 0) {
+        s.pushupEl.style.setProperty(
+          '--slot-card-w',
+          `${Math.round(r.width)}px`
+        );
+      }
+    });
+  };
+
+  comp.querySelectorAll('[data-modal-share]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = cardsList[Number(btn.dataset.modalShare)];
+      if (card) shareCard(card);
+    });
+  });
+
+  const overlay = $('#spreadModal');
+  overlay.classList.add('open');
+
+  $('#spreadModalCard').addEventListener(
+    'scroll',
+    scheduleModalRender,
+    { passive: true }
+  );
+
+  comp.addEventListener(
+    'scroll',
+    scheduleModalRender,
+    { passive: true }
+  );
+
+  requestAnimationFrame(() => {
+    syncPushupMetrics();
+    scheduleModalRender();
+  });
+
+  $('#spreadModalClose')?.focus();
+}
 
     function closeSpreadModal() {
       
