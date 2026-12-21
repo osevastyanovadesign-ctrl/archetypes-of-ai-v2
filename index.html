@@ -286,13 +286,18 @@
   width: min(1200px, 100%);
 }
 
+
 @media (min-width: 761px) {
-  .spread-modal[data-mode="browse"] .spread-composition {
-    grid-template-columns: minmax(390px, 430px) minmax(0, 1fr);
-    gap: 42px;
-    justify-content: center;
-    align-items: center;
+  .spread-modal[data-mode="browse"] .pushup-card {
+    width: 100%;
+    max-width: 410px;
+    justify-self: end;
+    align-self: center;
+    margin-right: 14px;
+    gap: 5px;
   }
+}
+
 
   .spread-modal[data-mode="browse"] .slot-3d-box {
     justify-self: center;
