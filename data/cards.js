@@ -284,7 +284,7 @@
 
   const swordsMeta = {
     element: { ru: "Воздух", en: "Air" },
-    direction: { ru: "Восток", en: "East" },
+    direction: { ru: "Север", en: "North" },
     season: { ru: "Зима", en: "Winter" },
     voice: {
       ru: "Живой диалог · ChatGPT, Gemini, Алиса, Sola",
@@ -436,7 +436,7 @@
 
   const pentaclesMeta = {
     element: { ru: "Земля", en: "Earth" },
-    direction: { ru: "Север", en: "North" },
+    direction: { ru: "Запад", en: "West" },
     season: { ru: "Осень", en: "Autumn" },
     voice: {
       ru: "Живой диалог · ChatGPT, Gemini",
