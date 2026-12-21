@@ -1419,7 +1419,9 @@ readingContinue: 'Continue',
         copied: 'Card link copied.',
         shareFailed: 'Copy the link from your browser address bar.',
         personalReadingLink: 'Order extended reading ↗',
-        cardQuestionLabel: 'A Question to Reflect On',
+        cardManifestoLabel: 'Manifesto',
+cardMeaningLabel: 'Meaning',
+cardQuestionLabel: 'A Question to Reflect On',
         thresholdEyebrow: 'Daily Spread Limit',
         thresholdTitle: 'Today’s 3 spreads are complete',
         thresholdText: 'Free daily spreads renew tomorrow. Browse mode remains open to inspect any card in 3D, or continue with a personal reading or edition on Boosty.',
@@ -1566,6 +1568,8 @@ readingContinue: 'Продолжить',
         copied: 'Ссылка на карту скопирована.',
         shareFailed: 'Скопируйте ссылку из адресной строки браузера.',
         personalReadingLink: 'Расширенный разбор ↗',
+        cardManifestoLabel: 'Манифест',
+        cardMeaningLabel: 'Значение',
         cardQuestionLabel: 'Вопрос для размышления',
         thresholdEyebrow: 'Дневной лимит раскладов',
         thresholdTitle: 'Три расклада на сегодня завершены',
@@ -1807,6 +1811,8 @@ if (deckBoostyOption) {
     const nameOf = (c) => val(c.name);
 const subtitleOf = (c) => val(c.subtitle) || (c.arcana === 'major' ? `${t('filterMajor')} · ${c.number}` : `${c.suit || ''}`);
 const descOf = (c) => val(c.description);
+const manifestoOf = (c) => val(c.manifesto);
+const meaningOf = (c) => val(c.meaning);
 const questionOf = (c) => val(c.question);
 
     // =========================================================================
@@ -2471,13 +2477,34 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
           <article class="pushup-card" data-pushup-idx="${i}">
             <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
             <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
-            <p class="pushup-text">${escapeHtml(descOf(c))}</p>
-${questionOf(c) ? `
-  <div class="pushup-question">
-    <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
-    <p>${escapeHtml(questionOf(c))}</p>
-  </div>
-` : ''}
+            ${manifestoOf(c) || meaningOf(c) ? `
+  ${manifestoOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
+      <p>${escapeHtml(manifestoOf(c))}</p>
+    </div>
+  ` : ''}
+  ${meaningOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
+      <p>${escapeHtml(meaningOf(c))}</p>
+    </div>
+  ` : ''}
+  ${questionOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+      <p>${escapeHtml(questionOf(c))}</p>
+    </div>
+  ` : ''}
+` : `
+  <p class="pushup-text">${escapeHtml(descOf(c))}</p>
+  ${questionOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+      <p>${escapeHtml(questionOf(c))}</p>
+    </div>
+  ` : ''}
+`}
           </article>
         </div>
       `).join('');
