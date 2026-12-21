@@ -434,21 +434,24 @@ Object.assign(AUTHORED_TEXTS, {
   ];
 
   const majorCards = majorSpecs.map(([id, number, en, ru, image]) => ({
-    id,
-    number,
-    arcana: "major",
-    suit: null,
-    rank: null,
-    isCourt: false,
-    name: { en, ru },
-    subtitle: { en: `Major Arcana · ${number}`, ru: `Старший Аркан · ${number}` },
-    image,
-    description: AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `Major Arcana ${number}`, `Старший Аркан ${number}`),
-    keywords: {
-  en: [en.toLowerCase(), "major arcana"],
-  ru: [ru.toLowerCase(), "старшие арканы"]
-}
-  }));
+  id,
+  number,
+  arcana: "major",
+  suit: null,
+  rank: null,
+  isCourt: false,
+  name: { en, ru },
+  subtitle: { en: `Major Arcana · ${number}`, ru: `Старший Аркан · ${number}` },
+  image,
+  description: AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `Major Arcana ${number}`, `Старший Аркан ${number}`),
+  manifesto: AUTHORED_TEXTS[id]?.manifesto,
+  meaning: AUTHORED_TEXTS[id]?.meaning,
+  question: AUTHORED_TEXTS[id]?.question,
+  keywords: {
+    en: [en.toLowerCase(), "major arcana"],
+    ru: [ru.toLowerCase(), "старшие арканы"]
+  }
+}));
 
   const suits = [
   { id: "wands", en: "Wands", ru: "Жезлов", nomRu: "Жезлы", elementEn: "South · Fire", elementRu: "Юг · Огонь" },
@@ -1154,10 +1157,12 @@ const authoredMeta = swordData
         name: { en, ru },
         subtitle: { en: labelEn, ru: labelRu },
         image: customMinorImages[id] || "images/cards/card-placeholder.svg",
-        description: authoredData?.description || AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `${suit.en} Minor Arcana`, `Младший Аркан масти ${suit.ru}`),
+                description: authoredData?.description || AUTHORED_DESCRIPTIONS[id] || makePlaceholderDescription(en, ru, `${suit.en} Minor Arcana`, `Младший Аркан масти ${suit.ru}`),
+        manifesto: AUTHORED_TEXTS[id]?.manifesto,
+        meaning: AUTHORED_TEXTS[id]?.meaning,
+        question: AUTHORED_TEXTS[id]?.question || authoredData?.question,
         ...(authoredData ? {
-        question: authoredData.question,
-        ...authoredMeta
+          ...authoredMeta
         } : {}),
         keywords: {
           en: [en.toLowerCase(), rank.en.toLowerCase(), suit.id, rank.isCourt ? "court" : "minor arcana"],
