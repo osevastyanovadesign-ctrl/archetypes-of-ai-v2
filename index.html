@@ -2268,6 +2268,112 @@ window.location.assign(result.paymentUrl);
   }
 });
 
+// Confirm Lava payment after returning to the site.
+// The verified order will be connected to the paid card-draw mode
+// in the next step.
+let verifiedPaidOrder = null;
+
+async function verifyReturnedPayment() {
+  const params = new URLSearchParams(window.location.search);
+  const payment = params.get('payment');
+  const orderId = params.get('orderId');
+
+  if (!payment) return;
+
+  if (payment === 'failed' || payment === 'cancelled') {
+    toast(
+      payment === 'failed'
+        ? (lang === 'en' ? 'Payment was not completed.' : 'Оплата не была завершена.')
+        : (lang === 'en' ? 'Payment was cancelled.' : 'Оплата отменена.')
+    );
+    return;
+  }
+
+  if (payment !== 'success' || !orderId) return;
+
+  const accessToken = sessionStorage.getItem(
+    `arcana_order_${orderId}`
+  );
+
+  if (!accessToken) {
+    toast(
+      lang === 'en'
+        ? 'Order access data was not found. Please contact support.'
+        : 'Не найдены данные доступа к заказу. Обратитесь в поддержку.'
+    );
+    return;
+  }
+
+  try {
+    toast(
+      lang === 'en'
+        ? 'Checking your payment…'
+        : 'Проверяем оплату…'
+    );
+
+    const response = await fetch(
+      `${PAYMENT_WORKER_URL}/payment-status?orderId=${encodeURIComponent(orderId)}`,
+      {
+        method: 'GET',
+        headers: {
+          'X-Order-Token': accessToken
+        }
+      }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || !result.ok) {
+      throw new Error('Payment status check failed');
+    }
+
+    if (result.paymentStatus !== 'completed') {
+      toast(
+        lang === 'en'
+          ? 'Payment is not confirmed yet. Please try again shortly.'
+          : 'Оплата пока не подтверждена. Попробуйте проверить ещё раз немного позже.'
+      );
+      return;
+    }
+
+    verifiedPaidOrder = {
+      orderId,
+      accessToken,
+      cardCount: Number(result.cardCount),
+      language: result.language || lang,
+      question: result.question || ''
+    };
+
+    // Remove payment parameters only after successful confirmation.
+    params.delete('payment');
+    params.delete('orderId');
+
+    const cleanUrl =
+      window.location.pathname +
+      (params.toString() ? `?${params.toString()}` : '') +
+      window.location.hash;
+
+    window.history.replaceState({}, '', cleanUrl);
+
+    toast(
+      lang === 'en'
+        ? 'Payment confirmed. Your order is ready.'
+        : 'Оплата подтверждена. Заказ готов.'
+    );
+
+  } catch (error) {
+    console.error('Payment verification error:', error);
+
+    toast(
+      lang === 'en'
+        ? 'Could not verify payment. Please reload the page and try again.'
+        : 'Не удалось проверить оплату. Обновите страницу и попробуйте ещё раз.'
+    );
+  }
+}
+
+verifyReturnedPayment();
+
 document.addEventListener('click', (e) => {
   const readingTrigger = e.target.closest('[data-reading-open]');
 
