@@ -3062,6 +3062,16 @@ if (deckBoostyOption) {
     function setSpreadMode(mode) {
   if (![0, 1, 2, 3].includes(mode)) return;
 
+  // Paid preview: allow testing all three paid spread sizes.
+  if (paidPreviewMode) {
+    if (![1, 2, 3].includes(mode)) return;
+    if ((spreadPhase === 'picking' && pickedCards.length > 0) || spreadPhase === 'revealing') return;
+
+    spreadMode = mode;
+    resetCurrentSpread({ keepMode: true });
+    return;
+  }
+
   // Paid order: only the purchased card count is allowed.
   if (verifiedPaidOrder) {
     if (mode !== verifiedPaidOrder.cardCount) return;
