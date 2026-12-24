@@ -2234,14 +2234,23 @@ $('#readingContinue')?.addEventListener('click', async () => {
     const result = await response.json().catch(() => ({}));
 
     if (
-      !response.ok ||
-      !result.ok ||
-      !result.paymentUrl
-    ) {
-      throw new Error('Payment invoice creation failed');
-    }
+  !response.ok ||
+  !result.ok ||
+  !result.paymentUrl ||
+  !result.orderId ||
+  !result.accessToken
+) {
+  throw new Error('Payment invoice creation failed');
+}
 
-    window.location.assign(result.paymentUrl);
+// Сохраняем ключ заказа до перехода на Lava.
+// Сам ключ не попадает в адресную строку.
+sessionStorage.setItem(
+  `arcana_order_${result.orderId}`,
+  result.accessToken
+);
+
+window.location.assign(result.paymentUrl);
 
   } catch (error) {
     console.error('Payment checkout error:', error);
