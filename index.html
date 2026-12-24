@@ -3580,6 +3580,7 @@ openSpreadModal([...pickedCards], {
       $('#previewCloseDock')?.addEventListener('click', () => dock?.classList.remove('open'));
       $('#previewTestLimit')?.addEventListener('click', () => openThresholdModal());
       $('#previewTestBoosty')?.addEventListener('click', () => openBoostyModal());
+      $('#previewTestPaid')?.addEventListener('click', () => openPaidLayoutPreview());
       $('#previewResetDraws')?.addEventListener('click', () => resetDrawsForPreview());
     }
 
