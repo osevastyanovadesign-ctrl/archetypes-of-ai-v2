@@ -3449,7 +3449,96 @@ if (deckBoostyOption) {
       $('#previewTestBoosty')?.addEventListener('click', () => openBoostyModal());
       $('#previewResetDraws')?.addEventListener('click', () => resetDrawsForPreview());
     }
+// ======================================================
+// PAID READING — PAYMENT RETURN CHECK
+// ======================================================
 
+let paidOrder = null;
+let paidOrderStatus = 'idle';
+
+async function checkPaidReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const paymentResult = params.get('payment');
+  const orderId = params.get('orderId');
+
+  if (!orderId || !paymentResult) return;
+
+  if (paymentResult === 'failed' || paymentResult === 'cancelled') {
+    paidOrderStatus = paymentResult;
+    return;
+  }
+
+  if (paymentResult !== 'success') return;
+
+  const accessToken = sessionStorage.getItem(
+    `arcana_order_${orderId}`
+  );
+
+  if (!accessToken) {
+    paidOrderStatus = 'token_missing';
+    console.error('Paid order token is missing.');
+    return;
+  }
+
+  paidOrderStatus = 'checking';
+
+  for (let attempt = 0; attempt < 6; attempt++) {
+    try {
+      const response = await fetch(
+        `${PAYMENT_WORKER_URL}/payment-status?orderId=${encodeURIComponent(orderId)}`,
+        {
+          method: 'GET',
+          headers: {
+            'X-Order-Token': accessToken
+          },
+          cache: 'no-store'
+        }
+      );
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || 'Payment status check failed'
+        );
+      }
+
+      if (result.paymentStatus === 'completed') {
+        paidOrder = {
+          orderId: result.orderId,
+          cardCount: Number(result.cardCount),
+          language: result.language,
+          question: result.question
+        };
+
+        if (![1, 2, 3].includes(paidOrder.cardCount)) {
+          paidOrder = null;
+          paidOrderStatus = 'invalid_order';
+          return;
+        }
+
+        paidOrderStatus = 'completed';
+        return;
+      }
+
+      if (result.paymentStatus === 'failed') {
+        paidOrderStatus = 'failed';
+        return;
+      }
+
+      paidOrderStatus = 'pending';
+
+      if (attempt < 5) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+      }
+
+    } catch (error) {
+      console.error('Payment return check error:', error);
+      paidOrderStatus = 'error';
+      return;
+    }
+  }
+}
     async function initialize() {
       $('#year').textContent = new Date().getFullYear();
       loadDraws();
@@ -3471,6 +3560,7 @@ if (deckBoostyOption) {
       setInterval(expireDailyDraws, 30000);
       scheduleBackgroundPreload();
       await initThree();
+      await checkPaidReturn();
 
       const params = new URLSearchParams(location.search);
 const slug = params.get('card');
