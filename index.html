@@ -393,6 +393,12 @@
   padding: clamp(16px, 2vw, 26px);
   scrollbar-width: none;
 }
+    /* Paid reading — remove the light modal frame */
+.spread-modal[data-mode="paid-reading"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
 
 .spread-composition {
   position: relative;
