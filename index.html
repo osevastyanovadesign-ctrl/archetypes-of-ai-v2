@@ -285,14 +285,7 @@
 .spread-modal[data-mode="browse"] {
   width: min(1200px, 100%);
 }
-.spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
-  grid-column: 1;
-  grid-row: 1;
-  width: min(420px, 70vw);
-  max-width: 420px;
-  justify-self: center;
-  transition: transform .85s var(--ease-spring);
-}
+
 @media (min-width: 761px) {
   .spread-modal[data-mode="browse"] .spread-composition {
     grid-template-columns: minmax(390px, 430px) minmax(0, 1fr);
@@ -434,148 +427,6 @@
   justify-items: center;
   align-items: center;
 }
-    
-/* Paid reading — one-card interpretation drawer */
-.spread-composition[data-mode="paid-reading"][data-count="1"] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: stretch;
-  align-items: center;
-  width: 100%;
-  max-width: 1120px;
-}
-
-.spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 0fr;
-  align-items: center;
-  gap: 0;
-  width: 100%;
-  min-width: 0;
-  transition: grid-template-columns .85s var(--ease-spring);
-}
-
-.reading-handle {
-  position: absolute;
-  z-index: 6;
-  left: calc(50% + min(210px, 35vw) + 12px);
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 15px;
-  border: 1px solid rgba(168,137,83,.32);
-  border-radius: 30px;
-  background: rgba(250,248,245,.94);
-  color: #756344;
-  box-shadow: 0 8px 26px rgba(65,53,35,.08);
-  font-size: 9px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background .25s, border-color .25s, box-shadow .25s;
-}
-
-.reading-handle:hover {
-  background: #fffefa;
-  border-color: var(--gold);
-  box-shadow: 0 10px 30px rgba(65,53,35,.13);
-}
-
-.reading-handle span:last-child {
-  font-size: 17px;
-  line-height: 1;
-  transition: transform .35s var(--ease-spring);
-}
-
-.spread-composition[data-reading-open="true"] .spread-slot {
-  grid-template-columns: minmax(240px, 420px) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 58px);
-}
-
-.spread-composition[data-reading-open="true"] .slot-3d-box {
-  transform: translateX(0);
-}
-
-.spread-composition[data-reading-open="true"] .reading-handle {
-  left: calc(min(420px, 100%) + 10px);
-}
-
-.spread-composition[data-reading-open="true"] .reading-handle span:last-child {
-  transform: rotate(180deg);
-}
-
-.spread-composition[data-reading-open="true"] .pushup-card {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  min-width: 0;
-  max-height: 68vh;
-  overflow-y: auto;
-  padding: clamp(20px, 3vw, 38px);
-  border: 1px solid rgba(168,137,83,.22);
-  border-radius: 3px;
-  background: rgba(250,248,245,.96);
-  box-shadow: 0 18px 48px rgba(65,53,35,.08);
-  opacity: 1;
-  transform: translateX(18px);
-  animation: readingPanelReveal .75s var(--ease-spring) forwards;
-}
-
-.spread-composition[data-reading-open="true"] .pushup-title {
-  font-size: clamp(28px, 3vw, 38px);
-  margin-bottom: 12px;
-}
-
-.spread-composition[data-reading-open="true"] .pushup-text {
-  font: 400 clamp(15px, 1.3vw, 17px)/1.8 var(--serif);
-  color: #49443d;
-}
-
-@keyframes readingPanelReveal {
-  from { opacity: 0; transform: translateX(18px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@media (max-width: 760px) {
-  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
-    width: min(300px, 68vw);
-  }
-
-  .reading-handle {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    justify-self: center;
-    margin-top: 8px;
-  }
-
-  .spread-composition[data-reading-open="true"] .spread-slot {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .spread-composition[data-reading-open="true"] .reading-handle {
-    left: auto;
-  }
-
-  .spread-composition[data-reading-open="true"] .pushup-card {
-    grid-column: 1;
-    grid-row: 3;
-    max-height: 38vh;
-    padding: 20px;
-  }
-}
-
 
 .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
   width: min(420px, 70vw);
@@ -735,12 +586,11 @@
     justify-content: center;
   }
 
-    .spread-modal[data-mode="browse"] .slot-3d-box {
+  .spread-modal[data-mode="browse"] .slot-3d-box {
     justify-self: center;
     align-self: center;
     margin-left: 0;
     max-width: 380px;
-    transform: translateY(-12px);
   }
 
   .spread-modal[data-mode="browse"] .pushup-card {
@@ -2783,69 +2633,51 @@ modalCard.dataset.mode = mode;
 modalCard.dataset.count = String(count);
       const spreadActions = $('#spreadModalActions');
 if (spreadActions) spreadActions.hidden = mode !== 'spread';
-      
-comp.innerHTML = cardsList.map((c, i) => `
-  <div class="spread-slot" data-slot="${i}">
-    <div class="slot-3d-box" tabindex="0" role="img" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" data-slot-idx="${i}">
-      <img class="slot-3d-fallback" src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}">
-    </div>
-
-    ${mode === 'paid-reading' && count === 1 ? `
-      <button class="reading-handle" type="button" data-reading-toggle aria-expanded="false">
-        <span>${lang === 'ru' ? 'Открыть толкование' : 'Open interpretation'}</span>
-        <span aria-hidden="true">←</span>
-      </button>
-    ` : ''}
-
-    <article class="pushup-card" data-pushup-idx="${i}">
-      ${mode === 'paid-reading' && count === 1 ? `
-        <div class="pushup-meta">${lang === 'ru' ? 'ИНДИВИДУАЛЬНОЕ ТОЛКОВАНИЕ' : 'PERSONAL INTERPRETATION'}</div>
-        <h3 class="pushup-title">${lang === 'ru' ? 'Смысл вашей карты' : 'The meaning of your card'}</h3>
-        <p class="pushup-text">${lang === 'ru'
-          ? 'Эта карта предлагает посмотреть на ситуацию с неожиданной стороны. Возможно, сейчас важнее не торопить события, а заметить то, что уже начинает меняться. Внутренний ответ может оказаться ближе, чем кажется. Позвольте себе исследовать новые возможности и выбрать направление, которое действительно откликается.'
-          : 'This card invites you to look at your situation from an unexpected angle. Perhaps what matters now is not rushing events, but noticing what is already beginning to change. The answer may be closer than it seems. Allow yourself to explore new possibilities and choose the direction that truly resonates.'}</p>
-      ` : `
-        <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
-        <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
-        ${voiceOf(c) ? `
-          <div class="pushup-question">
-            <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
-            <p>${escapeHtml(voiceOf(c))}</p>
+      comp.innerHTML = cardsList.map((c, i) => `
+        <div class="spread-slot" data-slot="${i}">
+          <div class="slot-3d-box" tabindex="0" role="img" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" data-slot-idx="${i}">
+            <img class="slot-3d-fallback" src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}">
           </div>
-        ` : ''}
-        ${manifestoOf(c) || meaningOf(c) ? `
-          ${manifestoOf(c) ? `
-            <div class="pushup-question">
-              <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
-              <p>${escapeHtml(manifestoOf(c))}</p>
-            </div>
-          ` : ''}
-          ${meaningOf(c) ? `
-            <div class="pushup-question">
-              <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
-              <p>${escapeHtml(meaningOf(c))}</p>
-            </div>
-          ` : ''}
-          ${questionOf(c) ? `
-            <div class="pushup-question">
-              <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
-              <p>${escapeHtml(questionOf(c))}</p>
-            </div>
-          ` : ''}
-        ` : `
-          <p class="pushup-text">${escapeHtml(descOf(c))}</p>
-          ${questionOf(c) ? `
-            <div class="pushup-question">
-              <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
-              <p>${escapeHtml(questionOf(c))}</p>
-            </div>
-          ` : ''}
-        `}
-      `}
-    </article>
+          <article class="pushup-card" data-pushup-idx="${i}">
+            <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
+            <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
+            ${voiceOf(c) ? `
+  <div class="pushup-question">
+    <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
+    <p>${escapeHtml(voiceOf(c))}</p>
   </div>
-`).join('');
-
+` : ''}
+            ${manifestoOf(c) || meaningOf(c) ? `
+  ${manifestoOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
+      <p>${escapeHtml(manifestoOf(c))}</p>
+    </div>
+  ` : ''}
+  ${meaningOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
+      <p>${escapeHtml(meaningOf(c))}</p>
+    </div>
+  ` : ''}
+  ${questionOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+      <p>${escapeHtml(questionOf(c))}</p>
+    </div>
+  ` : ''}
+` : `
+  <p class="pushup-text">${escapeHtml(descOf(c))}</p>
+  ${questionOf(c) ? `
+    <div class="pushup-question">
+      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+      <p>${escapeHtml(questionOf(c))}</p>
+    </div>
+  ` : ''}
+`}
+          </article>
+        </div>
+      `).join('');
 
       const hasWebGL = Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
