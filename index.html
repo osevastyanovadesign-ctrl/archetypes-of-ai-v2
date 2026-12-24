@@ -2241,6 +2241,18 @@ $('#readingContinue')?.addEventListener('click', async () => {
       throw new Error('Payment invoice creation failed');
     }
 
+    // Сохраняем токен, когда новая версия Worker его вернёт.
+    if (result.accessToken || result.orderId) {
+      if (!result.accessToken || !result.orderId) {
+        throw new Error('Incomplete order authentication data');
+      }
+
+      sessionStorage.setItem(
+        `arcana_order_${result.orderId}`,
+        result.accessToken
+      );
+    }
+
     window.location.assign(result.paymentUrl);
 
   } catch (error) {
