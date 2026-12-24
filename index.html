@@ -2273,6 +2273,7 @@ window.location.assign(result.paymentUrl);
 // The verified order will be connected to the paid card-draw mode
 // in the next step.
 let verifiedPaidOrder = null;
+let paidPreviewMode = false;
 
 async function verifyReturnedPayment() {
   const params = new URLSearchParams(window.location.search);
@@ -3120,7 +3121,7 @@ if (deckBoostyOption) {
       }
 
       // Free daily limit applies only to free readings.
-if (!verifiedPaidOrder && countDraws() >= DRAW_LIMIT) {
+if (!verifiedPaidOrder && !paidPreviewMode && countDraws() >= DRAW_LIMIT) {
   openThresholdModal();
   resetCurrentSpread({ keepMode: false });
   return;
@@ -3147,7 +3148,7 @@ if (!verifiedPaidOrder && countDraws() >= DRAW_LIMIT) {
 
       const delay = reduced ? 10 : 280;
       revealTimers.push(setTimeout(() => {
-        const isPaidReading = Boolean(verifiedPaidOrder);
+        const isPaidReading = Boolean(verifiedPaidOrder || paidPreviewMode);
 
 // Only free readings update the free counter and history.
 if (!isPaidReading) {
@@ -3582,17 +3583,26 @@ openSpreadModal([...pickedCards], {
       $('#previewResetDraws')?.addEventListener('click', () => resetDrawsForPreview());
     }
     function openPaidLayoutPreview() {
-  const previewCard = cards[0];
-
-  if (!previewCard) {
-    console.warn('Нет карты для предпросмотра');
+  if (!sceneReady) {
+    toast(t('threeDUnavailable'));
     return;
   }
 
-  openSpreadModal([previewCard], {
-    mode: 'paid-preview',
-    autoFlip: false
+  if (verifiedPaidOrder) {
+    toast('Сначала заверши настоящий платный расклад.');
+    return;
+  }
+
+  paidPreviewMode = true;
+  spreadMode = 1;
+  resetCurrentSpread({ keepMode: true });
+
+  $('#deck')?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
   });
+
+  toast('Тест платного расклада: выбери одну карту из колоды.');
 }
 
     async function initialize() {
