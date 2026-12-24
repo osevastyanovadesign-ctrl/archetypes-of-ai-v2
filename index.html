@@ -3402,7 +3402,7 @@ if (deckBoostyOption) {
         backMaterial = new THREE.MeshStandardMaterial({ map: back, roughness: 0.48, metalness: 0.05 });
         dimBackMaterial = new THREE.MeshStandardMaterial({ map: back, color: 0xb6ab99, roughness: 0.75, metalness: 0 });
         sceneReady = true;
-        layoutFan([...cards], false);
+        layoutFan(shuffleArray([...cards]), false);
         $('#stageMessage')?.classList.add('hidden');
 
         const observer = new IntersectionObserver((entries) => {
