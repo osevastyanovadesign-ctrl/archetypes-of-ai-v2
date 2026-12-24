@@ -421,10 +421,17 @@
   align-items: start;
 }
 
-.spread-composition[data-count="1"] {
-  grid-template-columns: clamp(280px, 30vw, 360px) minmax(0, clamp(280px, 42vw, 490px));
-  gap: 24px;
+/* Paid reading — initial centered card */
+.spread-composition[data-mode="paid-reading"] {
+  grid-template-columns: 1fr;
+  justify-items: center;
   align-items: center;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+  width: min(420px, 70vw);
+  max-width: 420px;
+  justify-self: center;
 }
 
 .spread-composition[data-count="2"] {
