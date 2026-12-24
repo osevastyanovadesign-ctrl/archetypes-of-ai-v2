@@ -3216,7 +3216,7 @@ syncModeButtons();
 updateDeckState();
 
 openSpreadModal([...pickedCards], {
-  mode: (verifiedPaidOrder || paidPreviewMode) ? 'paid-reading' : 'spread',
+  mode: 'spread',
   origin: $('#canvasScroll'),
   autoFlip: true
 });
