@@ -2323,9 +2323,9 @@ async function verifyReturnedPayment() {
 
     const result = await response.json().catch(() => ({}));
 
-    if (!response.ok || !result.ok) {
-      throw new Error('Payment status check failed');
-    }
+    if (!response.ok || result.orderId !== orderId) {
+  throw new Error('Payment status check failed');
+  }
 
     if (result.paymentStatus !== 'completed') {
       toast(
