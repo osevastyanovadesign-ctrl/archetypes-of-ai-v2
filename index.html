@@ -3060,20 +3060,31 @@ if (deckBoostyOption) {
     }
 
     function setSpreadMode(mode) {
-      if (![0, 1, 2, 3].includes(mode)) return;
-      if ((spreadPhase === 'picking' && pickedCards.length > 0) || spreadPhase === 'revealing') return;
-      if (mode > 0 && countDraws() >= DRAW_LIMIT) {
-        openThresholdModal();
-        spreadMode = 0;
-        syncModeButtons();
-        updateDeckState();
-        return;
-      }
-      spreadMode = mode;
-      resetCurrentSpread({ keepMode: true });
-    }
+  if (![0, 1, 2, 3].includes(mode)) return;
 
-    $('#modeBrowse')?.addEventListener('click', () => setSpreadMode(0));
+  // Paid order: only the purchased card count is allowed.
+  if (verifiedPaidOrder) {
+    if (mode !== verifiedPaidOrder.cardCount) return;
+    if ((spreadPhase === 'picking' && pickedCards.length > 0) || spreadPhase === 'revealing') return;
+
+    spreadMode = mode;
+    resetCurrentSpread({ keepMode: true });
+    return;
+  }
+
+  if ((spreadPhase === 'picking' && pickedCards.length > 0) || spreadPhase === 'revealing') return;
+
+  if (mode > 0 && countDraws() >= DRAW_LIMIT) {
+    openThresholdModal();
+    spreadMode = 0;
+    syncModeButtons();
+    updateDeckState();
+    return;
+  }
+
+  spreadMode = mode;
+  resetCurrentSpread({ keepMode: true });
+}
     $('#modeOne')?.addEventListener('click', () => setSpreadMode(1));
     $('#modeTwo')?.addEventListener('click', () => setSpreadMode(2));
     $('#modeThree')?.addEventListener('click', () => setSpreadMode(3));
@@ -3109,12 +3120,12 @@ if (deckBoostyOption) {
         return;
       }
 
-      // Spread modes 1, 2, 3: check daily limit
-      if (countDraws() >= DRAW_LIMIT) {
-        openThresholdModal();
-        resetCurrentSpread({ keepMode: false });
-        return;
-      }
+      // Free daily limit applies only to free readings.
+if (!verifiedPaidOrder && countDraws() >= DRAW_LIMIT) {
+  openThresholdModal();
+  resetCurrentSpread({ keepMode: false });
+  return;
+}
       if (pickedCards.some((c) => c.id === card.id)) return;
       const mesh = sceneCards.find((m) => m.userData.card.id === card.id);
       if (!mesh) return;
