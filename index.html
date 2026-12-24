@@ -2242,16 +2242,12 @@ $('#readingContinue')?.addEventListener('click', async () => {
     }
 
     // Сохраняем токен, когда новая версия Worker его вернёт.
-    if (result.accessToken || result.orderId) {
-      if (!result.accessToken || !result.orderId) {
-        throw new Error('Incomplete order authentication data');
-      }
-
-      sessionStorage.setItem(
-        `arcana_order_${result.orderId}`,
-        result.accessToken
-      );
-    }
+    if (result.accessToken && result.orderId) {
+  sessionStorage.setItem(
+    `arcana_order_${result.orderId}`,
+    result.accessToken
+  );
+}
 
     window.location.assign(result.paymentUrl);
 
