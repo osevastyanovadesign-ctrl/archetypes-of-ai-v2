@@ -3583,6 +3583,19 @@ openSpreadModal([...pickedCards], {
       $('#previewTestPaid')?.addEventListener('click', () => openPaidLayoutPreview());
       $('#previewResetDraws')?.addEventListener('click', () => resetDrawsForPreview());
     }
+    function openPaidLayoutPreview() {
+  const previewCard = cards[0];
+
+  if (!previewCard) {
+    console.warn('Нет карты для предпросмотра');
+    return;
+  }
+
+  openSpreadModal([previewCard], {
+    mode: 'paid-preview',
+    autoFlip: false
+  });
+}
 
     async function initialize() {
       $('#year').textContent = new Date().getFullYear();
