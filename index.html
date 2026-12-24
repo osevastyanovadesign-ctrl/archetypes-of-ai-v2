@@ -2717,7 +2717,9 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
           slot.isBack = false;
           slot.targetRotY = 0;
           scheduleModalRender();
-          pushupEl.classList.add('is-revealed');
+          if (mode !== 'paid-reading') {
+           pushupEl.classList.add('is-revealed');
+           }
         }, flipDelay));
       });
 
@@ -3177,7 +3179,7 @@ syncModeButtons();
 updateDeckState();
 
 openSpreadModal([...pickedCards], {
-  mode: 'spread',
+  mode: (verifiedPaidOrder || paidPreviewMode) ? 'paid-reading' : 'spread',
   origin: $('#canvasScroll'),
   autoFlip: true
 });
