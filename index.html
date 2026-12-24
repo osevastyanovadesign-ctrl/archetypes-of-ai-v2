@@ -2692,8 +2692,6 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
           if (!dState.moved) return;
           slot.targetRotY += (e.clientX - dState.x) * 0.013;
           slot.targetRotX = THREE.MathUtils.clamp(slot.targetRotX + (e.clientY - dState.y) * 0.009, -0.55, 0.55);
-          slot.mesh.cardGroup.rotation.y = slot.targetRotY;
-          slot.mesh.cardGroup.rotation.x = slot.targetRotX;
           slot.isBack = Math.cos(slot.targetRotY) < 0;
           dState.x = e.clientX;
           dState.y = e.clientY;
