@@ -433,6 +433,69 @@
   max-width: 420px;
   justify-self: center;
 }
+    /* Paid one-card reading */
+.spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.reading-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 1px solid rgba(168,137,83,.45);
+  background: transparent;
+  color: #806b4b;
+  font-size: 10px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .25s, border-color .25s;
+}
+
+.reading-toggle:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.reading-toggle-arrow {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
+  width: min(740px, calc(100vw - 48px));
+  max-width: 740px;
+  padding: 32px clamp(22px, 5vw, 52px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255,254,250,.94);
+  box-shadow: 0 16px 42px rgba(40,39,37,.07);
+  gap: 12px;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-title {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.12;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-text {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+@media (max-width:760px) {
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
+    width: calc(100vw - 36px);
+    padding: 24px 20px;
+  }
+}
 
 .spread-composition[data-count="2"] {
   grid-template-columns: repeat(2, minmax(0, 390px));
@@ -2638,47 +2701,77 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
           <div class="slot-3d-box" tabindex="0" role="img" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" data-slot-idx="${i}">
             <img class="slot-3d-fallback" src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}">
           </div>
-          <article class="pushup-card" data-pushup-idx="${i}">
-            <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
-            <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
-            ${voiceOf(c) ? `
-  <div class="pushup-question">
-    <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
-    <p>${escapeHtml(voiceOf(c))}</p>
-  </div>
-` : ''}
-            ${manifestoOf(c) || meaningOf(c) ? `
-  ${manifestoOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
-      <p>${escapeHtml(manifestoOf(c))}</p>
-    </div>
-  ` : ''}
-  ${meaningOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
-      <p>${escapeHtml(meaningOf(c))}</p>
-    </div>
-  ` : ''}
-  ${questionOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
-      <p>${escapeHtml(questionOf(c))}</p>
-    </div>
-  ` : ''}
-` : `
-  <p class="pushup-text">${escapeHtml(descOf(c))}</p>
-  ${questionOf(c) ? `
-    <div class="pushup-question">
-      <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
-      <p>${escapeHtml(questionOf(c))}</p>
-    </div>
-  ` : ''}
-`}
+                    ${mode === 'paid-reading' && count === 1 ? `
+            <button class="reading-toggle" type="button" data-reading-toggle aria-expanded="false">
+              <span>${lang === 'ru' ? 'Открыть толкование' : 'Open interpretation'}</span>
+              <span class="reading-toggle-arrow" aria-hidden="true">↓</span>
+            </button>
+          ` : ''}
+                    <article class="pushup-card" data-pushup-idx="${i}">
+            ${mode === 'paid-reading' && count === 1 ? `
+              <div class="pushup-meta">${lang === 'ru' ? 'ИНДИВИДУАЛЬНОЕ ТОЛКОВАНИЕ' : 'PERSONAL INTERPRETATION'}</div>
+              <h3 class="pushup-title">${lang === 'ru' ? 'Смысл вашей карты' : 'The meaning of your card'}</h3>
+              <p class="pushup-text">${lang === 'ru'
+                ? 'Эта карта приглашает вас внимательнее присмотреться к ситуации и увидеть то, что прежде оставалось за пределами внимания. Не торопитесь с выводами: сейчас важнее понять собственные мотивы и почувствовать, в каком направлении действительно хочется двигаться.'
+                : 'This card invites you to look more closely at your situation and notice what may have remained outside your attention. Do not rush to conclusions: what matters now is understanding your own motives and sensing the direction you truly want to take.'}</p>
+            ` : `
+              <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
+              <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
+              ${voiceOf(c) ? `
+                <div class="pushup-question">
+                  <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
+                  <p>${escapeHtml(voiceOf(c))}</p>
+                </div>
+              ` : ''}
+              ${manifestoOf(c) || meaningOf(c) ? `
+                ${manifestoOf(c) ? `
+                  <div class="pushup-question">
+                    <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
+                    <p>${escapeHtml(manifestoOf(c))}</p>
+                  </div>
+                ` : ''}
+                ${meaningOf(c) ? `
+                  <div class="pushup-question">
+                    <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
+                    <p>${escapeHtml(meaningOf(c))}</p>
+                  </div>
+                ` : ''}
+                ${questionOf(c) ? `
+                  <div class="pushup-question">
+                    <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+                    <p>${escapeHtml(questionOf(c))}</p>
+                  </div>
+                ` : ''}
+              ` : `
+                <p class="pushup-text">${escapeHtml(descOf(c))}</p>
+                ${questionOf(c) ? `
+                  <div class="pushup-question">
+                    <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+                    <p>${escapeHtml(questionOf(c))}</p>
+                  </div>
+                ` : ''}
+              `}
+            `}
           </article>
         </div>
       `).join('');
+      const readingToggle = comp.querySelector('[data-reading-toggle]');
+if (readingToggle) {
+  const readingPanel = comp.querySelector('[data-pushup-idx="0"]');
 
+  readingToggle.addEventListener('click', () => {
+    const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
+
+    readingToggle.setAttribute('aria-expanded', String(isOpen));
+    readingPanel?.classList.toggle('is-revealed', isOpen);
+
+    readingToggle.querySelector('span').textContent = isOpen
+      ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+      : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+
+    readingToggle.querySelector('.reading-toggle-arrow').textContent = isOpen ? '↑' : '↓';
+  });
+}
       const hasWebGL = Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
         const boxEl = comp.querySelector(`[data-slot-idx="${i}"]`);
