@@ -2241,14 +2241,6 @@ $('#readingContinue')?.addEventListener('click', async () => {
       throw new Error('Payment invoice creation failed');
     }
 
-    // Сохраняем токен, когда новая версия Worker его вернёт.
-    if (result.accessToken && result.orderId) {
-  sessionStorage.setItem(
-    `arcana_order_${result.orderId}`,
-    result.accessToken
-  );
-}
-
     window.location.assign(result.paymentUrl);
 
   } catch (error) {
@@ -3289,36 +3281,12 @@ if (deckBoostyOption) {
     }
 
     $('#shuffleBtn')?.addEventListener('click', () => {
-  if (!sceneReady) {
-    toast(t('threeDUnavailable'));
-    return;
-  }
-
-  if (paidModeActive) {
-    if (
-      paidPickedCards.length ||
-      ['revealing', 'generating', 'done', 'error'].includes(paidPhase)
-    ) return;
-
-    paidDeckOrder = shuffleArray([...cards]);
-    layoutFan(paidDeckOrder, true);
-
-    sceneCards.forEach((mesh) => {
-      mesh.userData.drawn = false;
-      mesh.userData.picked = false;
-      mesh.userData.backSurface.material = backMaterial;
+      if (!sceneReady) { toast(t('threeDUnavailable')); return; }
+      if (spreadPhase === 'picking' || spreadPhase === 'revealing') return;
+      resetCurrentSpread({ keepMode: true });
+      layoutFan(shuffleArray([...fanOrder]), true);
+      toast(t('shuffleDone'));
     });
-
-    toast(t('shuffleDone'));
-    return;
-  }
-
-  if (spreadPhase === 'picking' || spreadPhase === 'revealing') return;
-
-  resetCurrentSpread({ keepMode: true });
-  layoutFan(shuffleArray([...fanOrder]), true);
-  toast(t('shuffleDone'));
-});
 
     function raycastCard(ev) {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -3345,28 +3313,20 @@ if (deckBoostyOption) {
         startRender();
       });
       $('#deck')?.addEventListener('click', (ev) => {
-  if (ev.target.closest('button,a,input,select,textarea,.deck-head-shell,.deck-modes-shell,.deck-bottom')) return;
-  if (!sceneReady) return;
-
-  const hit = raycastCard(ev);
-
-  if (paidModeActive) {
-    if (hit) selectPaidCardFromDeck(hit.userData.card);
-    return;
-  }
-
-  if (spreadMode === 0 && activeBrowseCard) {
-    if (hit && hit.userData.card.id === activeBrowseCard.id) {
-      browseBackSide = !browseBackSide;
-      startRender();
-      return;
-    }
-    resetCurrentSpread({ keepMode: true });
-    return;
-  }
-
-  if (hit) selectCardFromDeck(hit.userData.card);
-});
+        if (ev.target.closest('button,a,input,select,textarea,.deck-head-shell,.deck-modes-shell,.deck-bottom')) return;
+        if (!sceneReady) return;
+        const hit = raycastCard(ev);
+        if (spreadMode === 0 && activeBrowseCard) {
+          if (hit && hit.userData.card.id === activeBrowseCard.id) {
+            browseBackSide = !browseBackSide;
+            startRender();
+            return;
+          }
+          resetCurrentSpread({ keepMode: true });
+          return;
+        }
+        if (hit) selectCardFromDeck(hit.userData.card);
+      });
       host.addEventListener('keydown', (ev) => {
         if (!sceneCards.length) return;
         if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
@@ -3481,340 +3441,7 @@ if (deckBoostyOption) {
       $('#previewTestBoosty')?.addEventListener('click', () => openBoostyModal());
       $('#previewResetDraws')?.addEventListener('click', () => resetDrawsForPreview());
     }
-// ======================================================
-// PAID READING — PAYMENT RETURN CHECK
-// ======================================================
 
-let paidOrder = null;
-let paidOrderStatus = 'idle';
-
-async function checkPaidReturn() {
-  const params = new URLSearchParams(window.location.search);
-  const paymentResult = params.get('payment');
-  const orderId = params.get('orderId');
-
-  if (!orderId || !paymentResult) return;
-
-  if (paymentResult === 'failed' || paymentResult === 'cancelled') {
-    paidOrderStatus = paymentResult;
-    return;
-  }
-
-  if (paymentResult !== 'success') return;
-
-  const accessToken = sessionStorage.getItem(
-    `arcana_order_${orderId}`
-  );
-
-  if (!accessToken) {
-    paidOrderStatus = 'token_missing';
-    console.error('Paid order token is missing.');
-    return;
-  }
-
-  paidOrderStatus = 'checking';
-
-  for (let attempt = 0; attempt < 6; attempt++) {
-    try {
-      const response = await fetch(
-        `${PAYMENT_WORKER_URL}/payment-status?orderId=${encodeURIComponent(orderId)}`,
-        {
-          method: 'GET',
-          headers: {
-            'X-Order-Token': accessToken
-          },
-          cache: 'no-store'
-        }
-      );
-
-      const result = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || 'Payment status check failed'
-        );
-      }
-
-      if (result.paymentStatus === 'completed') {
-        paidOrder = {
-          orderId: result.orderId,
-          cardCount: Number(result.cardCount),
-          language: result.language,
-          question: result.question
-        };
-
-        if (![1, 2, 3].includes(paidOrder.cardCount)) {
-          paidOrder = null;
-          paidOrderStatus = 'invalid_order';
-          return;
-        }
-
-        paidOrderStatus = 'completed';
-        return;
-      }
-
-      if (result.paymentStatus === 'failed') {
-        paidOrderStatus = 'failed';
-        return;
-      }
-
-      paidOrderStatus = 'pending';
-
-      if (attempt < 5) {
-        await new Promise(resolve => setTimeout(resolve, 2000));
-      }
-
-    } catch (error) {
-      console.error('Payment return check error:', error);
-      paidOrderStatus = 'error';
-      return;
-    }
-  }
-}
-    // ======================================================
-// PAID READING — INDEPENDENT DECK AND GENERATION
-// ======================================================
-
-let paidModeActive = false;
-let paidDeckOrder = [];
-let paidOriginalFanOrder = [];
-let paidPickedCards = [];
-let paidPhase = 'idle';
-let paidAccessToken = '';
-
-function activatePaidMode() {
-  if (
-    !sceneReady ||
-    paidOrderStatus !== 'completed' ||
-    !paidOrder
-  ) return;
-
-  const token = sessionStorage.getItem(
-    `arcana_order_${paidOrder.orderId}`
-  );
-
-  if (!token) {
-    paidOrderStatus = 'token_missing';
-    return;
-  }
-
-  paidAccessToken = token;
-  paidOriginalFanOrder = [...fanOrder];
-  paidPickedCards = [];
-  paidPhase = 'idle';
-  paidModeActive = true;
-
-  paidDeckOrder = shuffleArray([...cards]);
-  layoutFan(paidDeckOrder, true);
-
-  sceneCards.forEach((mesh) => {
-    mesh.userData.drawn = false;
-    mesh.userData.picked = false;
-    mesh.userData.backSurface.material = backMaterial;
-  });
-
-  [
-    '#modeBrowse',
-    '#modeOne',
-    '#modeTwo',
-    '#modeThree'
-  ].forEach((selector) => {
-    const button = $(selector);
-    if (button) button.disabled = true;
-  });
-
-  if ($('#shuffleBtn')) $('#shuffleBtn').disabled = false;
-
-  $('#deckStatus').textContent =
-    lang === 'en'
-      ? `Choose ${paidOrder.cardCount} card${paidOrder.cardCount > 1 ? 's' : ''}.`
-      : `Выберите ${paidOrder.cardCount} ${paidOrder.cardCount === 1 ? 'карту' : paidOrder.cardCount === 2 ? 'карты' : 'карты'}.`;
-
-  startRender();
-}
-
-function paidCardPayload(card) {
-  const common = {
-    arcana: card.arcana,
-    name: nameOf(card),
-    question: questionOf(card),
-    voice: voiceOf(card)
-  };
-
-  if (card.arcana === 'major') {
-    return {
-      ...common,
-      manifesto: manifestoOf(card),
-      meaning: meaningOf(card)
-    };
-  }
-
-  return {
-    ...common,
-    description: descOf(card),
-    suit: card.suit,
-    rank: card.rank,
-    isCourt: Boolean(card.isCourt),
-    element: val(card.element),
-    direction: val(card.direction),
-    season: val(card.season)
-  };
-}
-
-async function generatePaidReading(selectedCards) {
-  try {
-    const response = await fetch(
-      `${PAYMENT_WORKER_URL}/generate-reading`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Order-Token': paidAccessToken
-        },
-        body: JSON.stringify({
-          orderId: paidOrder.orderId,
-          userQuestion: paidOrder.question,
-          language: paidOrder.language || lang,
-          cards: selectedCards.map(paidCardPayload)
-        })
-      }
-    );
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok || !result.ok || !result.reading) {
-      throw new Error(
-        result.error || 'Reading generation failed'
-      );
-    }
-
-    const firstPushup = $('#spreadComposition')
-      ?.querySelector('.pushup-card');
-
-    if (firstPushup) {
-      firstPushup.innerHTML = `
-        <div class="pushup-meta">
-          ${lang === 'en' ? 'YOUR PERSONAL READING' : 'ВАШ ИНДИВИДУАЛЬНЫЙ РАЗБОР'}
-        </div>
-        <h3 class="pushup-title">
-          ${lang === 'en' ? 'The Arcana Code' : 'Код Арканов'}
-        </h3>
-        <p class="pushup-text paid-reading-text">
-          ${escapeHtml(result.reading).replace(/\n/g, '<br>')}
-        </p>
-      `;
-    }
-
-    $$('#spreadComposition .pushup-card').forEach((item, index) => {
-      if (index > 0) item.hidden = true;
-    });
-
-    paidPhase = 'done';
-
-  } catch (error) {
-    console.error('Paid reading generation error:', error);
-
-    const firstPushup = $('#spreadComposition')
-      ?.querySelector('.pushup-card');
-
-    if (firstPushup) {
-      firstPushup.innerHTML = `
-        <div class="pushup-meta">
-          ${lang === 'en' ? 'READING' : 'РАЗБОР'}
-        </div>
-        <h3 class="pushup-title">
-          ${lang === 'en' ? 'Temporary error' : 'Временная ошибка'}
-        </h3>
-        <p class="pushup-text">
-          ${lang === 'en'
-            ? 'The reading could not be generated. Please try again later.'
-            : 'Не удалось создать разбор. Пожалуйста, попробуйте позже.'}
-        </p>
-      `;
-    }
-
-    paidPhase = 'error';
-  }
-}
-
-function selectPaidCardFromDeck(card) {
-  if (
-    !paidModeActive ||
-    !card ||
-    !sceneReady ||
-    modalOpen ||
-    ['revealing', 'generating', 'done', 'error'].includes(paidPhase)
-  ) return;
-
-  if (paidPickedCards.some((item) => item.id === card.id)) return;
-
-  const mesh = sceneCards.find(
-    (item) => item.userData.card.id === card.id
-  );
-
-  if (!mesh) return;
-
-  paidPickedCards.push(card);
-  paidPhase = 'picking';
-
-  mesh.userData.picked = true;
-  mesh.userData.revealed = false;
-
-  getSharedTexture(card.image);
-  startRender();
-
-  const remaining = paidOrder.cardCount - paidPickedCards.length;
-
-  if (remaining > 0) {
-    $('#deckStatus').textContent =
-      lang === 'en'
-        ? `Choose ${remaining} more card${remaining > 1 ? 's' : ''}.`
-        : `Осталось выбрать: ${remaining}.`;
-    return;
-  }
-
-  paidPhase = 'revealing';
-
-  $('#deckStatus').textContent =
-    lang === 'en'
-      ? 'Revealing your cards…'
-      : 'Открываем выбранные карты…';
-
-  const selectedCards = [...paidPickedCards];
-  const delay = reduced ? 10 : 280;
-
-  revealTimers.push(setTimeout(() => {
-    paidPhase = 'generating';
-
-    openSpreadModal(selectedCards, {
-      mode: 'spread',
-      origin: $('#canvasScroll'),
-      autoFlip: true
-    });
-
-    generatePaidReading(selectedCards);
-  }, delay));
-}
-
-function restoreFreeDeckAfterPaid() {
-  if (modalOpen) closeSpreadModal();
-
-  paidModeActive = false;
-  paidPhase = 'idle';
-  paidPickedCards = [];
-  paidAccessToken = '';
-
-  if (paidOriginalFanOrder.length) {
-    layoutFan([...paidOriginalFanOrder], false);
-  }
-
-  paidDeckOrder = [];
-  paidOriginalFanOrder = [];
-
-  syncModeButtons();
-  updateDeckState();
-  startRender();
-}
     async function initialize() {
       $('#year').textContent = new Date().getFullYear();
       loadDraws();
@@ -3836,11 +3463,6 @@ function restoreFreeDeckAfterPaid() {
       setInterval(expireDailyDraws, 30000);
       scheduleBackgroundPreload();
       await initThree();
-      await checkPaidReturn();
-
-if (paidOrderStatus === 'completed') {
-  activatePaidMode();
-}
 
       const params = new URLSearchParams(location.search);
 const slug = params.get('card');
@@ -3849,9 +3471,7 @@ const sharedSpread = params.get('spread');
 const nav = performance.getEntriesByType('navigation')[0];
 const isReload = nav?.type === 'reload';
 
-if (paidOrderStatus === 'completed') {
-  // После оплаты платная колода имеет приоритет.
-} else if (sharedSpread) {
+if (sharedSpread) {
   const ids = sharedSpread.split(',').filter(Boolean);
   const sharedCards = ids.map(id => cards.find(c => c.id === id));
 
