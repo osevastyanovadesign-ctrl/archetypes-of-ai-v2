@@ -549,7 +549,43 @@
   color: var(--ink);
 }
     
+/* Paid reading — single card composition */
+.spread-modal[data-mode="paid-reading"] .spread-composition[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr) 0fr;
+  gap: 0;
+  align-items: center;
+  min-height: min(68vh, 640px);
+  transition: grid-template-columns .75s cubic-bezier(.22,.72,.24,1),
+              gap .75s cubic-bezier(.22,.72,.24,1);
+}
 
+.spread-modal[data-mode="paid-reading"] .spread-composition[data-count="1"] .spread-slot {
+  display: contents;
+}
+
+.spread-modal[data-mode="paid-reading"] .spread-composition[data-count="1"] .slot-3d-box {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  width: min(34vw, 340px);
+  max-width: 340px;
+  transition: transform .75s cubic-bezier(.22,.72,.24,1);
+}
+
+.spread-modal[data-mode="paid-reading"] .spread-composition[data-count="1"] .pushup-card {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 490px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(24px);
+  transition: opacity .55s ease, transform .75s cubic-bezier(.22,.72,.24,1),
+              visibility .55s;
+}
 
 
 /* Premium editorial layout — single card modal */
@@ -3180,7 +3216,7 @@ syncModeButtons();
 updateDeckState();
 
 openSpreadModal([...pickedCards], {
-  mode: 'spread',
+  mode: (verifiedPaidOrder || paidPreviewMode) ? 'paid-reading' : 'spread',
   origin: $('#canvasScroll'),
   autoFlip: true
 });
