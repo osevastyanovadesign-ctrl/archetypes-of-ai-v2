@@ -3148,18 +3148,32 @@ if (!verifiedPaidOrder && countDraws() >= DRAW_LIMIT) {
 
       const delay = reduced ? 10 : 280;
       revealTimers.push(setTimeout(() => {
-        completedCount = Math.min(DRAW_LIMIT, completedCount + 1);
-        pickedCards.forEach((c) => {
-          if (!drawnIds.includes(c.id)) drawnIds.push(c.id);
-          const m = sceneCards.find((x) => x.userData.card.id === c.id);
-          if (m) m.userData.drawn = true;
-        });
-        saveDraws();
-        spreadPhase = 'done';
-        renderGallery();
-        syncModeButtons();
-        updateDeckState();
-        openSpreadModal([...pickedCards], { mode: 'spread', origin: $('#canvasScroll'), autoFlip: true });
+        const isPaidReading = Boolean(verifiedPaidOrder);
+
+// Only free readings update the free counter and history.
+if (!isPaidReading) {
+  completedCount = Math.min(DRAW_LIMIT, completedCount + 1);
+
+  pickedCards.forEach((c) => {
+    if (!drawnIds.includes(c.id)) drawnIds.push(c.id);
+
+    const m = sceneCards.find((x) => x.userData.card.id === c.id);
+    if (m) m.userData.drawn = true;
+  });
+
+  saveDraws();
+  renderGallery();
+}
+
+spreadPhase = 'done';
+syncModeButtons();
+updateDeckState();
+
+openSpreadModal([...pickedCards], {
+  mode: 'spread',
+  origin: $('#canvasScroll'),
+  autoFlip: true
+});
       }, delay));
     }
 
