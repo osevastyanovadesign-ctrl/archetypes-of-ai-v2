@@ -575,6 +575,14 @@
     padding: 20px;
   }
 }
+
+
+.spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+  width: min(420px, 70vw);
+  max-width: 420px;
+  justify-self: center;
+}
+
 .spread-composition[data-count="2"] {
   grid-template-columns: repeat(2, minmax(0, 390px));
   justify-content: center;
@@ -2838,22 +2846,8 @@ comp.innerHTML = cardsList.map((c, i) => `
   </div>
 `).join('');
 
-comp.dataset.readingOpen = 'false';
 
-const readingToggle = comp.querySelector('[data-reading-toggle]');
-if (readingToggle) {
-  readingToggle.addEventListener('click', () => {
-    const isOpen = comp.dataset.readingOpen !== 'true';
-    comp.dataset.readingOpen = String(isOpen);
-    readingToggle.setAttribute('aria-expanded', String(isOpen));
-    readingToggle.querySelector('span').textContent = isOpen
-      ? (lang === 'ru' ? 'Закрыть толкование' : 'Close interpretation')
-      : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
-    scheduleModalRender();
-  });
-}
-
-const hasWebGL = Boolean(ensureModalRenderer());
+      const hasWebGL = Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
         const boxEl = comp.querySelector(`[data-slot-idx="${i}"]`);
         const pushupEl = comp.querySelector(`[data-pushup-idx="${i}"]`);
