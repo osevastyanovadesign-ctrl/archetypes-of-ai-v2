@@ -1301,9 +1301,19 @@ color: #817052;
 
 /* Two cards when open: reading on the right */
 .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading {
-  grid-column: 2;
-  grid-row: 1;
+  position: absolute;
+  right: 0;
+  left: auto;
+  top: 50%;
+  width: min(460px, 36%);
+  transform: translateY(-50%);
   align-items: stretch;
+  justify-content: center;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Three cards: reading remains below */
