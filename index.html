@@ -424,11 +424,12 @@
     /* Desktop layout — large 2 and 3 card spreads */
 @media (min-width: 761px) {
     .spread-composition[data-count="2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(18px, 2.5vw, 36px);
-    justify-content: center;
-    align-items: start;
-  }
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  width: min(100%, 848px);
+  gap: 8px;
+  justify-content: center;
+  align-items: start;
+}
 
   .spread-composition[data-count="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
