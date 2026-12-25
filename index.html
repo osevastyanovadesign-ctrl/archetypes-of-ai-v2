@@ -2558,6 +2558,7 @@ document.addEventListener('click', (e) => {
     let modalRenderer, modalScene, modalCamera, modalAssets;
     let modalSlots = []; // { card, group, boxEl, pushupEl, targetY, targetX, flipped, isBack, drag }
     let modalRaf = 0;
+    let modalLayoutAnimatingUntil = 0;
 
     function getModalAssets() {
       if (modalAssets) return modalAssets;
@@ -2678,7 +2679,7 @@ document.addEventListener('click', (e) => {
 
         const cRect = canvas.getBoundingClientRect();
         const cardBounds = container.getBoundingClientRect();
-        let moving = false;
+        let moving = performance.now() < modalLayoutAnimatingUntil;
 
         // Clear entire canvas once
         modalRenderer.setScissorTest(false);
@@ -2834,6 +2835,8 @@ if (readingToggle) {
     readingToggle.setAttribute('aria-expanded', String(isOpen));
 readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
 readingPanel?.classList.toggle('is-revealed', isOpen);
+    modalLayoutAnimatingUntil = performance.now() + 900;
+scheduleModalRender();
 
     readingToggle.querySelector('span').textContent = isOpen
       ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
