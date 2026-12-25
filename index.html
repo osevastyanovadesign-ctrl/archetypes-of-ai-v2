@@ -3911,6 +3911,184 @@ document.addEventListener('click', (e) => {
       }
       return modalRenderer;
     }
+    function createFreeSpreadBackTexture(card) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1050;
+  canvas.height = 1867;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const sections = [];
+  const voice = voiceOf(card);
+  const manifesto = manifestoOf(card);
+  const meaning = meaningOf(card);
+
+  if (voice) {
+    sections.push({
+      label: t('cardVoiceLabel'),
+      text: voice
+    });
+  }
+
+  if (manifesto) {
+    sections.push({
+      label: t('cardManifestoLabel'),
+      text: manifesto
+    });
+  }
+
+  if (meaning) {
+    sections.push({
+      label: t('cardMeaningLabel'),
+      text: meaning
+    });
+  }
+
+  if (!manifesto && !meaning && descOf(card)) {
+    sections.push({
+      label: '',
+      text: descOf(card)
+    });
+  }
+
+  const wrapText = (text, font, maxWidth) => {
+    ctx.font = font;
+    const lines = [];
+
+    String(text).split(/\n+/).forEach((paragraph) => {
+      const words = paragraph.trim().split(/\s+/);
+      let line = '';
+
+      words.forEach((word) => {
+        const test = line ? `${line} ${word}` : word;
+
+        if (line && ctx.measureText(test).width > maxWidth) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+
+      if (line) lines.push(line);
+    });
+
+    return lines;
+  };
+
+  const draw = (scale, paint) => {
+    const W = canvas.width;
+    const H = canvas.height;
+    const pad = 92;
+    const maxWidth = W - pad * 2;
+
+    if (paint) {
+      ctx.fillStyle = '#F8F5EF';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#B79A67';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(38, 38, W - 76, H - 76);
+
+      ctx.strokeStyle = 'rgba(183,154,103,.38)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(54, 54, W - 108, H - 108);
+    }
+
+    let y = 112;
+
+    ctx.font = `500 ${Math.round(21 * scale)}px Arial`;
+    const brand = lang === 'ru' ? 'КОД АРКАНОВ' : 'THE ARCANA CODE';
+
+    if (paint) {
+      ctx.fillStyle = '#A88953';
+      ctx.textAlign = 'center';
+      ctx.fillText(brand, W / 2, y);
+    }
+
+    y += 100;
+
+    const titleFont = `600 ${Math.round(62 * scale)}px Georgia`;
+    const titleLines = wrapText(nameOf(card), titleFont, maxWidth);
+
+    if (paint) {
+      ctx.font = titleFont;
+      ctx.fillStyle = '#302B24';
+      ctx.textAlign = 'center';
+
+      titleLines.forEach((line, i) => {
+        ctx.fillText(line, W / 2, y + i * 76 * scale);
+      });
+    }
+
+    y += titleLines.length * 76 * scale + 38 * scale;
+
+    if (paint) {
+      ctx.strokeStyle = '#B79A67';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad, y);
+      ctx.lineTo(W - pad, y);
+      ctx.stroke();
+    }
+
+    y += 48 * scale;
+
+    sections.forEach((section) => {
+      if (section.label) {
+        const labelFont = `600 ${Math.round(24 * scale)}px Arial`;
+        const labelLines = wrapText(section.label, labelFont, maxWidth);
+
+        if (paint) {
+          ctx.font = labelFont;
+          ctx.fillStyle = '#A08049';
+          ctx.textAlign = 'left';
+
+          labelLines.forEach((line, i) => {
+            ctx.fillText(line, pad, y + i * 32 * scale);
+          });
+        }
+
+        y += labelLines.length * 32 * scale + 12 * scale;
+      }
+
+      const bodyFont = `400 ${Math.round(29 * scale)}px Arial`;
+      const bodyLines = wrapText(section.text, bodyFont, maxWidth);
+      const lineHeight = 43 * scale;
+
+      if (paint) {
+        ctx.font = bodyFont;
+        ctx.fillStyle = '#39342D';
+        ctx.textAlign = 'left';
+
+        bodyLines.forEach((line, i) => {
+          ctx.fillText(line, pad, y + i * lineHeight);
+        });
+      }
+
+      y += bodyLines.length * lineHeight + 34 * scale;
+    });
+
+    return y;
+  };
+
+  let scale = 1;
+  let bottom = draw(scale, false);
+
+  while (bottom > canvas.height - 105 && scale > 0.58) {
+    scale -= 0.04;
+    bottom = draw(scale, false);
+  }
+
+  draw(scale, true);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+
+  return texture;
+}
 
     function createModalCardMesh(card, slotIndex) {
       const a = getModalAssets();
@@ -3927,7 +4105,22 @@ document.addEventListener('click', (e) => {
       const frontBase = new THREE.Mesh(a.faceGeo, a.edgeMat);
       const backBase = new THREE.Mesh(a.faceGeo, a.edgeMat);
       const front = new THREE.Mesh(a.faceGeo, a.blankMat);
-      const back = new THREE.Mesh(a.faceGeo, a.backMat);
+      const isFreeTwoCardSpread =
+  modalMode === 'spread' &&
+  Number($('#spreadModalCard')?.dataset.count) === 2;
+
+const readingTexture = isFreeTwoCardSpread
+  ? createFreeSpreadBackTexture(card)
+  : null;
+
+const cardBackMaterial = readingTexture
+  ? new THREE.MeshBasicMaterial({
+      map: readingTexture,
+      side: THREE.FrontSide
+    })
+  : a.backMat;
+
+const back = new THREE.Mesh(a.faceGeo, cardBackMaterial);
       frontBase.position.z = CARD.depth / 2 + 0.012;
       backBase.position.z = -CARD.depth / 2 - 0.012;
       backBase.rotation.y = Math.PI;
@@ -3949,8 +4142,11 @@ document.addEventListener('click', (e) => {
         scheduleModalRender();
       });
 
-      return { root, cardGroup };
-    }
+      return {
+  root,
+  cardGroup,
+  ownedBackMaterial: readingTexture ? cardBackMaterial : null
+};
 
     function scheduleModalRender() {
       if (!modalOpen || !modalRenderer || modalRaf) return;
@@ -4035,8 +4231,15 @@ document.addEventListener('click', (e) => {
       modalOpen = true;
 
       if (modalScene) {
-        modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
-      }
+  modalSlots.forEach((s) => {
+    modalScene.remove(s.mesh.root);
+
+    if (s.mesh.ownedBackMaterial) {
+      s.mesh.ownedBackMaterial.map?.dispose();
+      s.mesh.ownedBackMaterial.dispose();
+    }
+  });
+}
       modalSlots = [];
 
       const count = cardsList.length;
