@@ -422,28 +422,32 @@
 }
     /* Desktop layout — 2 and 3 card spreads */
 @media (min-width: 761px) {
-  .spread-composition[data-mode="spread"][data-count="2"] {
+  .spread-composition[data-mode="spread"][data-count="2"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(24px, 4vw, 56px);
     justify-content: center;
     align-items: start;
   }
 
-  .spread-composition[data-mode="spread"][data-count="3"] {
+  .spread-composition[data-mode="spread"][data-count="3"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(16px, 2.5vw, 36px);
     justify-content: center;
     align-items: start;
   }
 
-  .spread-composition[data-mode="spread"] .spread-slot {
+  .spread-composition[data-mode="spread"] .spread-slot,
+  .spread-composition[data-mode="paid-reading"] .spread-slot {
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .spread-composition[data-mode="spread"] .slot-3d-box {
+  .spread-composition[data-mode="spread"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"] .slot-3d-box {
     width: 100%;
     max-width: 320px;
     justify-self: center;
