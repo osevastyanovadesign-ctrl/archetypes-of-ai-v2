@@ -1574,49 +1574,131 @@ box-shadow:
     line-height: 1.7;
   }
 }
-    /* Free spread — shared card meanings panel */
+    /* Free spread — same composition sizes as paid */
 
 .spread-composition[data-mode="spread"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
   width: 100%;
-  gap: 22px;
+  height: auto;
+  min-height: 0;
+  align-content: start;
+  align-items: center;
+  overflow: visible;
+  padding: 0;
 }
 
+/* Cards group */
 .spread-composition[data-mode="spread"] .free-spread-cards {
   display: grid;
-  grid-template-columns: repeat(var(--spread-count, 3), minmax(0, 1fr));
-  align-items: start;
-  justify-content: center;
-  gap: clamp(14px, 2.5vw, 30px);
   width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
+  height: auto;
+  min-height: 0;
+  align-items: start;
+  align-content: start;
+  gap: 0;
+}
+
+/* One card — card left, information right */
+.spread-composition[data-mode="spread"][data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: center;
 }
 
 .spread-composition[data-mode="spread"][data-count="1"] .free-spread-cards {
-  grid-template-columns: minmax(0, 360px);
+  display: block;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+}
+
+.spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: block;
+}
+
+.spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box {
+  position: relative;
+  width: min(460px, 48vw);
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.spread-composition[data-mode="spread"][data-count="1"] .pushup-card {
+  position: absolute;
+  left: calc(50% + 20px);
+  top: 50%;
+  width: min(520px, calc(50% - 30px));
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+  padding: 28px clamp(22px, 3vw, 38px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 252, 0.72),
+    rgba(248, 244, 235, 0.62)
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(220, 207, 187, 0.18),
+    0 18px 48px rgba(58, 49, 37, 0.09),
+    0 3px 10px rgba(58, 49, 37, 0.035);
+  opacity: 1;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  gap: 12px;
+}
+
+/* Two cards — cards left, texts right */
+.spread-composition[data-mode="spread"][data-count="2"] {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  width: min(100%, 1324px);
+  gap: 18px;
 }
 
 .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
   grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+  max-width: 840px;
+  margin: 0 auto;
 }
 
-.spread-composition[data-mode="spread"] .free-spread-cards .spread-slot {
+.spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 0;
 }
 
-.spread-composition[data-mode="spread"] .free-spread-cards .slot-3d-box {
+.spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
   width: 100%;
   max-width: 420px;
 }
 
-.spread-composition[data-mode="spread"] .free-spread-panel {
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(460px, 36%);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
   width: 100%;
+  max-width: none;
   box-sizing: border-box;
   padding: 28px clamp(22px, 3vw, 38px);
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -1635,54 +1717,93 @@ box-shadow:
     0 3px 10px rgba(58, 49, 37, 0.035);
 }
 
-.spread-composition[data-mode="spread"] .free-spread-content {
+/* Three cards — cards above, texts below */
+.spread-composition[data-mode="spread"][data-count="3"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+
+.spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: center;
+  margin-top: -48px;
+}
+
+.spread-composition[data-mode="spread"][data-count="3"] .spread-slot {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  align-items: center;
 }
 
-.spread-composition[data-mode="spread"] .free-spread-content .pushup-card {
+.spread-composition[data-mode="spread"][data-count="3"] .slot-3d-box {
   width: 100%;
-  max-width: none;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  max-width: 420px;
 }
 
-.spread-composition[data-mode="spread"] .free-spread-content .pushup-card + .pushup-card {
-  padding-top: 24px;
-  border-top: 1px solid rgba(168, 137, 83, 0.25);
+.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 18px;
 }
 
-.spread-composition[data-mode="spread"] .free-spread-content .pushup-title {
-  font-size: clamp(22px, 2.5vw, 28px);
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
+  width: min(100%, 1250px);
+  box-sizing: border-box;
+  padding: 34px clamp(24px, 4vw, 46px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 252, 0.72),
+    rgba(248, 244, 235, 0.62)
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(220, 207, 187, 0.18),
+    0 18px 48px rgba(58, 49, 37, 0.09),
+    0 3px 10px rgba(58, 49, 37, 0.035);
 }
 
-.spread-composition[data-mode="spread"] .free-spread-content .pushup-question p {
-  font-size: 14px;
-  line-height: 1.7;
+/* Free text is always visible */
+.spread-composition[data-mode="spread"] .pushup-card {
+  opacity: 1 !important;
+  transform: none !important;
+  max-height: none !important;
+  pointer-events: auto;
 }
 
-.spread-composition[data-mode="spread"] .free-spread-content .pushup-text {
-  font-size: 14px;
-  line-height: 1.7;
-}
-
+/* Mobile — same order as paid: cards first, texts below */
 @media (max-width: 760px) {
-  .spread-composition[data-mode="spread"] {
-    gap: 18px;
+  .spread-composition[data-mode="spread"][data-count="1"],
+  .spread-composition[data-mode="spread"][data-count="2"],
+  .spread-composition[data-mode="spread"][data-count="3"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    width: 100%;
+    gap: 14px;
   }
 
   .spread-composition[data-mode="spread"] .free-spread-cards {
-    display: flex;
-    justify-content: flex-start;
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(250px, 78vw, 305px);
+    grid-template-columns: none;
+    justify-content: start;
     overflow-x: auto;
-    gap: 14px;
-    padding: 4px 8px 10px;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 10px;
+    gap: 14px;
+    padding: 4px 10px 8px;
     scrollbar-width: none;
+    margin: 0;
   }
 
   .spread-composition[data-mode="spread"] .free-spread-cards::-webkit-scrollbar {
@@ -1690,17 +1811,64 @@ box-shadow:
   }
 
   .spread-composition[data-mode="spread"] .free-spread-cards .spread-slot {
-    flex: 0 0 min(78vw, 305px);
     scroll-snap-align: center;
   }
 
-  .spread-composition[data-mode="spread"] .free-spread-panel {
+  .spread-composition[data-mode="spread"][data-count="1"] .free-spread-cards {
+    grid-auto-columns: 100%;
+    padding: 0;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box {
+    width: min(420px, 70vw);
+    max-width: 100%;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="1"] .pushup-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    transform: none;
+    margin-top: 14px;
+    padding: 24px 20px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
+  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
+    position: static;
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    transform: none;
+  }
+
+  .spread-composition[data-mode="spread"] .pushup-card {
     padding: 24px 20px;
     border-radius: 16px;
   }
 
-  .spread-composition[data-mode="spread"] .free-spread-content {
-    gap: 24px;
+  .spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+}
+    @media (min-width: 761px) {
+  .spread-composition[data-mode="spread"][data-count="2"] {
+    min-height: 560px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
+    margin: 0 auto;
+    transform: translateX(calc((min(100vw, 1324px) - 840px) / -2));
+    transition: transform .8s cubic-bezier(.22,.8,.25,1);
   }
 }
   </style>
@@ -3481,31 +3649,28 @@ comp.innerHTML = `
     </div>
   ` : ''}
 `;
-      /* Free spread: move selected card meanings into one shared panel */
+      /* Free spread: keep all card information visible in the paid layout */
 if (mode === 'spread') {
-  const freeSpreadCards = document.createElement('div');
-  freeSpreadCards.className = 'free-spread-cards';
+  const freeCards = document.createElement('div');
+  freeCards.className = 'free-spread-cards';
 
-  const freeSpreadPanel = document.createElement('section');
-  freeSpreadPanel.className = 'free-spread-panel';
-
-  const freeSpreadContent = document.createElement('div');
-  freeSpreadContent.className = 'free-spread-content';
+  const freeReading = document.createElement('section');
+  freeReading.className = 'free-spread-reading';
 
   const freeSlots = Array.from(comp.querySelectorAll('.spread-slot'));
 
   freeSlots.forEach((slot) => {
     const cardText = slot.querySelector('.pushup-card');
 
-    freeSpreadCards.appendChild(slot);
-
     if (cardText) {
-      freeSpreadContent.appendChild(cardText);
+      cardText.classList.add('is-revealed');
+      freeReading.appendChild(cardText);
     }
+
+    freeCards.appendChild(slot);
   });
 
-  freeSpreadPanel.appendChild(freeSpreadContent);
-  comp.replaceChildren(freeSpreadCards, freeSpreadPanel);
+  comp.replaceChildren(freeCards, freeReading);
 }
       const readingToggle = comp.querySelector('[data-reading-toggle]');
 
