@@ -1400,6 +1400,25 @@ color: #817052;
     padding: 24px 20px;
   }
 }
+    /* Two-card paid reading: button centered beside the cards */
+@media (min-width: 761px) {
+  .spread-composition[data-mode="paid-reading"][data-count="2"]:not(.is-paid-spread-open) {
+    position: relative;
+    grid-template-rows: auto;
+    width: min(100%, 1324px);
+    min-height: 560px;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"]:not(.is-paid-spread-open) .paid-spread-reading {
+    position: absolute;
+    left: calc(50% + 438px);
+    top: 50%;
+    width: max-content;
+    transform: translateY(-50%);
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
 
 
   </style>
