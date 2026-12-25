@@ -1194,20 +1194,39 @@ color: #817052;
   opacity: 1;
   pointer-events: auto;
 }
-    /* Paid readings with 2 or 3 cards */
+    
+/* Paid readings with 2 or 3 cards */
 .spread-composition[data-mode="paid-reading"][data-count="2"],
 .spread-composition[data-mode="paid-reading"][data-count="3"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-auto-flow: row;
+  align-content: start;
+  align-items: start;
+  justify-items: stretch;
   width: 100%;
-  gap: 22px;
+  height: auto;
+  min-height: 0;
+  gap: 12px;
+  overflow: visible;
+  padding: 0;
 }
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
   display: grid;
+  grid-row: 1;
   width: 100%;
+  height: auto;
+  min-height: 0;
   align-items: start;
+  align-content: start;
   gap: 8px;
+}
+
+/* Individual hidden card descriptions must not occupy space */
+.spread-composition[data-mode="paid-reading"] .paid-spread-cards .pushup-card {
+  display: none !important;
 }
 
 .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards {
@@ -1229,10 +1248,16 @@ color: #817052;
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-reading {
   display: flex;
+  grid-row: 2;
   flex-direction: column;
   align-items: center;
+  justify-self: stretch;
   width: 100%;
-  gap: 16px;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
 }
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
@@ -1265,11 +1290,15 @@ color: #817052;
   .spread-composition[data-mode="paid-reading"][data-count="2"],
   .spread-composition[data-mode="paid-reading"][data-count="3"] {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    grid-template-rows: auto auto;
+    grid-auto-flow: row;
+    overflow: visible;
+    gap: 12px;
   }
 
   .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
     display: grid;
+    grid-row: 1;
     grid-auto-flow: column;
     grid-auto-columns: clamp(250px, 78vw, 305px);
     grid-template-columns: none;
@@ -1290,11 +1319,17 @@ color: #817052;
     scroll-snap-align: center;
   }
 
+  .spread-composition[data-mode="paid-reading"] .paid-spread-reading {
+    grid-row: 2;
+    width: 100%;
+  }
+
   .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
     width: 100%;
     padding: 24px 20px;
   }
 }
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
