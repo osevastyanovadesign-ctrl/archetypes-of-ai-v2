@@ -849,6 +849,32 @@ box-shadow:
     top: 0;
   }
 }
+    /* Soft glass highlight */
+@media (min-width: 761px) {
+  .spread-modal[data-mode="browse"] {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spread-modal[data-mode="browse"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.95),
+      rgba(255, 255, 255, 0.7),
+      transparent
+    );
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+    z-index: 5;
+  }
+}
     /* Transparent header inside glass card modal */
 .spread-modal[data-mode="browse"] .spread-modal-head {
   background: transparent;
