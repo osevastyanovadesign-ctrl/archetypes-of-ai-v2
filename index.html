@@ -1173,6 +1173,27 @@ color: #817052;
       .hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-subtitle,.hero-copy .hero-description,.hero-copy .hero-note,.hero-copy .actions,.reveal-on-scroll,.pushup-card{opacity:1;transform:none;filter:none;animation:none}
     }
     html.lang-en-pending body{visibility:hidden}
+    /* User's question in paid reading */
+.paid-user-question {
+  margin: 0 0 10px;
+  color: #8d7958;
+  font-size: 14px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Close button inside the expanded interpretation panel */
+.spread-composition[data-mode="paid-reading"][data-count="1"]
+.spread-slot.is-reading-open .pushup-card .reading-toggle {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  align-self: flex-start;
+  margin: 14px 0 0;
+  opacity: 1;
+  pointer-events: auto;
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
