@@ -1574,6 +1574,135 @@ box-shadow:
     line-height: 1.7;
   }
 }
+    /* Free spread — shared card meanings panel */
+
+.spread-composition[data-mode="spread"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  width: 100%;
+  gap: 22px;
+}
+
+.spread-composition[data-mode="spread"] .free-spread-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--spread-count, 3), minmax(0, 1fr));
+  align-items: start;
+  justify-content: center;
+  gap: clamp(14px, 2.5vw, 30px);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.spread-composition[data-mode="spread"][data-count="1"] .free-spread-cards {
+  grid-template-columns: minmax(0, 360px);
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
+  grid-template-columns: repeat(2, minmax(0, 420px));
+}
+
+.spread-composition[data-mode="spread"] .free-spread-cards .spread-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.spread-composition[data-mode="spread"] .free-spread-cards .slot-3d-box {
+  width: 100%;
+  max-width: 420px;
+}
+
+.spread-composition[data-mode="spread"] .free-spread-panel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px clamp(22px, 3vw, 38px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 252, 0.72),
+    rgba(248, 244, 235, 0.62)
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(220, 207, 187, 0.18),
+    0 18px 48px rgba(58, 49, 37, 0.09),
+    0 3px 10px rgba(58, 49, 37, 0.035);
+}
+
+.spread-composition[data-mode="spread"] .free-spread-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.spread-composition[data-mode="spread"] .free-spread-content .pushup-card {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.spread-composition[data-mode="spread"] .free-spread-content .pushup-card + .pushup-card {
+  padding-top: 24px;
+  border-top: 1px solid rgba(168, 137, 83, 0.25);
+}
+
+.spread-composition[data-mode="spread"] .free-spread-content .pushup-title {
+  font-size: clamp(22px, 2.5vw, 28px);
+}
+
+.spread-composition[data-mode="spread"] .free-spread-content .pushup-question p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.spread-composition[data-mode="spread"] .free-spread-content .pushup-text {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .spread-composition[data-mode="spread"] {
+    gap: 18px;
+  }
+
+  .spread-composition[data-mode="spread"] .free-spread-cards {
+    display: flex;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 14px;
+    padding: 4px 8px 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .spread-composition[data-mode="spread"] .free-spread-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .spread-composition[data-mode="spread"] .free-spread-cards .spread-slot {
+    flex: 0 0 min(78vw, 305px);
+    scroll-snap-align: center;
+  }
+
+  .spread-composition[data-mode="spread"] .free-spread-panel {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .spread-composition[data-mode="spread"] .free-spread-content {
+    gap: 24px;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -3352,6 +3481,32 @@ comp.innerHTML = `
     </div>
   ` : ''}
 `;
+      /* Free spread: move selected card meanings into one shared panel */
+if (mode === 'spread') {
+  const freeSpreadCards = document.createElement('div');
+  freeSpreadCards.className = 'free-spread-cards';
+
+  const freeSpreadPanel = document.createElement('section');
+  freeSpreadPanel.className = 'free-spread-panel';
+
+  const freeSpreadContent = document.createElement('div');
+  freeSpreadContent.className = 'free-spread-content';
+
+  const freeSlots = Array.from(comp.querySelectorAll('.spread-slot'));
+
+  freeSlots.forEach((slot) => {
+    const cardText = slot.querySelector('.pushup-card');
+
+    freeSpreadCards.appendChild(slot);
+
+    if (cardText) {
+      freeSpreadContent.appendChild(cardText);
+    }
+  });
+
+  freeSpreadPanel.appendChild(freeSpreadContent);
+  comp.replaceChildren(freeSpreadCards, freeSpreadPanel);
+}
       const readingToggle = comp.querySelector('[data-reading-toggle]');
 
 if (readingToggle) {
