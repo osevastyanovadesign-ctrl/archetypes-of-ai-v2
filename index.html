@@ -1413,14 +1413,12 @@ color: #817052;
     gap: 18px;
   }
 
-  /* Keep the same grid in both states */
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
     gap: 18px;
   }
 
-  /* Cards move smoothly to the left */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards {
     grid-column: 1;
     grid-row: 1;
@@ -1436,11 +1434,12 @@ color: #817052;
     transform: translateX(calc((min(100vw, 1324px) - 840px) / -2));
   }
 
-  /* Reading area stays in place on the right */
+  /* Button and reading panel stay inside the composition */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading {
     position: absolute;
-    left: calc(50% + 438px);
+    right: 0;
     top: 50%;
+    left: auto;
     width: max-content;
     transform: translateY(-50%);
     grid-column: auto;
@@ -1449,17 +1448,14 @@ color: #817052;
 
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading {
     position: absolute;
-    left: auto;
     right: 0;
+    left: auto;
     top: 50%;
     width: min(460px, 36%);
     transform: translateY(-50%);
     align-items: stretch;
   }
 }
-
-
-
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
