@@ -2024,6 +2024,90 @@ box-shadow:
 .spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
   padding-bottom: 0;
 }
+    /* Free spread — refined compact reading */
+
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
+.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 8px 0;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-card,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
+  padding: 0 4px 12px;
+  gap: 7px;
+  border: 0;
+  border-bottom: 1px solid rgba(168,137,83,.16);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-meta,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-meta {
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-title,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-title {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.2;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-question,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-question {
+  margin-top: 3px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(168,137,83,.14);
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-question p,
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-text {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.free-reading-toggle {
+  align-self: flex-start;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #94764b;
+  font: 500 11px/1.4 var(--sans);
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.free-reading-toggle:hover {
+  color: #604b2e;
+}
+
+.free-reading-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.free-reading-details[hidden] {
+  display: none !important;
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -3802,7 +3886,7 @@ comp.innerHTML = `
     </div>
   ` : ''}
 `;
-      /* Free spread: keep one-card text beside card, move two-card texts into shared panel */
+     /* Free spread — compact sequential card interpretations */
 if (mode === 'spread') {
   const freeCards = document.createElement('div');
   freeCards.className = 'free-spread-cards';
@@ -3819,6 +3903,36 @@ if (mode === 'spread') {
       cardText.classList.add('is-revealed');
 
       if (count === 2 || count === 3) {
+        const title = cardText.querySelector('.pushup-title');
+
+        if (title) {
+          const details = document.createElement('div');
+          details.className = 'free-reading-details';
+
+          while (title.nextSibling) {
+            details.appendChild(title.nextSibling);
+          }
+
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'free-reading-toggle';
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.textContent = lang === 'ru' ? 'Подробнее ↓' : 'Read more ↓';
+
+          toggle.addEventListener('click', () => {
+            const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            details.hidden = !isOpen;
+            toggle.textContent = isOpen
+              ? (lang === 'ru' ? 'Свернуть ↑' : 'Show less ↑')
+              : (lang === 'ru' ? 'Подробнее ↓' : 'Read more ↓');
+          });
+
+          title.after(toggle, details);
+          details.hidden = true;
+        }
+
         freeReading.appendChild(cardText);
       }
     }
