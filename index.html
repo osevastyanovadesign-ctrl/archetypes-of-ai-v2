@@ -472,11 +472,11 @@
 /* Card — larger, same size before and after opening */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
   position: relative;
+  left: 0;
   width: min(460px, 48vw);
   max-width: 460px;
   margin: 0 auto;
-  translate: 0 0;
-  transition: translate .8s cubic-bezier(.22,.8,.25,1);
+  transition: left .8s cubic-bezier(.22,.8,.25,1);
 }
 
 /* Button — centered vertically beside the card */
@@ -554,7 +554,7 @@
 
 /* Open — card moves left without shrinking */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
-  translate: -210px 0;
+  left: -210px;
 }
 
 /* Keep the button available to close the interpretation */
