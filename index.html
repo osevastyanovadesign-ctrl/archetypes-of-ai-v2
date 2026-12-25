@@ -2883,6 +2883,9 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
             ${mode === 'paid-reading' && count === 1 ? `
               <div class="pushup-meta">${lang === 'ru' ? 'ИНДИВИДУАЛЬНОЕ ТОЛКОВАНИЕ' : 'PERSONAL INTERPRETATION'}</div>
               <h3 class="pushup-title">${lang === 'ru' ? 'Смысл вашей карты' : 'The meaning of your card'}</h3>
+              ${verifiedPaidOrder?.question ? `
+  <p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>
+` : ''}
               <p class="pushup-text">${lang === 'ru'
                 ? 'Эта карта приглашает вас внимательнее присмотреться к ситуации и увидеть то, что прежде оставалось за пределами внимания. Не торопитесь с выводами: сейчас важнее понять собственные мотивы и почувствовать, в каком направлении действительно хочется двигаться. Иногда ответ уже находится рядом, но привычка смотреть на происходящее с одной и той же стороны мешает его заметить. Попробуйте на время отказаться от готовых объяснений и прислушаться к тому, что происходит внутри вас. Возможно, ситуация требует не немедленного действия, а небольшой паузы, в которой постепенно проявится главное. Обратите внимание на повторяющиеся мысли, случайные встречи и собственные реакции. Именно в них могут скрываться подсказки, которые помогут увидеть более широкий смысл происходящего. Позвольте себе не знать всех ответов прямо сейчас. Ваша задача — не заставить события развиваться быстрее, а осознанно выбрать следующий шаг.'
                 : 'This card invites you to look more closely at your situation and notice what may have remained outside your attention. Do not rush to conclusions: what matters now is understanding your own motives and sensing the direction you truly want to take.'}</p>
@@ -2936,6 +2939,13 @@ if (readingToggle) {
 
   readingToggle.setAttribute('aria-expanded', String(isOpen));
   readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
+    if (readingPanel) {
+  if (isOpen) {
+    readingPanel.appendChild(readingToggle);
+  } else {
+    readingPanel.before(readingToggle);
+  }
+}
   readingPanel?.classList.toggle('is-revealed', isOpen);
 
   if (readingPanel) {
