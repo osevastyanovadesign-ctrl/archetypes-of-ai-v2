@@ -1394,7 +1394,9 @@ box-shadow:
   color: var(--ink);
   gap: 16px;
 }
-
+    .spread-composition[data-mode="paid-reading"] .paid-spread-panel[hidden] {
+  display: none !important;
+}
 .spread-composition[data-mode="paid-reading"] .paid-spread-result {
   width: 100%;
   font-size: 15px;
@@ -1407,7 +1409,6 @@ box-shadow:
   align-self: flex-start;
   margin-top: 8px;
 }
-
 .spread-composition[data-mode="paid-reading"] .paid-spread-toggle {
   align-self: center;
 }
