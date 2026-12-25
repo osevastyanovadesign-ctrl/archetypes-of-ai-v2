@@ -2003,6 +2003,27 @@ box-shadow:
     gap: 8px;
   }
 }
+    /* Free spread — compact shared reading panel */
+
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
+.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
+  width: min(100%, 1100px);
+  padding: 20px clamp(18px, 2.5vw, 30px);
+  gap: 10px;
+  border-radius: 16px;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-card,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
+  padding-bottom: 10px;
+  gap: 8px;
+  border-bottom: 0;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
+  padding-bottom: 0;
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
