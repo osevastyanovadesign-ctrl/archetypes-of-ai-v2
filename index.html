@@ -2311,6 +2311,56 @@ box-shadow:
     font-size: 11px;
   }
 }
+    /* Free spread — two cards: match paid card dimensions */
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
+  width: min(100%, 848px);
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
+  width: 100%;
+  min-width: 0;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Keep spread controls visible above the cards */
+.spread-modal[data-mode="spread"] .spread-modal-actions {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0 auto 18px;
+}
+
+.spread-modal[data-mode="spread"] .spread-modal-actions[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
+    grid-auto-columns: min(84vw, 420px);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    justify-content: start;
+    overflow-x: auto;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
+    width: min(84vw, 420px);
+    max-width: 420px;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
