@@ -1466,6 +1466,12 @@ color: #817052;
     align-items: stretch;
   }
 }
+    /* Three-card paid spread — lift cards and free space below */
+@media (min-width: 761px) {
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+    margin-top: -36px;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
