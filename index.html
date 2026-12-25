@@ -582,9 +582,9 @@ color: #817052;
   z-index: 8;
 }
 
-/* Open interpretation panel */
+/* Open interpretation panel — adaptive height */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
-  max-height: 680px;
+  max-height: 78vh;
   padding: 28px clamp(22px, 3vw, 38px);
   border-color: var(--line);
   background: rgba(255,254,250,.96);
@@ -592,6 +592,8 @@ color: #817052;
   opacity: 1;
   transform: translate(0, -50%);
   pointer-events: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 @media (max-width:760px) {
@@ -628,7 +630,7 @@ color: #817052;
 
   .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
     width: calc(100vw - 36px);
-    max-height: 900px;
+    max-height: 78vh;
     padding: 24px 20px;
   }
 }
@@ -2853,20 +2855,32 @@ if (readingToggle) {
   const readingPanel = comp.querySelector('[data-pushup-idx="0"]');
 
   readingToggle.addEventListener('click', () => {
-    const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
+  const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
 
-    readingToggle.setAttribute('aria-expanded', String(isOpen));
-readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
-readingPanel?.classList.toggle('is-revealed', isOpen);
-    modalLayoutAnimatingUntil = performance.now() + 900;
-scheduleModalRender();
+  readingToggle.setAttribute('aria-expanded', String(isOpen));
+  readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
+  readingPanel?.classList.toggle('is-revealed', isOpen);
 
-    readingToggle.querySelector('span').textContent = isOpen
-      ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
-      : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+  if (isOpen && readingPanel) {
+    requestAnimationFrame(() => {
+      const availableHeight = window.innerHeight * 0.78;
+      const contentHeight = readingPanel.scrollHeight;
+      readingPanel.style.maxHeight =
+        `${Math.ceil(Math.min(contentHeight, availableHeight))}px`;
+    });
+  } else if (readingPanel) {
+    readingPanel.style.maxHeight = '0px';
+  }
 
-    readingToggle.querySelector('.reading-toggle-arrow').textContent = isOpen ? '↑' : '↓';
-  });
+  modalLayoutAnimatingUntil = performance.now() + 900;
+  scheduleModalRender();
+
+  readingToggle.querySelector('span').textContent = isOpen
+    ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+    : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+
+  readingToggle.querySelector('.reading-toggle-arrow').textContent = isOpen ? '↑' : '↓';
+});
 }
       const hasWebGL = Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
