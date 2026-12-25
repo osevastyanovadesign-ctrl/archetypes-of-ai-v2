@@ -1400,16 +1400,44 @@ color: #817052;
     padding: 24px 20px;
   }
 }
-    /* Two-card paid reading: button centered beside the cards */
+    
+/* Two-card paid reading — smooth transition */
+
 @media (min-width: 761px) {
-  .spread-composition[data-mode="paid-reading"][data-count="2"]:not(.is-paid-spread-open) {
+  .spread-composition[data-mode="paid-reading"][data-count="2"] {
     position: relative;
-    grid-template-rows: auto;
     width: min(100%, 1324px);
     min-height: 560px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 18px;
   }
 
-  .spread-composition[data-mode="paid-reading"][data-count="2"]:not(.is-paid-spread-open) .paid-spread-reading {
+  /* Keep the same grid in both states */
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 18px;
+  }
+
+  /* Cards move smoothly to the left */
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 auto;
+    transform: translateX(0);
+    transition: transform .8s cubic-bezier(.22,.8,.25,1);
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 auto;
+    transform: translateX(calc((min(100vw, 1324px) - 840px) / -2));
+  }
+
+  /* Reading area stays in place on the right */
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading {
     position: absolute;
     left: calc(50% + 438px);
     top: 50%;
@@ -1418,7 +1446,18 @@ color: #817052;
     grid-column: auto;
     grid-row: auto;
   }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading {
+    position: absolute;
+    left: auto;
+    right: 0;
+    top: 50%;
+    width: min(460px, 36%);
+    transform: translateY(-50%);
+    align-items: stretch;
+  }
 }
+
 
 
   </style>
