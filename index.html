@@ -455,7 +455,7 @@
 }
 
 
-/* Paid one-card reading — centered card with sliding interpretation */
+/* Paid one-card reading — balanced composition */
 
 .spread-composition[data-mode="paid-reading"][data-count="1"] {
   grid-template-columns: minmax(0, 1fr);
@@ -469,9 +469,16 @@
   margin: 0 auto;
   display: block;
   min-width: 0;
+  transform: translateX(-24px);
+  transition: transform .8s cubic-bezier(.22,.8,.25,1);
 }
 
-/* Card — larger, same size before and after opening */
+/* Open state — shift the whole composition further left */
+.spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open {
+  transform: translateX(-64px);
+}
+
+/* Card */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
   position: relative;
   left: 0;
@@ -481,7 +488,7 @@
   transition: left .8s cubic-bezier(.22,.8,.25,1);
 }
 
-/* Paid reading button — refined and delicate */
+/* Paid reading button — soft gold */
 .spread-composition[data-mode="paid-reading"] .reading-toggle {
   display: inline-flex;
   align-items: center;
@@ -489,10 +496,10 @@
   gap: 14px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid rgba(168,137,83,.48);
+  border: 1px solid rgba(168,137,83,.32);
   border-radius: 4px;
   background: transparent;
-  color: #665438;
+  color: #887452;
   box-shadow: none;
   font-size: 12px;
   font-weight: 500;
@@ -513,9 +520,9 @@
 }
 
 .spread-composition[data-mode="paid-reading"] .reading-toggle:hover {
-  background: rgba(250,246,237,.55);
-  border-color: rgba(168,137,83,.8);
-  color: #4f3d28;
+  background: rgba(250,246,237,.35);
+  border-color: rgba(168,137,83,.58);
+  color: #705b3d;
 }
 
 .spread-composition[data-mode="paid-reading"] .reading-toggle-arrow {
@@ -523,7 +530,7 @@
   line-height: 1;
 }
 
-/* Interpretation — right side */
+/* Interpretation */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
   position: absolute;
   left: calc(50% + 20px);
@@ -561,12 +568,12 @@
   line-height: 1.75;
 }
 
-/* Open — card moves left without shrinking */
+/* Card moves left when interpretation opens */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
   left: -210px;
 }
 
-/* Keep the button available to close the interpretation */
+/* Close button */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .reading-toggle {
   top: calc(50% - 220px);
   left: calc(50% + 20px);
@@ -575,6 +582,7 @@
   z-index: 8;
 }
 
+/* Open interpretation panel */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
   max-height: 680px;
   padding: 28px clamp(22px, 3vw, 38px);
@@ -589,6 +597,8 @@
 @media (max-width:760px) {
   .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot {
     width: 100%;
+    transform: none;
+    transition: none;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
     grid-template-areas:
@@ -597,6 +607,10 @@
       "panel";
     justify-items: center;
     row-gap: 14px;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open {
+    transform: none;
   }
 
   .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
