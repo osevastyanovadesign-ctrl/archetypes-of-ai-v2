@@ -2361,124 +2361,6 @@ box-shadow:
     max-width: 420px;
   }
 }
-    
-/* FREE SPREAD — TWO CARDS: card + floating glass reading */
-
-@media (min-width: 761px) {
-  .spread-composition[data-mode="spread"][data-count="2"] {
-    display: block;
-    width: min(100%, 1360px);
-    margin: 0 auto;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    max-width: none;
-    gap: 20px;
-    margin: 0 auto;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-    display: grid;
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-    width: 100%;
-    max-width: 260px;
-    margin: 0 auto;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-    position: relative;
-    width: 100%;
-    max-width: 390px;
-    max-height: none;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 18px 17px;
-    border: 1px solid rgba(255,255,255,.82);
-    border-radius: 15px;
-    background: linear-gradient(
-      145deg,
-      rgba(255,255,252,.78),
-      rgba(248,244,235,.68)
-    );
-    box-shadow:
-      0 12px 32px rgba(58,48,35,.075),
-      0 2px 8px rgba(58,48,35,.035);
-    backdrop-filter: blur(18px) saturate(125%);
-    -webkit-backdrop-filter: blur(18px) saturate(125%);
-    overflow: visible;
-    gap: 9px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-title {
-    font-size: clamp(17px, 1.45vw, 21px);
-    line-height: 1.2;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-text {
-    font-size: 12px;
-    line-height: 1.55;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .free-reading-details {
-    gap: 8px;
-  }
-}
-
-@media (max-width: 760px) {
-  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 16px;
-    border: 1px solid rgba(255,255,255,.82);
-    border-radius: 14px;
-    background: rgba(255,253,248,.94);
-    box-shadow: 0 6px 20px rgba(58,48,35,.07);
-    gap: 8px;
-  }
-}
-    
-/* TWO CARDS — give the cards more visual weight */
-
-@media (min-width: 761px) {
-  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-    gap: 12px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-    max-width: 340px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-    max-width: 290px;
-    padding: 14px 13px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-text {
-    font-size: 11px;
-    line-height: 1.45;
-  }
-}
-
-
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -4258,7 +4140,9 @@ comp.innerHTML = `
   ` : ''}
 `;
      
-/* Free spread — compact sequential card interpretations */
+
+/* Free spread — adaptive card interpretations */
+
 if (mode === 'spread') {
   const freeCards = document.createElement('div');
   freeCards.className = 'free-spread-cards';
@@ -4268,7 +4152,80 @@ if (mode === 'spread') {
 
   const freeSlots = Array.from(comp.querySelectorAll('.spread-slot'));
 
-  freeSlots.forEach((slot) => {
+  // Подбираем общий размер текста для двух карт.
+  // Если содержимое не помещается даже на минимальном размере,
+  // карточки сохраняют весь текст и увеличиваются по высоте.
+  const fitTwoCardReading = () => {
+    if (count !== 2) return;
+
+    const textCards = Array.from(
+      freeCards.querySelectorAll('.pushup-card')
+    );
+
+    const detailsBlocks = textCards.map(card =>
+      card.querySelector('.free-reading-details')
+    ).filter(Boolean);
+
+    if (detailsBlocks.length !== 2) return;
+
+    if (!detailsBlocks.some(details => !details.hidden)) return;
+
+    const wasHidden = detailsBlocks.map(details => details.hidden);
+
+    // Временно показываем оба текста для измерения.
+    // visibility:hidden не позволяет увидеть промежуточное состояние.
+    detailsBlocks.forEach(details => {
+      details.hidden = false;
+      details.style.visibility = 'hidden';
+    });
+
+    const targetHeight = Math.min(
+      560,
+      Math.max(360, window.innerHeight * 0.62)
+    );
+
+    const fontSizes = [13, 12.5, 12, 11.5, 11];
+    let selectedSize = fontSizes[fontSizes.length - 1];
+
+    for (const size of fontSizes) {
+      textCards.forEach(card => {
+        card.style.setProperty('--free-reading-font-size', `${size}px`);
+        card.style.setProperty(
+          '--free-reading-gap',
+          size <= 12 ? '6px' : '9px'
+        );
+        card.style.setProperty(
+          '--free-reading-section-space',
+          size <= 12 ? '3px' : '6px'
+        );
+      });
+
+      const fits = textCards.every(card =>
+        card.scrollHeight <= targetHeight
+      );
+
+      if (fits) {
+        selectedSize = size;
+        break;
+      }
+    }
+
+    // Оставляем одинаковые настройки у обеих карт.
+    textCards.forEach(card => {
+      card.style.setProperty(
+        '--free-reading-font-size',
+        `${selectedSize}px`
+      );
+    });
+
+    // Возвращаем исходное состояние раскрытия.
+    detailsBlocks.forEach((details, index) => {
+      details.hidden = wasHidden[index];
+      details.style.removeProperty('visibility');
+    });
+  };
+
+  freeSlots.forEach(slot => {
     const cardText = slot.querySelector('.pushup-card');
 
     if (cardText) {
@@ -4289,24 +4246,32 @@ if (mode === 'spread') {
           toggle.type = 'button';
           toggle.className = 'free-reading-toggle';
           toggle.setAttribute('aria-expanded', 'false');
-          toggle.textContent = lang === 'ru' ? 'Подробнее ↓' : 'Read more ↓';
+          toggle.textContent = lang === 'ru'
+            ? 'Подробнее ↓'
+            : 'Read more ↓';
 
           toggle.addEventListener('click', () => {
-            const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+            const isOpen =
+              toggle.getAttribute('aria-expanded') !== 'true';
 
             toggle.setAttribute('aria-expanded', String(isOpen));
             details.hidden = !isOpen;
+
             toggle.textContent = isOpen
               ? (lang === 'ru' ? 'Свернуть ↑' : 'Show less ↑')
               : (lang === 'ru' ? 'Подробнее ↓' : 'Read more ↓');
+
+            if (count === 2 && isOpen) {
+              requestAnimationFrame(fitTwoCardReading);
+            }
           });
 
           title.after(toggle, details);
           details.hidden = true;
         }
 
-        // Для 3 карт сохраняем общую панель.
-        // Для 2 карт текст остаётся внутри своего слота.
+        // Для трёх карт сохраняем прежнюю общую панель.
+        // Для двух карт текст остаётся рядом со своей картой.
         if (count === 3) {
           freeReading.appendChild(cardText);
         }
@@ -4322,6 +4287,7 @@ if (mode === 'spread') {
     comp.replaceChildren(freeCards);
   }
 }
+
 
 
 const readingToggle = comp.querySelector('[data-reading-toggle]');
