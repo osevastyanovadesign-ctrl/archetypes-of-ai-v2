@@ -1752,7 +1752,19 @@ box-shadow:
   pointer-events: auto;
   gap: 12px;
 }
+/* Закрытые панели одинаковой компактной высоты */
+.spread-composition[data-mode="spread"][data-count="2"]
+.pushup-card:has(.free-reading-details[hidden]) {
+  height: 150px;
+  min-height: 150px;
+}
 
+/* При раскрытии панель растёт по содержимому */
+.spread-composition[data-mode="spread"][data-count="2"]
+.pushup-card:has(.free-reading-details:not([hidden])) {
+  height: auto;
+  min-height: 0;
+}
 .spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child {
   border-bottom: 0;
   padding-bottom: 0;
@@ -2412,8 +2424,8 @@ box-shadow:
     width: 100%;
     min-width: 0;
     min-height: 0;
-    height: var(--free-reading-card-height, auto);
-    max-height: var(--free-reading-card-height, none);
+    height: auto;
+    max-height: none;
 
     box-sizing: border-box;
     padding: 14px 13px;
@@ -2435,7 +2447,7 @@ box-shadow:
     backdrop-filter: blur(16px) saturate(120%);
     -webkit-backdrop-filter: blur(16px) saturate(120%);
 
-    overflow: hidden;
+    overflow: visible;
   }
 
   .spread-composition[data-mode="spread"][data-count="2"] .pushup-meta {
@@ -4466,10 +4478,28 @@ if (mode === 'spread') {
             details.appendChild(title.nextSibling);
           }
 
-          if (count === 2) {
-            // Для двух карт весь текст виден сразу.
-            details.hidden = false;
-            title.after(details);
+          const toggle = document.createElement('button');
+toggle.type = 'button';
+toggle.className = 'free-reading-toggle';
+toggle.setAttribute('aria-expanded', 'false');
+toggle.textContent = lang === 'ru'
+  ? 'Подробнее ↓'
+  : 'Read more ↓';
+
+toggle.addEventListener('click', () => {
+  const isOpen =
+    toggle.getAttribute('aria-expanded') !== 'true';
+
+  toggle.setAttribute('aria-expanded', String(isOpen));
+  details.hidden = !isOpen;
+
+  toggle.textContent = isOpen
+    ? (lang === 'ru' ? 'Свернуть ↑' : 'Show less ↑')
+    : (lang === 'ru' ? 'Подробнее ↓' : 'Read more ↓');
+});
+
+title.after(toggle, details);
+details.hidden = true;
           } else {
             // Для трёх карт сохраняем прежнее раскрытие.
             const toggle = document.createElement('button');
