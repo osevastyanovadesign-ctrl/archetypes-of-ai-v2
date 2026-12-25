@@ -593,6 +593,7 @@ color: #817052;
   transform: translate(0, -50%);
   pointer-events: auto;
   overflow-y: auto;
+  scrollbar-width: none;
   overscroll-behavior: contain;
 }
 
@@ -633,6 +634,13 @@ color: #817052;
     max-height: 78vh;
     padding: 24px 20px;
   }
+}
+    .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
+  scrollbar-width: none;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card::-webkit-scrollbar {
+  display: none;
 }
 
 /* Compact text without separate panels */
