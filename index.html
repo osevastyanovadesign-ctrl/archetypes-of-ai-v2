@@ -452,7 +452,9 @@
   }
 }
 
-/* Paid one-card reading — side-by-side composition */
+
+/* Paid one-card reading — centered card with sliding interpretation */
+
 .spread-composition[data-mode="paid-reading"][data-count="1"] {
   grid-template-columns: minmax(0, 1fr);
   justify-items: stretch;
@@ -461,36 +463,32 @@
 
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot {
   position: relative;
-  width: min(100%, 980px);
+  width: min(100%, 1100px);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(280px, 500px) minmax(280px, 1fr);
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "card control"
-    "card panel";
-  align-items: center;
-  column-gap: clamp(28px, 5vw, 72px);
-  row-gap: 14px;
+  display: block;
+  min-width: 0;
 }
 
+/* Centered card */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
   grid-area: card;
-  width: min(100%, 500px);
-  max-width: 500px;
-  justify-self: center;
-  transition: transform .75s cubic-bezier(.22,.8,.25,1);
+  position: relative;
+  width: min(400px, 42vw);
+  max-width: 400px;
+  margin: 0 auto;
+  transition: transform .8s cubic-bezier(.22,.8,.25,1);
 }
 
-.reading-toggle {
+/* Reading button — vertically aligned with card center */
+.spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle {
   grid-area: control;
+  position: absolute;
+  left: calc(50% + min(220px, 21vw) + 24px);
+  top: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  justify-self: start;
-  align-self: center;
-  position: relative;
-  z-index: 6;
   gap: 9px;
   min-height: 36px;
   margin: 0;
@@ -504,10 +502,11 @@
   letter-spacing: .11em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color .25s, border-color .25s, transform .55s;
+  z-index: 6;
+  transition: opacity .35s ease, color .25s, border-color .25s;
 }
 
-.reading-toggle:hover {
+.spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle:hover {
   color: var(--ink);
   border-color: var(--gold);
 }
@@ -517,11 +516,13 @@
   line-height: 1;
 }
 
+/* Interpretation — appears on the right */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
   grid-area: panel;
-  align-self: start;
-  width: 100%;
-  max-width: 520px;
+  position: absolute;
+  left: calc(50% + 30px);
+  top: 50%;
+  width: min(520px, calc(50% - 40px));
   max-height: 0;
   min-height: 0;
   overflow: hidden;
@@ -531,7 +532,7 @@
   background: transparent;
   box-shadow: none;
   opacity: 0;
-  transform: translateX(24px);
+  transform: translate(24px, -50%);
   pointer-events: none;
   gap: 12px;
   transition:
@@ -554,8 +555,14 @@
   line-height: 1.75;
 }
 
+/* Open interpretation — card moves left */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
-  transform: translateX(-8px) scale(1);
+  transform: translateX(clamp(-230px, -21vw, -150px)) scale(1);
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .reading-toggle {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
@@ -565,7 +572,7 @@
   background: rgba(255,254,250,.96);
   box-shadow: 0 16px 42px rgba(40,39,37,.07);
   opacity: 1;
-  transform: translateX(0);
+  transform: translate(0, -50%);
   pointer-events: auto;
 }
 
