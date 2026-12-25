@@ -948,6 +948,38 @@
       .spread-composition[data-count="3"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+      /* 3D card interaction and fallback image */
+.slot-3d-box {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  z-index: 4;
+  transition: transform .2s;
+}
+
+.slot-3d-box.dragging {
+  cursor: grabbing;
+}
+
+.slot-3d-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-3d-box.no-webgl .slot-3d-fallback {
+  opacity: 1;
+}
     }
     @media(max-width:760px){
       .wrap,.deck-head-shell,.deck-modes-shell,.deck-bottom{width:calc(100% - 32px)}
