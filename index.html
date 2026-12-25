@@ -1195,7 +1195,9 @@ color: #817052;
   pointer-events: auto;
 }
     
+
 /* Paid readings with 2 or 3 cards */
+
 .spread-composition[data-mode="paid-reading"][data-count="2"],
 .spread-composition[data-mode="paid-reading"][data-count="3"] {
   display: grid;
@@ -1209,15 +1211,24 @@ color: #817052;
   padding: 0;
 }
 
-/* Two cards: cards on the left, shared reading on the right */
+/* Two cards: closed state — cards centered, button below */
 .spread-composition[data-mode="paid-reading"][data-count="2"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+
+/* Two cards: open state — cards left, reading right */
+.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open {
   grid-template-columns: minmax(0, 840px) minmax(340px, 460px);
   grid-template-rows: auto;
+  width: min(100%, 1324px);
   justify-content: center;
+  align-items: center;
   gap: 24px;
 }
 
-/* Three cards: keep their size, reading below */
+/* Three cards: interpretation always below */
 .spread-composition[data-mode="paid-reading"][data-count="3"] {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
@@ -1234,21 +1245,35 @@ color: #817052;
   grid-column: 1;
   grid-row: 1;
   gap: 0;
+  transition: transform .8s cubic-bezier(.22,.8,.25,1);
+}
+
+/* Two cards */
+.spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards {
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+/* Two cards when reading is open */
+.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: end;
+  margin: 0;
+  transform: translateX(-8px);
+}
+
+/* Three cards */
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: center;
 }
 
 /* Individual card descriptions are not used in shared readings */
 .spread-composition[data-mode="paid-reading"] .paid-spread-cards .pushup-card {
   display: none !important;
-}
-
-.spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards {
-  grid-template-columns: repeat(2, minmax(0, 420px));
-  justify-content: end;
-}
-
-.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  justify-content: center;
 }
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot {
@@ -1258,11 +1283,11 @@ color: #817052;
   align-items: center;
 }
 
-/* Shared reading panel */
+/* Shared reading area */
 .spread-composition[data-mode="paid-reading"] .paid-spread-reading {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
   justify-content: center;
   width: 100%;
   height: auto;
@@ -1270,24 +1295,32 @@ color: #817052;
   margin: 0;
   padding: 0;
   gap: 12px;
+  grid-column: 1;
+  grid-row: 2;
 }
 
-.spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading {
+/* Two cards when open: reading on the right */
+.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading {
   grid-column: 2;
   grid-row: 1;
+  align-items: stretch;
 }
 
+/* Three cards: reading remains below */
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
   grid-column: 1;
   grid-row: 2;
   align-items: center;
 }
 
+/* Shared interpretation panel */
 .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
+  max-height: 78vh;
+  overflow-y: auto;
   padding: 28px clamp(22px, 3vw, 38px);
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -1295,6 +1328,10 @@ color: #817052;
   box-shadow: 0 16px 42px rgba(40,39,37,.07);
   color: var(--ink);
   gap: 16px;
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-panel[hidden] {
+  display: none !important;
 }
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-result {
@@ -1310,27 +1347,25 @@ color: #817052;
   margin-top: 8px;
 }
 
-.spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-toggle {
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle {
   align-self: center;
 }
 
-.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-toggle {
-  align-self: center;
-}
-
-/* Mobile: cards first, shared reading below */
+/* Mobile: all spreads keep the reading below the cards */
 @media (max-width: 760px) {
   .spread-composition[data-mode="paid-reading"][data-count="2"],
-  .spread-composition[data-mode="paid-reading"][data-count="3"] {
+  .spread-composition[data-mode="paid-reading"][data-count="3"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto;
+    width: 100%;
     gap: 14px;
   }
 
   .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+    display: grid;
     grid-column: 1;
     grid-row: 1;
-    display: grid;
     grid-auto-flow: column;
     grid-auto-columns: clamp(250px, 78vw, 305px);
     grid-template-columns: none;
@@ -1338,9 +1373,10 @@ color: #817052;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 10px;
-    gap: 0;
+    gap: 14px;
     padding: 4px 10px 8px;
     scrollbar-width: none;
+    transform: none !important;
   }
 
   .spread-composition[data-mode="paid-reading"] .paid-spread-cards::-webkit-scrollbar {
@@ -1351,7 +1387,7 @@ color: #817052;
     scroll-snap-align: center;
   }
 
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading,
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
     grid-column: 1;
     grid-row: 2;
@@ -1360,53 +1396,11 @@ color: #817052;
 
   .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
     width: 100%;
+    max-height: 78vh;
     padding: 24px 20px;
   }
 }
 
-@media (max-width: 760px) {
-  .spread-composition[data-mode="paid-reading"][data-count="2"],
-  .spread-composition[data-mode="paid-reading"][data-count="3"] {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    grid-auto-flow: row;
-    overflow: visible;
-    gap: 12px;
-  }
-
-  .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
-    display: grid;
-    grid-row: 1;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(250px, 78vw, 305px);
-    grid-template-columns: none;
-    justify-content: start;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 10px;
-    gap: 14px;
-    padding: 4px 10px 8px;
-    scrollbar-width: none;
-  }
-
-  .spread-composition[data-mode="paid-reading"] .paid-spread-cards::-webkit-scrollbar {
-    display: none;
-  }
-
-  .spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot {
-    scroll-snap-align: center;
-  }
-
-  .spread-composition[data-mode="paid-reading"] .paid-spread-reading {
-    grid-row: 2;
-    width: 100%;
-  }
-
-  .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
-    width: 100%;
-    padding: 24px 20px;
-  }
-}
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
@@ -3233,6 +3227,7 @@ if (paidSpreadToggle) {
     const isOpen = paidSpreadToggle.getAttribute('aria-expanded') !== 'true';
 
     paidSpreadToggle.setAttribute('aria-expanded', String(isOpen));
+    comp.classList.toggle('is-paid-spread-open', isOpen);
 
     if (isOpen) {
       paidSpreadPanel.hidden = false;
