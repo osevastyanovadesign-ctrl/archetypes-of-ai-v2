@@ -2108,6 +2108,33 @@ box-shadow:
 .free-reading-details[hidden] {
   display: none !important;
 }
+    /* Free spread — restore a soft readable background */
+
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
+.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
+  padding: 20px clamp(18px, 2.5vw, 30px);
+  background: rgba(255, 253, 248, .97);
+  border: 1px solid rgba(168, 137, 83, .20);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(58, 48, 35, .07);
+  color: #403a32;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-title,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-title {
+  color: #302b24;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-text,
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-question,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-question,
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
+.spread-composition[data-mode="spread"][data-count="3"] .pushup-question p {
+  color: #494238;
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
