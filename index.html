@@ -530,12 +530,14 @@ color: #817052;
   line-height: 1;
 }
 
-/* Interpretation */
+/* Interpretation — adaptive height, no inner scrolling */
+
 .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
   position: absolute;
   left: calc(50% + 20px);
   top: 50%;
   width: min(520px, calc(50% - 30px));
+  height: auto;
   max-height: 0;
   min-height: 0;
   overflow: hidden;
@@ -549,7 +551,6 @@ color: #817052;
   pointer-events: none;
   gap: 12px;
   transition:
-    max-height .7s ease,
     opacity .45s ease,
     transform .65s ease,
     padding .45s ease,
@@ -566,6 +567,75 @@ color: #817052;
 .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-text {
   font-size: 15px;
   line-height: 1.75;
+}
+
+/* Preserve card position */
+.spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+  left: -210px;
+}
+
+/* Close button */
+.spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .reading-toggle {
+  top: calc(50% - 220px);
+  left: calc(50% + 20px);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 8;
+}
+
+/* Open panel — natural content height */
+.spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
+  max-height: none;
+  height: auto;
+  padding: 28px clamp(22px, 3vw, 38px);
+  border-color: var(--line);
+  background: rgba(255,254,250,.96);
+  box-shadow: 0 16px 42px rgba(40,39,37,.07);
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+  overflow: visible;
+}
+
+@media (max-width:760px) {
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot {
+    width: 100%;
+    transform: none;
+    transition: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "card"
+      "control"
+      "panel";
+    justify-items: center;
+    row-gap: 14px;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open {
+    transform: none;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+    width: min(420px, 70vw);
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle {
+    justify-self: center;
+    align-self: center;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+    transform: translateY(-4px) scale(.96);
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
+    width: calc(100vw - 36px);
+    max-height: none;
+    height: auto;
+    padding: 24px 20px;
+    overflow: visible;
+  }
 }
 
 /* Card moves left when interpretation opens */
