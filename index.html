@@ -1194,6 +1194,107 @@ color: #817052;
   opacity: 1;
   pointer-events: auto;
 }
+    /* Paid readings with 2 or 3 cards */
+.spread-composition[data-mode="paid-reading"][data-count="2"],
+.spread-composition[data-mode="paid-reading"][data-count="3"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 22px;
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+  display: grid;
+  width: 100%;
+  align-items: start;
+  gap: 8px;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards {
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 32px);
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-reading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-panel {
+  width: min(920px, 100%);
+  padding: 28px clamp(22px, 3vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255,254,250,.96);
+  box-shadow: 0 16px 42px rgba(40,39,37,.07);
+  color: var(--ink);
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-result {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #54504a;
+  overflow-wrap: anywhere;
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-panel .reading-toggle {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle {
+  align-self: center;
+}
+
+@media (max-width: 760px) {
+  .spread-composition[data-mode="paid-reading"][data-count="2"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(250px, 78vw, 305px);
+    grid-template-columns: none;
+    justify-content: start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 10px;
+    gap: 14px;
+    padding: 4px 10px 8px;
+    scrollbar-width: none;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot {
+    scroll-snap-align: center;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
+    width: 100%;
+    padding: 24px 20px;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -2973,36 +3074,70 @@ comp.innerHTML = `
   ` : ''}
 `;
       const readingToggle = comp.querySelector('[data-reading-toggle]');
+
 if (readingToggle) {
   const readingPanel = comp.querySelector('[data-pushup-idx="0"]');
 
   readingToggle.addEventListener('click', () => {
-  const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
+    const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
 
-  readingToggle.setAttribute('aria-expanded', String(isOpen));
-  readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
+    readingToggle.setAttribute('aria-expanded', String(isOpen));
+    readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
+
     if (readingPanel) {
-  if (isOpen) {
-    readingPanel.appendChild(readingToggle);
-  } else {
-    readingPanel.before(readingToggle);
-  }
+      if (isOpen) {
+        readingPanel.appendChild(readingToggle);
+      } else {
+        readingPanel.before(readingToggle);
+      }
+    }
+
+    readingPanel?.classList.toggle('is-revealed', isOpen);
+
+    if (readingPanel) {
+      readingPanel.style.maxHeight = '';
+    }
+
+    modalLayoutAnimatingUntil = performance.now() + 900;
+    scheduleModalRender();
+
+    readingToggle.querySelector('span').textContent = isOpen
+      ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+      : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+
+    readingToggle.querySelector('.reading-toggle-arrow').textContent = isOpen ? '↑' : '↓';
+  });
 }
-  readingPanel?.classList.toggle('is-revealed', isOpen);
 
-  if (readingPanel) {
-  readingPanel.style.maxHeight = '';
-}
+/* Shared interpretation for 2- and 3-card paid readings */
+const paidSpreadToggle = comp.querySelector('[data-paid-spread-toggle]');
 
-  modalLayoutAnimatingUntil = performance.now() + 900;
-  scheduleModalRender();
+if (paidSpreadToggle) {
+  const paidSpreadPanel = comp.querySelector('[data-paid-spread-panel]');
+  const originalParent = paidSpreadToggle.parentElement;
 
-  readingToggle.querySelector('span').textContent = isOpen
-    ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
-    : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+  paidSpreadToggle.addEventListener('click', () => {
+    const isOpen = paidSpreadToggle.getAttribute('aria-expanded') !== 'true';
 
-  readingToggle.querySelector('.reading-toggle-arrow').textContent = isOpen ? '↑' : '↓';
-});
+    paidSpreadToggle.setAttribute('aria-expanded', String(isOpen));
+
+    if (isOpen) {
+      paidSpreadPanel.hidden = false;
+      paidSpreadPanel.appendChild(paidSpreadToggle);
+    } else {
+      originalParent.insertBefore(paidSpreadToggle, paidSpreadPanel);
+      paidSpreadPanel.hidden = true;
+    }
+
+    paidSpreadToggle.querySelector('span').textContent = isOpen
+      ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+      : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+
+    paidSpreadToggle.querySelector('.reading-toggle-arrow').textContent = isOpen ? '↑' : '↓';
+
+    modalLayoutAnimatingUntil = performance.now() + 900;
+    scheduleModalRender();
+  });
 }
       const hasWebGL = Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
