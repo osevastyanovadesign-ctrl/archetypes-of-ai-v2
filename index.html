@@ -2889,7 +2889,11 @@ modalCard.dataset.mode = mode;
 modalCard.dataset.count = String(count);
       const spreadActions = $('#spreadModalActions');
 if (spreadActions) spreadActions.hidden = mode !== 'spread';
-      comp.innerHTML = cardsList.map((c, i) => `
+      const multiPaidReading = mode === 'paid-reading' && count > 1;
+
+comp.innerHTML = `
+  ${multiPaidReading ? '<div class="paid-spread-cards">' : ''}
+  ${cardsList.map((c, i) => `
         <div class="spread-slot" data-slot="${i}">
           <div class="slot-3d-box" tabindex="0" role="img" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" data-slot-idx="${i}">
             <img class="slot-3d-fallback" src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}">
@@ -2950,7 +2954,24 @@ if (spreadActions) spreadActions.hidden = mode !== 'spread';
             `}
           </article>
         </div>
-      `).join('');
+        `).join('')}
+  ${multiPaidReading ? `
+    </div>
+    <div class="paid-spread-reading">
+      <button class="reading-toggle paid-spread-toggle" type="button" data-paid-spread-toggle aria-expanded="false">
+        <span>${lang === 'ru' ? 'Открыть толкование' : 'Open interpretation'}</span>
+        <span class="reading-toggle-arrow" aria-hidden="true">↓</span>
+      </button>
+
+      <article class="paid-spread-panel" data-paid-spread-panel hidden>
+        ${verifiedPaidOrder?.question ? `
+          <p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>
+        ` : ''}
+        <div class="paid-spread-result" data-paid-spread-result></div>
+      </article>
+    </div>
+  ` : ''}
+`;
       const readingToggle = comp.querySelector('[data-reading-toggle]');
 if (readingToggle) {
   const readingPanel = comp.querySelector('[data-pushup-idx="0"]');
