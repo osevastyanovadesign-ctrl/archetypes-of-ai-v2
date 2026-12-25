@@ -1199,44 +1199,56 @@ color: #817052;
 .spread-composition[data-mode="paid-reading"][data-count="2"],
 .spread-composition[data-mode="paid-reading"][data-count="3"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  grid-auto-flow: row;
-  align-content: start;
-  align-items: start;
-  justify-items: stretch;
   width: 100%;
   height: auto;
   min-height: 0;
-  gap: 12px;
+  grid-auto-flow: row;
+  align-content: start;
+  align-items: center;
   overflow: visible;
   padding: 0;
 }
 
+/* Two cards: cards on the left, shared reading on the right */
+.spread-composition[data-mode="paid-reading"][data-count="2"] {
+  grid-template-columns: minmax(0, 840px) minmax(340px, 460px);
+  grid-template-rows: auto;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Three cards: keep their size, reading below */
+.spread-composition[data-mode="paid-reading"][data-count="3"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+
 .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
   display: grid;
-  grid-row: 1;
   width: 100%;
   height: auto;
   min-height: 0;
   align-items: start;
   align-content: start;
-  gap: 8px;
+  grid-column: 1;
+  grid-row: 1;
+  gap: 0;
 }
 
-/* Individual hidden card descriptions must not occupy space */
+/* Individual card descriptions are not used in shared readings */
 .spread-composition[data-mode="paid-reading"] .paid-spread-cards .pushup-card {
   display: none !important;
 }
 
 .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards {
   grid-template-columns: repeat(2, minmax(0, 420px));
-  justify-content: center;
+  justify-content: end;
 }
 
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.5vw, 32px);
+  justify-content: center;
 }
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot {
@@ -1246,12 +1258,12 @@ color: #817052;
   align-items: center;
 }
 
+/* Shared reading panel */
 .spread-composition[data-mode="paid-reading"] .paid-spread-reading {
   display: flex;
-  grid-row: 2;
   flex-direction: column;
-  align-items: center;
-  justify-self: stretch;
+  align-items: stretch;
+  justify-content: center;
   width: 100%;
   height: auto;
   min-height: 0;
@@ -1260,17 +1272,33 @@ color: #817052;
   gap: 12px;
 }
 
+.spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
+  grid-column: 1;
+  grid-row: 2;
+  align-items: center;
+}
+
 .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
-  width: min(920px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
   padding: 28px clamp(22px, 3vw, 38px);
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(255,254,250,.96);
   box-shadow: 0 16px 42px rgba(40,39,37,.07);
   color: var(--ink);
+  gap: 16px;
 }
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-result {
+  width: 100%;
   font-size: 15px;
   line-height: 1.75;
   color: #54504a;
@@ -1279,11 +1307,61 @@ color: #817052;
 
 .spread-composition[data-mode="paid-reading"] .paid-spread-panel .reading-toggle {
   align-self: flex-start;
-  margin-top: 20px;
+  margin-top: 8px;
 }
 
-.spread-composition[data-mode="paid-reading"] .paid-spread-toggle {
+.spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-toggle {
   align-self: center;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-toggle {
+  align-self: center;
+}
+
+/* Mobile: cards first, shared reading below */
+@media (max-width: 760px) {
+  .spread-composition[data-mode="paid-reading"][data-count="2"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(250px, 78vw, 305px);
+    grid-template-columns: none;
+    justify-content: start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 10px;
+    gap: 0;
+    padding: 4px 10px 8px;
+    scrollbar-width: none;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot {
+    scroll-snap-align: center;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .paid-spread-panel {
+    width: 100%;
+    padding: 24px 20px;
+  }
 }
 
 @media (max-width: 760px) {
