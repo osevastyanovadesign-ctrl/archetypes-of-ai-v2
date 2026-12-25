@@ -1474,6 +1474,70 @@ color: #817052;
     margin-top: -48px;
   }
 }
+    /* Premium interpretation panel — three cards only */
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
+  width: 100%;
+  align-items: center;
+  gap: 18px;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel {
+  width: min(100%, 900px);
+  max-height: 68vh;
+  box-sizing: border-box;
+  padding: 34px clamp(24px, 4vw, 46px);
+  border: 1px solid #e5dccd;
+  border-radius: 20px;
+  background: #fffefa;
+  box-shadow:
+    0 18px 48px rgba(58, 49, 37, .075),
+    0 2px 8px rgba(58, 49, 37, .025);
+  gap: 18px;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-result {
+  width: 100%;
+  color: #494640;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: .005em;
+  overflow-wrap: anywhere;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-user-question {
+  margin: 0;
+  color: #967d55;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background: #d9cdbb;
+}
+
+@media (max-width: 760px) {
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel {
+    width: 100%;
+    max-height: 68vh;
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-result {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -3244,9 +3308,6 @@ comp.innerHTML = `
       </button>
 
       <article class="paid-spread-panel" data-paid-spread-panel hidden>
-      <h3 class="paid-spread-heading">
-  ${lang === 'ru' ? 'Ваше толкование' : 'Your reading'}
-</h3>
         ${verifiedPaidOrder?.question ? `
           <p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>
         ` : ''}
