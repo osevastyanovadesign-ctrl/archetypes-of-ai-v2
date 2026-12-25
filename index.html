@@ -2938,16 +2938,9 @@ if (readingToggle) {
   readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
   readingPanel?.classList.toggle('is-revealed', isOpen);
 
-  if (isOpen && readingPanel) {
-    requestAnimationFrame(() => {
-      const availableHeight = window.innerHeight * 0.78;
-      const contentHeight = readingPanel.scrollHeight;
-      readingPanel.style.maxHeight =
-        `${Math.ceil(Math.min(contentHeight, availableHeight))}px`;
-    });
-  } else if (readingPanel) {
-    readingPanel.style.maxHeight = '0px';
-  }
+  if (readingPanel) {
+  readingPanel.style.maxHeight = '';
+}
 
   modalLayoutAnimatingUntil = performance.now() + 900;
   scheduleModalRender();
