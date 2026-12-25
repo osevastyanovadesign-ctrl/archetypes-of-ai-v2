@@ -2762,7 +2762,8 @@ if (readingToggle) {
     const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
 
     readingToggle.setAttribute('aria-expanded', String(isOpen));
-    readingPanel?.classList.toggle('is-revealed', isOpen);
+readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
+readingPanel?.classList.toggle('is-revealed', isOpen);
 
     readingToggle.querySelector('span').textContent = isOpen
       ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
