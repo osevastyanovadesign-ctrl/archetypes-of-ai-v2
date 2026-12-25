@@ -1574,7 +1574,7 @@ box-shadow:
     line-height: 1.7;
   }
 }
-    /* Free spread — same composition sizes as paid */
+    /* Free spread — compact card and text composition */
 
 .spread-composition[data-mode="spread"] {
   display: grid;
@@ -1582,125 +1582,51 @@ box-shadow:
   height: auto;
   min-height: 0;
   align-content: start;
-  align-items: center;
+  align-items: start;
   overflow: visible;
   padding: 0;
 }
 
-/* Cards group */
 .spread-composition[data-mode="spread"] .free-spread-cards {
-  display: grid;
-  width: 100%;
+  width: min(100%, 1180px);
+  margin: 0 auto;
   height: auto;
   min-height: 0;
-  align-items: start;
-  align-content: start;
-  gap: 0;
 }
 
-/* One card — card left, information right */
+/* ONE CARD — card left, full text right */
+
 .spread-composition[data-mode="spread"][data-count="1"] {
   grid-template-columns: minmax(0, 1fr);
-  justify-items: stretch;
-  align-items: center;
 }
 
 .spread-composition[data-mode="spread"][data-count="1"] .free-spread-cards {
   display: block;
-  width: min(100%, 1200px);
-  margin: 0 auto;
 }
 
 .spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(240px, 330px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
   width: 100%;
   min-width: 0;
-  display: block;
 }
 
 .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box {
-  position: relative;
-  width: min(460px, 48vw);
-  max-width: 460px;
+  width: min(100%, 330px);
+  max-width: 330px;
   margin: 0 auto;
 }
 
 .spread-composition[data-mode="spread"][data-count="1"] .pushup-card {
-  position: absolute;
-  left: calc(50% + 20px);
-  top: 50%;
-  width: min(520px, calc(50% - 30px));
+  position: relative;
+  width: 100%;
+  min-width: 0;
   height: auto;
   max-height: none;
-  min-height: 0;
   overflow: visible;
-  padding: 28px clamp(22px, 3vw, 38px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 18px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 252, 0.72),
-    rgba(248, 244, 235, 0.62)
-  );
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(220, 207, 187, 0.18),
-    0 18px 48px rgba(58, 49, 37, 0.09),
-    0 3px 10px rgba(58, 49, 37, 0.035);
-  opacity: 1;
-  transform: translateY(-50%);
-  pointer-events: auto;
-  gap: 12px;
-}
-
-/* Two cards — cards left, texts right */
-.spread-composition[data-mode="spread"][data-count="2"] {
-  position: relative;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto;
-  width: min(100%, 1324px);
-  gap: 18px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-  grid-template-columns: repeat(2, minmax(0, 420px));
-  justify-content: center;
-  max-width: 840px;
-  margin: 0 auto;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-  width: 100%;
-  max-width: 420px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  width: min(460px, 36%);
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 16px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-  padding: 28px clamp(22px, 3vw, 38px);
+  padding: 24px clamp(22px, 2.5vw, 32px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
   background: linear-gradient(
@@ -1715,9 +1641,66 @@ box-shadow:
     inset 0 -1px 0 rgba(220, 207, 187, 0.18),
     0 18px 48px rgba(58, 49, 37, 0.09),
     0 3px 10px rgba(58, 49, 37, 0.035);
+  gap: 12px;
 }
 
-/* Three cards — cards above, texts below */
+/* TWO CARDS — two horizontal card/text pairs */
+
+.spread-composition[data-mode="spread"][data-count="2"] {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 1180px);
+  gap: 20px;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 44px);
+  width: 100%;
+  min-width: 0;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
+  width: min(100%, 240px);
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 22px clamp(20px, 2.5vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 252, 0.72),
+    rgba(248, 244, 235, 0.62)
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(220, 207, 187, 0.18),
+    0 18px 48px rgba(58, 49, 37, 0.09),
+    0 3px 10px rgba(58, 49, 37, 0.035);
+  gap: 10px;
+}
+
+/* THREE CARDS — preserve the existing arrangement */
+
 .spread-composition[data-mode="spread"][data-count="3"] {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
@@ -1725,6 +1708,7 @@ box-shadow:
 }
 
 .spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: center;
   margin-top: -48px;
@@ -1771,6 +1755,7 @@ box-shadow:
 }
 
 /* Free text is always visible */
+
 .spread-composition[data-mode="spread"] .pushup-card {
   opacity: 1 !important;
   transform: none !important;
@@ -1778,21 +1763,44 @@ box-shadow:
   pointer-events: auto;
 }
 
-/* Mobile — same order as paid: cards first, texts below */
+/* MOBILE */
+
 @media (max-width: 760px) {
-  .spread-composition[data-mode="spread"][data-count="1"],
-  .spread-composition[data-mode="spread"][data-count="2"],
-  .spread-composition[data-mode="spread"][data-count="3"] {
+  .spread-composition[data-mode="spread"] .free-spread-cards {
+    display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
     width: 100%;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 0;
+    gap: 22px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="1"] .spread-slot,
+  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     gap: 14px;
   }
 
-  .spread-composition[data-mode="spread"] .free-spread-cards {
+  .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box,
+  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
+    width: min(420px, 58vw);
+    max-width: 220px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="1"] .pushup-card,
+  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
+    width: 100%;
+    padding: 22px 20px;
+    border-radius: 16px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
     display: grid;
-    grid-column: 1;
-    grid-row: 1;
     grid-auto-flow: column;
     grid-auto-columns: clamp(250px, 78vw, 305px);
     grid-template-columns: none;
@@ -1806,56 +1814,22 @@ box-shadow:
     margin: 0;
   }
 
-  .spread-composition[data-mode="spread"] .free-spread-cards::-webkit-scrollbar {
+  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards::-webkit-scrollbar {
     display: none;
   }
 
-  .spread-composition[data-mode="spread"] .free-spread-cards .spread-slot {
+  .spread-composition[data-mode="spread"][data-count="3"] .spread-slot {
     scroll-snap-align: center;
   }
 
-  .spread-composition[data-mode="spread"][data-count="1"] .free-spread-cards {
-    grid-auto-columns: 100%;
-    padding: 0;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box {
-    width: min(420px, 70vw);
-    max-width: 100%;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="1"] .pushup-card {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    transform: none;
-    margin-top: 14px;
-    padding: 24px 20px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
   .spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-    position: static;
-    grid-column: 1;
-    grid-row: 2;
     width: 100%;
-    transform: none;
-  }
-
-  .spread-composition[data-mode="spread"] .pushup-card {
-    padding: 24px 20px;
-    border-radius: 16px;
   }
 
   .spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
     width: 100%;
+    padding: 24px 20px;
+    border-radius: 16px;
     max-height: none;
     overflow: visible;
   }
@@ -3649,7 +3623,7 @@ comp.innerHTML = `
     </div>
   ` : ''}
 `;
-      /* Free spread: keep all card information visible in the paid layout */
+      /* Free spread: preserve card-text pairs for 1 and 2 cards */
 if (mode === 'spread') {
   const freeCards = document.createElement('div');
   freeCards.className = 'free-spread-cards';
@@ -3664,15 +3638,25 @@ if (mode === 'spread') {
 
     if (cardText) {
       cardText.classList.add('is-revealed');
-      freeReading.appendChild(cardText);
+
+      // For 1 and 2 cards, keep each text beside its own card.
+      // For 3 cards, preserve the existing separate text section.
+      if (count === 3) {
+        freeReading.appendChild(cardText);
+      }
     }
 
     freeCards.appendChild(slot);
   });
 
-  comp.replaceChildren(freeCards, freeReading);
+  if (count === 3) {
+    comp.replaceChildren(freeCards, freeReading);
+  } else {
+    comp.replaceChildren(freeCards);
+  }
 }
-      const readingToggle = comp.querySelector('[data-reading-toggle]');
+
+const readingToggle = comp.querySelector('[data-reading-toggle]');
 
 if (readingToggle) {
   const readingPanel = comp.querySelector('[data-pushup-idx="0"]');
