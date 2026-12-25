@@ -2453,6 +2453,31 @@ box-shadow:
     gap: 8px;
   }
 }
+    
+/* TWO CARDS — give the cards more visual weight */
+
+@media (min-width: 761px) {
+  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: 12px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
+    max-width: 340px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
+    max-width: 290px;
+    padding: 14px 13px;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
+  .spread-composition[data-mode="spread"][data-count="2"] .pushup-text {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+}
+
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
