@@ -1985,7 +1985,24 @@ box-shadow:
   right: 16px;
   float: none;
 }
+/* Free spread — bring cards closer without changing 3D mechanics */
 
+.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
+  width: min(100%, 730px);
+  gap: 10px;
+}
+
+.spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
+  width: min(100%, 1100px);
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards,
+  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
+    gap: 8px;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
