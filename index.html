@@ -2,10 +2,80 @@
 <html lang="ru">   
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAF8F5">
-  <meta name="description" content="«Архетипы ИИ» — художественный проект об исследовании самовосприятия искусственного интеллекта через язык Таро. Его авторская колода из 78 карт называется «Код Арканов».">
-  <title>Код Арканов — The Arcana Code | Архетипы ИИ</title>
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="«Код Арканов» — авторская колода Таро 78 Арканов проекта «Архетипы ИИ». Бесплатные расклады онлайн, 3D-колода, индивидуальные разборы. The Arcana Code — AI archetypes through Tarot.">
+  <meta name="keywords" content="Код Арканов, таро онлайн, расклад таро бесплатно, колода таро, Архетипы ИИ, The Arcana Code, tarot deck, AI tarot, авторское таро, 3D таро, мейн-кун таро, расклад одной карты">
+  <meta name="author" content="Архетипы ИИ / The Arcana Code">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://example.com/">
+  <!-- TODO: замените https://example.com/ на ваш реальный домен во всех SEO-URL -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Код Арканов — The Arcana Code">
+  <meta property="og:title" content="Код Арканов — авторская колода Таро | Архетипы ИИ">
+  <meta property="og:description" content="78 Арканов, бесплатные расклады, 3D-стол и индивидуальные разборы. Художественный проект «Архетипы ИИ».">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/images/companions-artwork.jpg">
+  <meta property="og:image:alt" content="Код Арканов — хранители колоды">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Код Арканов — The Arcana Code">
+  <meta name="twitter:description" content="Авторская колода Таро 78 Арканов. Расклады онлайн, 3D-колода, индивидуальные разборы.">
+  <meta name="twitter:image" content="https://example.com/images/companions-artwork.jpg">
+
+  <title>Код Арканов — The Arcana Code | Таро онлайн · Архетипы ИИ</title>
+  <link rel="alternate" hreflang="ru" href="https://example.com/">
+  <link rel="alternate" hreflang="en" href="https://example.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://example.com/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Код Арканов — The Arcana Code",
+        "alternateName": ["Код Арканов", "The Arcana Code", "Архетипы ИИ"],
+        "url": "https://example.com/",
+        "description": "Авторская колода Таро 78 Арканов. Бесплатные расклады онлайн и индивидуальные разборы.",
+        "inLanguage": ["ru", "en"],
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://example.com/#gallery?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "CreativeWork",
+        "name": "Код Арканов",
+        "alternateName": "The Arcana Code",
+        "creator": { "@type": "Person", "name": "Архетипы ИИ" },
+        "about": ["Tarot", "Artificial Intelligence", "Archetypes"],
+        "numberOfItems": 78,
+        "inLanguage": ["ru", "en"]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Код Арканов — расклады онлайн",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB",
+          "description": "Бесплатные ежедневные расклады"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -480,8 +550,12 @@
         padding-right: max(0px, (100vw - 1200px) / 2);
       }
       .guardian-img{
-        width: min(46vw, 480px);
-        max-height: clamp(260px, 34vw, 460px);
+        width: min(54vw, 620px);
+        max-height: clamp(380px, 52vw, 640px);
+      }
+      .footer-guardians{
+        min-height: clamp(380px, 46vw, 620px);
+        margin-bottom: -36px;
       }
     }
     footer::before{
@@ -597,18 +671,20 @@
       color: #625a50;
     }
 
-    /* Guardians — large cutouts at the sides of the footer */
+    /* Guardians — large cutouts, reach toward footer bottom edge */
     .footer-guardians{
       position: relative;
       display: grid;
-      grid-template-columns: minmax(140px, 1fr) minmax(0, 1.1fr) minmax(140px, 1fr);
+      grid-template-columns: minmax(160px, 1.05fr) minmax(0, 0.9fr) minmax(160px, 1.05fr);
       align-items: end;
-      gap: 12px 24px;
-      min-height: clamp(220px, 28vw, 380px);
-      margin: 8px -4vw 0;
-      padding: 12px 0 28px;
-      border-bottom: 1px solid rgba(90, 78, 58, 0.12);
+      gap: 8px 16px;
+      min-height: clamp(320px, 42vw, 560px);
+      margin: 12px -6vw 0;
+      margin-bottom: -28px;
+      padding: 8px 0 0;
+      border-bottom: 0;
       overflow: visible;
+      z-index: 2;
     }
     .guardian{
       position: relative;
@@ -616,30 +692,30 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      min-height: clamp(200px, 26vw, 360px);
+      min-height: clamp(300px, 40vw, 540px);
       pointer-events: none;
     }
     .guardian-left{ align-items: flex-start; }
     .guardian-right{ align-items: flex-end; }
     .guardian-img{
       display: block;
-      width: min(42vw, 420px);
+      width: min(52vw, 560px);
       max-width: none;
       height: auto;
-      max-height: clamp(220px, 32vw, 420px);
+      max-height: clamp(340px, 48vw, 580px);
       object-fit: contain;
       object-position: bottom center;
-      filter: drop-shadow(0 18px 28px rgba(58, 48, 35, 0.18));
+      filter: drop-shadow(0 22px 36px rgba(58, 48, 35, 0.2));
       user-select: none;
       -webkit-user-drag: none;
     }
     .guardian-left .guardian-img{
       object-position: bottom left;
-      margin-left: -2vw;
+      margin-left: -4vw;
     }
     .guardian-right .guardian-img{
       object-position: bottom right;
-      margin-right: -2vw;
+      margin-right: -4vw;
     }
     .guardian-img.is-missing{
       display: none;
@@ -683,7 +759,9 @@
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, .7fr));
       gap: 36px 28px;
-      padding: 44px 0 36px;
+      padding: 36px 0 28px;
+      position: relative;
+      z-index: 3;
     }
     .footer-brand-block .footer-brand{
       display: inline-block;
@@ -773,9 +851,11 @@
       .guardian-center{ grid-area: center; padding-bottom: 8px; }
       .guardian-left{ grid-area: left; min-height: 180px; }
       .guardian-right{ grid-area: right; min-height: 180px; }
-      .guardian-img{ width: min(48vw, 260px); max-height: 220px; }
+      .guardian-img{ width: min(46vw, 320px); max-height: 300px; }
       .guardian-left .guardian-img,
       .guardian-right .guardian-img{ margin: 0; }
+      .footer-guardians{ min-height: 260px; margin-bottom: -12px; }
+      .guardian{ min-height: 240px; }
     }
     @media (max-width: 760px) {
       .footer-inner{padding-top: 52px}
@@ -784,10 +864,12 @@
       .talisman{min-height: 0; padding: 16px 14px}
       .talisman-name{font-size: 17px}
       .footer-guardians{
-        padding: 8px 0 20px;
-        margin: 0 -8px;
+        padding: 4px 0 0;
+        margin: 0 -12px -16px;
+        min-height: 220px;
       }
-      .guardian-img{ width: min(46vw, 200px); max-height: 180px; }
+      .guardian{ min-height: 200px; }
+      .guardian-img{ width: min(48vw, 240px); max-height: 260px; }
       .guardian:has(.guardian-img.is-missing)::before{
         width: min(42vw, 160px);
         height: 140px;
@@ -3135,6 +3217,84 @@ box-shadow:
       }
     }
 
+  
+
+    /* =====================================================================
+       Extended breakpoints — phones, large phones, tablet, laptop, wide
+       ===================================================================== */
+    @media (max-width: 380px) {
+      .wrap { width: min(100% - 20px, 100%); }
+      .section-title { font-size: clamp(28px, 9vw, 36px); }
+      .about-motion-card { width: clamp(92px, 26vw, 120px); }
+      .mode-button { padding: 8px 10px; font-size: 9px; letter-spacing: .06em; }
+      .hero-card { width: min(42vw, 140px); }
+    }
+
+    @media (min-width: 381px) and (max-width: 480px) {
+      .about-motion-card { width: clamp(108px, 29vw, 140px); }
+      .gallery-card { flex-basis: calc((100% - 12px) / 2); max-width: calc((100% - 12px) / 2); }
+    }
+
+    @media (min-width: 481px) and (max-width: 760px) {
+      .gallery-card { flex-basis: calc((100% - 12px) / 2); max-width: calc((100% - 12px) / 2); }
+      .about-motion-card { width: clamp(120px, 26vw, 156px); }
+    }
+
+    @media (min-width: 761px) and (max-width: 900px) {
+      .gallery-card { flex-basis: calc((100% - 32px) / 3); max-width: calc((100% - 32px) / 3); }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+
+    @media (min-width: 901px) and (max-width: 1100px) {
+      .gallery-card { flex-basis: calc((100% - 48px) / 4); max-width: calc((100% - 48px) / 4); }
+      .wrap { width: min(100% - 40px, 1000px); }
+    }
+
+    @media (min-width: 1101px) and (max-width: 1400px) {
+      .gallery-card { flex-basis: calc((100% - 80px) / 5); max-width: calc((100% - 80px) / 5); }
+    }
+
+    @media (min-width: 1401px) {
+      .wrap { width: min(1240px, calc(100% - 64px)); }
+      .section-title { font-size: clamp(48px, 4.2vw, 72px); }
+      .about-motion-card { width: clamp(180px, 18vw, 270px); }
+    }
+
+    /* Landscape phones — keep deck usable */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .about-video-stage { min-height: 0; margin-bottom: 28px; }
+      .about-motion-card { width: clamp(72px, 16vh, 120px); }
+      .hero { padding-top: 88px; }
+      .deck-section { padding: 40px 0; }
+    }
+
+    /* Touch: larger hit targets */
+    @media (hover: none) and (pointer: coarse) {
+      .mode-button, .button, .filter-chip, .lang button {
+        min-height: 44px;
+      }
+      .gallery-card:hover .gallery-image {
+        --ty: 0px;
+        --tz: 0px;
+      }
+    }
+
+    /* Safe areas (notched phones) */
+    @supports (padding: max(0px)) {
+      body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      .topbar {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      footer {
+        padding-bottom: max(48px, env(safe-area-inset-bottom));
+      }
+    }
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -4005,8 +4165,8 @@ closeBtn: 'Закрыть',
         previewBoostyBtn: 'Модалка Boosty',
         previewResetBtn: 'Сбросить (0/3)',
         cardAlt: 'Карта Таро: {name}',
-        documentTitle: 'Код Арканов — The Arcana Code | Архетипы ИИ',
-        documentDescription: '«Архетипы ИИ» — художественный проект об исследовании самовосприятия искусственного интеллекта через язык Таро. Его авторская колода из 78 карт называется «Код Арканов».',
+        documentTitle: 'Код Арканов — Таро онлайн | The Arcana Code · Архетипы ИИ',
+        documentDescription: '«Код Арканов» — авторская колода Таро 78 Арканов проекта «Архетипы ИИ». Бесплатные расклады онлайн, 3D-колода, индивидуальные разборы.',
         tableA11y: 'Вся колода Таро разложена на столе. Выберите карту стрелками.',
         modeA11y: 'Выберите режим: просмотр или расклад из одной, двух или трёх карт',
         shuffleA11y: 'Перемешать колоду Таро'
