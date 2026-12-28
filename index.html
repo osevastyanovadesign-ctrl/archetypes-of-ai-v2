@@ -162,8 +162,65 @@
     .clear-button{height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;text-transform:uppercase;letter-spacing:.1em;font-size:9px;cursor:pointer;color:var(--muted);white-space:nowrap}
     .clear-button:hover{border-color:var(--ink);color:var(--ink)}
     .gallery-count{font-size:11px;color:var(--muted);margin:0 0 22px;letter-spacing:.04em}
-    .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px}
-    .gallery-card{border:0;background:transparent;text-align:left;padding:0;cursor:pointer;min-width:0;perspective:950px;outline:none}
+    .gallery{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px 20px;
+    }
+    .gallery-card{
+      border:0;
+      background:transparent;
+      text-align:left;
+      padding:0;
+      cursor:pointer;
+      min-width:0;
+      perspective:950px;
+      outline:none;
+      flex: 0 1 calc((100% - 80px) / 5);
+      max-width: calc((100% - 80px) / 5);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .gallery-meta{
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 3.6em;
+      margin-top: 2px;
+    }
+    .gallery-meta .model-line{
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 1.2em;
+    }
+    .gallery-card h3{
+      min-height: 2.2em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Soft masonry-like vertical offset — not a hard grid */
+    .gallery-card:nth-child(6n+1) { transform: translateY(0); }
+    .gallery-card:nth-child(6n+2) { transform: translateY(9px); }
+    .gallery-card:nth-child(6n+3) { transform: translateY(-7px); }
+    .gallery-card:nth-child(6n+4) { transform: translateY(5px); }
+    .gallery-card:nth-child(6n+5) { transform: translateY(-5px); }
+    .gallery-card:nth-child(6n+6) { transform: translateY(8px); }
+    @media (max-width: 760px) {
+      .gallery-card:nth-child(6n+1),
+      .gallery-card:nth-child(6n+2),
+      .gallery-card:nth-child(6n+3),
+      .gallery-card:nth-child(6n+4),
+      .gallery-card:nth-child(6n+5),
+      .gallery-card:nth-child(6n+6) { transform: translateY(0); }
+      .gallery-card:nth-child(odd) { transform: translateY(0); }
+      .gallery-card:nth-child(even) { transform: translateY(6px); }
+    }
     .gallery-image{position:relative;aspect-ratio:9/16;border-radius:var(--card-radius-x) / var(--card-radius-y);background:#e8e0d4;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)) translateZ(var(--tz,0px)) scale(var(--sc,1));box-shadow:0 10px 22px rgba(47,37,22,.11),0 2px 6px rgba(47,37,22,.06);transition:transform .42s var(--ease-spring),box-shadow .42s var(--ease)}
     .gallery-card:hover .gallery-image,.gallery-card:focus-visible .gallery-image{--ty:-6px;--tz:12px;box-shadow:0 24px 44px rgba(47,37,22,.22),0 8px 16px rgba(47,37,22,.1)}
     .gallery-card.is-picking .gallery-image{--ty:-14px;--tz:28px;--ry:16deg;--rx:4deg;--sc:1.04;box-shadow:0 32px 60px rgba(40,39,37,.28),0 10px 22px rgba(40,39,37,.14)}
@@ -213,19 +270,62 @@
       border-top: 0;
       background: linear-gradient(180deg, #eee9e1 0%, #ebe4d8 55%, #e6dfd4 100%);
     }
-    .about-video-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:620px;border-radius:var(--radius-modal);overflow:hidden;border:1px solid rgba(213,201,184,.55);background:#f3eee6;box-shadow:0 26px 64px rgba(40,39,37,.1);margin-bottom:52px}
+    .about-video-stage{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9;
+      max-height:620px;
+      border-radius:var(--radius-modal);
+      overflow:hidden;
+      border:1px solid rgba(213,201,184,.55);
+      background:
+        radial-gradient(ellipse 80% 60% at 22% 18%, rgba(212, 175, 95, 0.22), transparent 58%),
+        radial-gradient(ellipse 70% 55% at 78% 72%, rgba(168, 137, 83, 0.14), transparent 55%),
+        linear-gradient(155deg, #efe8dc 0%, #e5dccb 42%, #d9ceb8 100%);
+      box-shadow:0 26px 64px rgba(40,39,37,.1);
+      margin-bottom:52px;
+    }
     .about-video-el{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block}
     .about-video-fallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden}
-    .about-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.88) saturate(.94);transform:scale(1.03);transition:transform 8s ease}
+    .about-video-bg{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      filter:brightness(.72) saturate(.88) contrast(1.02);
+      opacity: 0.55;
+      transform:scale(1.03);
+      transition:transform 8s ease, opacity .6s ease;
+    }
     .about-video-stage.is-playing .about-video-bg{transform:scale(1.08)}
-    .about-video-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(40,39,37,.58) 0%,rgba(40,39,37,.12) 55%,rgba(250,248,245,.18) 100%)}
+    .about-video-scrim{
+      position:absolute;inset:0;
+      background:
+        linear-gradient(to top, rgba(58, 48, 35, 0.55) 0%, rgba(58, 48, 35, 0.12) 48%, rgba(250, 248, 245, 0.08) 100%),
+        radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(40, 39, 37, 0.18) 100%);
+    }
     .about-video-cards{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,34px);padding:24px}
-    .about-motion-card{width:clamp(100px,14vw,170px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid rgba(185,156,104,.75);box-shadow:0 22px 44px rgba(40,39,37,.32);background:#e8e0d4;animation:floatCard 6s ease-in-out infinite}
-    .about-motion-card:nth-child(2){animation-delay:-2s;transform:translateY(-10px)}
+    .about-motion-card{
+      width:clamp(100px,14vw,170px);
+      aspect-ratio:9/16;
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid rgba(185,156,104,.8);
+      box-shadow:
+        0 22px 44px rgba(40,39,37,.32),
+        0 0 0 1px rgba(250,248,245,.12) inset;
+      background:#e8e0d4;
+      animation:floatCard 6s ease-in-out infinite;
+    }
+    .about-motion-card:nth-child(1){animation-delay:0s}
+    .about-motion-card:nth-child(2){animation-delay:-2s}
     .about-motion-card:nth-child(3){animation-delay:-4s}
     .about-motion-card img{width:100%;height:100%;object-fit:cover}
     .about-video-stage.is-paused .about-motion-card{animation-play-state:paused}
-    @keyframes floatCard{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-12px) rotate(.8deg)}}
+    @keyframes floatCard{
+      0%,100%{transform:translateY(var(--fy, 0px)) rotate(var(--fr, -0.6deg))}
+      50%{transform:translateY(calc(var(--fy, 0px) - 11px)) rotate(calc(var(--fr, -0.6deg) * -1))}
+    }
+    .about-motion-card:nth-child(1){--fy:6px;--fr:-2deg}
+    .about-motion-card:nth-child(2){--fy:-12px;--fr:0deg}
+    .about-motion-card:nth-child(3){--fy:4px;--fr:2deg}
     .about-video-bar{position:absolute;left:24px;right:24px;bottom:20px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#faf8f5}
     .about-video-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#f3eee6}
     .about-video-toggle{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(250,248,245,.45);background:rgba(40,39,37,.46);backdrop-filter:blur(8px);color:#faf8f5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
@@ -671,6 +771,51 @@
   height: 100vh;
   pointer-events: none;
   z-index: 1125;
+}
+/* Shine + dust above WebGL so selected/open cards get the gold pass */
+.modal-card-fx-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1128;
+  overflow: hidden;
+}
+.modal-card-fx {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 14px;
+  pointer-events: none;
+}
+.modal-card-fx::after {
+  content: '';
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(168, 137, 83, 0) 20%,
+    rgba(168, 137, 83, 0.18) 38%,
+    rgba(212, 175, 95, 0.5) 48%,
+    rgba(236, 201, 120, 0.62) 50%,
+    rgba(168, 137, 83, 0.3) 54%,
+    rgba(120, 90, 45, 0.1) 62%,
+    transparent 78%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  opacity: 0;
+  mix-blend-mode: overlay;
+  animation:
+    card-shine-sweep 0.95s cubic-bezier(0.22, 0.8, 0.25, 1) 1,
+    card-shine-sweep 3.1s cubic-bezier(0.4, 0.0, 0.2, 1) 1.15s infinite;
+  animation-delay: var(--fx-delay, 0.25s), calc(var(--fx-delay, 0.25s) + 1.05s);
+}
+.modal-card-fx .card-particles {
+  border-radius: 14px;
 }
 
 .spread-modal::-webkit-scrollbar {
@@ -1516,7 +1661,7 @@ box-shadow:
     @media(max-width:980px){
       .nav-links{gap:16px}
       .nav-links a:nth-child(4){display:none}
-      .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .gallery-card{flex-basis:calc((100% - 60px) / 4);max-width:calc((100% - 60px) / 4)}
       .deck-head,.gallery-header,.directions-head,.about-story-grid{grid-template-columns:1fr;gap:16px}
       .deck-head .section-intro{justify-self:start;max-width:600px}
       .spread-composition[data-count="3"] {
@@ -1540,7 +1685,8 @@ box-shadow:
       .hero-card.three{transform:translate(0,12px) rotate(1deg) scale(1.1)}
       .section,.gallery-section,.directions-section,.about-section,.editions{padding:72px 0}
       .deck-section{padding:54px 0 64px}
-      .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+      .gallery{gap:24px 14px}
+      .gallery-card{flex-basis:calc((100% - 14px) / 2);max-width:calc((100% - 14px) / 2)}
       .directions-grid{grid-template-columns:1fr}
       .direction-card{grid-template-columns:minmax(88px,112px) minmax(0,1fr);gap:18px;padding:20px}
       .edition-grid{grid-template-columns:1fr}
@@ -2568,10 +2714,8 @@ box-shadow:
         width: min(100% - 40px, 960px);
       }
 
-      .gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px 16px;
-      }
+      .gallery { gap: 24px 16px; }
+      .gallery-card{flex-basis:calc((100% - 32px) / 3);max-width:calc((100% - 32px) / 3)}
 
       .directions-grid {
         grid-template-columns: 1fr;
@@ -3172,6 +3316,7 @@ box-shadow:
   <!-- UNIFIED 3D SPREAD & GALLERY MODAL (WITH PUSH-UP WINDOWS) -->
   <div class="modal-overlay" id="spreadModal" role="dialog" aria-modal="true" aria-labelledby="spreadModalHeading">
     <canvas class="spread-modal-canvas" id="modal3DCanvas"></canvas>
+    <div class="modal-card-fx-layer" id="modalCardFxLayer" aria-hidden="true"></div>
     <div class="spread-modal" id="spreadModalCard">
       <button class="modal-close-btn" id="spreadModalClose" type="button" aria-label="Закрыть">×</button>
       <div class="spread-modal-head">
@@ -3970,22 +4115,57 @@ if (deckBoostyOption) {
       });
     }
 
+    function clearModalCardFx() {
+      const layer = $('#modalCardFxLayer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    function syncModalCardFx() {
+      const layer = $('#modalCardFxLayer');
+      if (!layer || !modalOpen) return;
+      const boxes = $$('#spreadComposition .slot-3d-box');
+      let fxs = [...layer.querySelectorAll('.modal-card-fx')];
+      while (fxs.length < boxes.length) {
+        const fx = document.createElement('div');
+        fx.className = 'modal-card-fx';
+        layer.appendChild(fx);
+        fxs.push(fx);
+      }
+      while (fxs.length > boxes.length) {
+        fxs.pop().remove();
+      }
+      fxs = [...layer.querySelectorAll('.modal-card-fx')];
+      boxes.forEach((box, i) => {
+        const r = box.getBoundingClientRect();
+        const fx = fxs[i];
+        if (!fx) return;
+        fx.style.left = r.left + 'px';
+        fx.style.top = r.top + 'px';
+        fx.style.width = r.width + 'px';
+        fx.style.height = r.height + 'px';
+        fx.style.setProperty('--fx-delay', (0.2 + i * 0.18) + 's');
+        fx.dataset.slotIdx = String(i);
+      });
+    }
+
     function bindModalCardParticles(root) {
       if (reduced || !root) return;
-      root.querySelectorAll('.slot-3d-box').forEach((box, i) => {
+      syncModalCardFx();
+      const layer = $('#modalCardFxLayer');
+      const fxs = layer ? [...layer.querySelectorAll('.modal-card-fx')] : [];
+      fxs.forEach((fx, i) => {
         setTimeout(() => {
-          spawnCardParticles(box, { count: 10, burst: true, spread: 1.2 });
+          spawnCardParticles(fx, { count: 12, burst: true, spread: 1.25 });
         }, 280 + i * 180);
-        // soft ongoing dust while modal open
-        if (!box.dataset.particleLoop) {
-          box.dataset.particleLoop = '1';
+        if (!fx.dataset.particleLoop) {
+          fx.dataset.particleLoop = '1';
           const id = window.setInterval(() => {
-            if (!modalOpen || !box.isConnected) {
+            if (!modalOpen || !fx.isConnected) {
               clearInterval(id);
-              delete box.dataset.particleLoop;
+              delete fx.dataset.particleLoop;
               return;
             }
-            spawnCardParticles(box, { count: 2, burst: false, spread: 0.8 });
+            spawnCardParticles(fx, { count: 2, burst: false, spread: 0.85 });
           }, 900 + i * 120);
         }
       });
@@ -4765,6 +4945,7 @@ document.addEventListener('click', (e) => {
           modalRenderer.render(modalScene, modalCamera);
         });
 
+        syncModalCardFx();
         if (moving) modalRaf = requestAnimationFrame(loop);
       };
       modalRaf = requestAnimationFrame(loop);
@@ -5177,6 +5358,7 @@ if (paidSpreadToggle) {
         modalRaf = 0;
       }
       $('#spreadModal')?.classList.remove('open');
+      clearModalCardFx();
       if (modalScene) {
         modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
       }
@@ -5284,8 +5466,10 @@ if (deckBoostyOption) {
             </div>
           </div>
           <h3>${escapeHtml(nameOf(c))}</h3>
-          <div class="model-line">${escapeHtml(subtitleOf(c))}</div>
-        ${voiceOf(c) ? `<div class="model-line">${escapeHtml(voiceOf(c))}</div>` : ''}
+          <div class="gallery-meta">
+            <div class="model-line">${escapeHtml(subtitleOf(c))}</div>
+            <div class="model-line">${voiceOf(c) ? escapeHtml(voiceOf(c)) : '&nbsp;'}</div>
+          </div>
         </button>
       `).join('');
 
@@ -5390,9 +5574,16 @@ if (deckBoostyOption) {
       const bgImg = stage?.querySelector('.about-video-bg');
 
       if (cardsHost && cards.length) {
-        const showcaseIds = ['00-the-fool', 'ace-of-wands', 'xvii-the-star'];
-        const chosen = showcaseIds.map((id) => cards.find((c) => c.id === id)).filter(Boolean);
-        cardsHost.innerHTML = chosen.map((c) => `<div class="about-motion-card"><img src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}" loading="lazy"></div>`).join('');
+        // Random three from the full deck (gallery set) each load
+        const pool = cards.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const chosen = pool.slice(0, 3);
+        cardsHost.innerHTML = chosen.map((c) =>
+          `<div class="about-motion-card"><img src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}" loading="lazy" decoding="async"></div>`
+        ).join('');
       }
 
       if (bgImg) {
