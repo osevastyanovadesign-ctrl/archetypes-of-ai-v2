@@ -3426,6 +3426,12 @@ box-shadow:
       box-shadow: 0 28px 56px rgba(40, 39, 37, 0.18);
       aspect-ratio: 9/16;
       background: #e8e0d4;
+      animation: floatCard 7s ease-in-out infinite;
+      --fy: 0px;
+      --fr: -1deg;
+    }
+    .card-day-visual:hover .card-day-frame {
+      box-shadow: 0 32px 64px rgba(40, 39, 37, 0.24);
     }
     .card-day-frame img{
       width: 100%;
@@ -3458,6 +3464,227 @@ box-shadow:
       .card-day-visual{ justify-self: center; }
       .card-day-caption{ align-items: center; }
       .card-day-section{ padding: 64px 0; }
+    }
+
+  
+
+    /* =====================================================================
+       MOBILE FIX PASS — spreads, hero gap, no clipping, feedback
+       ===================================================================== */
+    @media (max-width: 760px) {
+      .hero {
+        min-height: 0 !important;
+        padding: 96px 0 36px !important;
+        overflow: visible;
+      }
+      .hero-grid {
+        gap: 20px !important;
+      }
+      .hero-art {
+        min-height: 220px;
+        margin-top: 8px;
+      }
+      .deck-section {
+        padding: 36px 0 48px !important;
+      }
+      .deck-curtain {
+        /* avoid full-screen dark residual on mobile */
+        background: transparent;
+      }
+      .deck-head .section-title {
+        margin-bottom: 8px;
+      }
+      .deck-head-shell {
+        margin-bottom: 12px;
+      }
+      .canvas-scroll {
+        min-height: 280px;
+        max-height: 58vh;
+      }
+
+      /* Spreads: never clip; reading always under cards */
+      .spread-modal {
+        max-height: 94vh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        padding: 12px 10px 24px !important;
+        width: 100% !important;
+      }
+      .spread-composition,
+      .spread-composition[data-mode="paid-reading"],
+      .spread-composition[data-mode="paid-reading"][data-count="1"],
+      .spread-composition[data-mode="paid-reading"][data-count="2"],
+      .spread-composition[data-mode="paid-reading"][data-count="3"],
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open,
+      .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        gap: 16px !important;
+        overflow: visible !important;
+        transform: none !important;
+        grid-template-columns: none !important;
+        grid-template-rows: none !important;
+      }
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: flex-end !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        overflow: visible !important;
+        grid-template-columns: none !important;
+        grid-auto-columns: unset !important;
+        grid-auto-flow: unset !important;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+        gap: 6px !important;
+      }
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot,
+      .spread-composition[data-mode="paid-reading"] .spread-slot {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: auto !important;
+        flex: 0 1 auto !important;
+        display: flex !important;
+        justify-content: center !important;
+      }
+      .spread-composition[data-mode="paid-reading"] .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="2"] .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box,
+      .spread-composition .slot-3d-box {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: min(42vw, 150px) !important;
+        max-width: 150px !important;
+        margin: 0 !important;
+        transform: none !important;
+        overflow: visible !important;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+        width: min(58vw, 200px) !important;
+        max-width: 200px !important;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box {
+        width: min(30vw, 112px) !important;
+        max-width: 112px !important;
+      }
+      /* Reading panel — full width under cards */
+      .spread-composition[data-mode="paid-reading"] .paid-spread-reading,
+      .spread-composition[data-mode="paid-reading"] .pushup-card,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card,
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading,
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        z-index: 2 !important;
+      }
+      .spread-composition[data-mode="paid-reading"] .reading-toggle,
+      .spread-composition[data-mode="paid-reading"] .paid-spread-toggle {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        margin: 8px auto 0 !important;
+        align-self: center !important;
+      }
+      .spread-slot.is-reading-open .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+        left: auto !important;
+        transform: none !important;
+      }
+
+      /* Modal 3D canvas: don't leave black corner */
+      .spread-modal-canvas {
+        background: transparent !important;
+      }
+    }
+
+    /* Feedback strip + form */
+    .feedback-fab {
+      position: fixed;
+      right: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 900;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(168, 137, 83, 0.45);
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 28px rgba(40, 39, 37, 0.14);
+      cursor: pointer;
+    }
+    .feedback-fab:hover { border-color: var(--gold); }
+    .feedback-form-card {
+      width: min(440px, 100%);
+      background: var(--paper);
+      border-radius: var(--radius-modal);
+      border: 1px solid var(--line);
+      padding: 22px 20px 18px;
+      box-shadow: 0 28px 64px rgba(40,39,37,.22);
+    }
+    .feedback-form-card h3 {
+      margin: 0 0 8px;
+      font: 600 24px/1.15 var(--serif);
+    }
+    .feedback-form-card p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .feedback-form-card label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 12px 0 6px;
+    }
+    .feedback-form-card input,
+    .feedback-form-card textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      padding: 12px 14px;
+      color: var(--ink);
+      font: inherit;
+    }
+    .feedback-form-card textarea { min-height: 96px; resize: vertical; }
+    .feedback-form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .feedback-form-actions .button { flex: 1; justify-content: center; }
+    .feedback-thanks {
+      font: 500 16px/1.45 var(--serif);
+      color: var(--ink);
+      margin: 8px 0 0;
     }
 
   </style>
@@ -3569,29 +3796,6 @@ box-shadow:
       </div>
     </section>
 
-    <!-- CARD OF THE DAY -->
-    <section class="card-day-section" id="card-of-day">
-      <div class="wrap card-day">
-        <div class="card-day-copy">
-          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
-          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
-          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
-          <div class="card-day-date" id="cardDayDate"></div>
-          <p class="card-day-note" id="cardDayNote" hidden></p>
-          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
-        </div>
-        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
-          <div class="card-day-frame">
-            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
-          </div>
-          <div class="card-day-caption">
-            <strong id="cardDayName"></strong>
-            <span id="cardDaySub"></span>
-          </div>
-        </button>
-      </div>
-    </section>
-
     <!-- GALLERY -->
     <section class="gallery-section" id="gallery">
       <div class="wrap">
@@ -3679,6 +3883,30 @@ box-shadow:
     </section>
 
     <!-- EDITIONS -->
+    <!-- CARD OF THE DAY -->
+    <section class="card-day-section reveal-on-scroll" id="card-of-day">
+      <div class="wrap card-day">
+        <div class="card-day-copy">
+          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
+          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
+          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
+          <div class="card-day-date" id="cardDayDate"></div>
+          <p class="card-day-note" id="cardDayNote" hidden></p>
+          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
+        </div>
+        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
+          <div class="card-day-frame">
+            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+          </div>
+          <div class="card-day-caption">
+            <strong id="cardDayName"></strong>
+            <span id="cardDaySub"></span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+
     <section class="editions" id="editions">
       <div class="wrap">
         <div class="eyebrow" data-i18n="editionsEyebrow">Издания и поддержка</div>
@@ -3884,6 +4112,7 @@ box-shadow:
       <div class="dialog-actions spread-modal-actions" id="spreadModalActions" hidden>
         <button class="button secondary" id="spreadShareBtn" type="button" data-i18n="shareSpread">Поделиться раскладом</button>
   <button class="button" id="spreadOrderReadingBtn" type="button" data-reading-open data-i18n="orderReading">Индивидуальный разбор</button>
+  <button class="button secondary" id="spreadFeedbackBtn" type="button" data-i18n="feedbackFab">Отзыв</button>
   <button class="button secondary" id="spreadOrderDeckBtn" type="button" data-i18n="getDeck">Приобрести колоду</button>
   <button class="button secondary" id="spreadCloseBtn" type="button" data-i18n="closeBtn">Закрыть</button>
 </div>
@@ -3983,6 +4212,29 @@ box-shadow:
       <button class="button reading-continue" id="readingContinue" type="button" disabled data-i18n="readingContinue">Продолжить</button>
     </div>
   </div>
+
+  <button type="button" class="feedback-fab" id="feedbackFab" data-i18n="feedbackFab">Отзыв</button>
+  <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <div class="feedback-form-card">
+      <button class="modal-close-btn" id="feedbackClose" type="button" aria-label="Close">×</button>
+      <h3 id="feedbackTitle" data-i18n="feedbackTitle">Оставить отзыв</h3>
+      <p data-i18n="feedbackLead">Короткая фраза о колоде или раскладе — она может появиться в ленте «Сейчас пишут».</p>
+      <form id="feedbackForm">
+        <label for="feedbackText" data-i18n="feedbackTextLabel">Ваш отзыв</label>
+        <textarea id="feedbackText" name="text" required maxlength="280" data-i18n-placeholder="feedbackPlaceholder" placeholder="Одно-два предложения…"></textarea>
+        <label for="feedbackName" data-i18n="feedbackNameLabel">Имя</label>
+        <input id="feedbackName" name="name" maxlength="40" data-i18n-placeholder="feedbackNamePh" placeholder="Как к вам обращаться">
+        <label for="feedbackPlace" data-i18n="feedbackPlaceLabel">Город (необязательно)</label>
+        <input id="feedbackPlace" name="place" maxlength="40" placeholder="">
+        <div class="feedback-form-actions">
+          <button class="button" type="submit" data-i18n="feedbackSend">Отправить</button>
+          <button class="button secondary" type="button" id="feedbackCancel" data-i18n="feedbackCancel">Закрыть</button>
+        </div>
+      </form>
+      <p class="feedback-thanks" id="feedbackThanks" hidden data-i18n="feedbackThanks">Спасибо — отзыв сохранён на этом устройстве и добавлен в ленту.</p>
+    </div>
+  </div>
+
   <!-- AUTHOR PREVIEW FLOATING DOCK (?preview=all) -->
   <div class="preview-dock" id="previewDock" aria-label="Режим проверки автора">
     <span class="preview-dock-label" data-i18n="previewBadge">Preview Mode</span>
@@ -4072,6 +4324,18 @@ box-shadow:
         dirOpenCard: 'Open in 3D →',
         aboutVideoLabel: 'Animated Deck Showcase · The Arcana Code',
         socialProofLive: 'Live notes',
+        feedbackFab: 'Feedback',
+        feedbackTitle: 'Leave a note',
+        feedbackLead: 'A short line about the deck or a spread — it may appear in the live notes strip.',
+        feedbackTextLabel: 'Your note',
+        feedbackPlaceholder: 'One or two sentences…',
+        feedbackNameLabel: 'Name',
+        feedbackNamePh: 'How should we credit you',
+        feedbackPlaceLabel: 'City (optional)',
+        feedbackSend: 'Send',
+        feedbackCancel: 'Close',
+        feedbackThanks: 'Thank you — saved on this device and added to the live strip.',
+
         cardDayOpen: 'Open the card',
         cardDayIntro: 'A shared daily card for everyone who visits. It changes with the calendar date — come back tomorrow for a new message.',
         cardDayTitle: 'One Arcana for today',
@@ -4260,6 +4524,18 @@ readingContinue: 'Continue',
         dirOpenCard: 'Открыть в 3D →',
         aboutVideoLabel: 'Анимированный показ колоды · «Код Арканов»',
         socialProofLive: 'Сейчас пишут',
+        feedbackFab: 'Отзыв',
+        feedbackTitle: 'Оставить отзыв',
+        feedbackLead: 'Короткая фраза о колоде или раскладе — она может появиться в ленте «Сейчас пишут».',
+        feedbackTextLabel: 'Ваш отзыв',
+        feedbackPlaceholder: 'Одно-два предложения…',
+        feedbackNameLabel: 'Имя',
+        feedbackNamePh: 'Как к вам обращаться',
+        feedbackPlaceLabel: 'Город (необязательно)',
+        feedbackSend: 'Отправить',
+        feedbackCancel: 'Закрыть',
+        feedbackThanks: 'Спасибо — отзыв сохранён на этом устройстве и добавлен в ленту.',
+
         cardDayOpen: 'Открыть карту',
         cardDayIntro: 'Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.',
         cardDayTitle: 'Один Аркан на сегодня',
@@ -4802,7 +5078,7 @@ if (deckBoostyOption) {
       const queue = rest.slice(10);
       if (companion) queue.push(companion);
       let idx = 0;
-      const BATCH = 10;
+      const BATCH = window.innerWidth < 760 ? 4 : 10;
       const pump = () => {
         const end = Math.min(queue.length, idx + BATCH);
         for (; idx < end; idx++) preloadDecodedImage(queue[idx]);
@@ -5994,6 +6270,7 @@ if (deckBoostyOption) {
       setupAboutShowcase();
       setupSocialProof();
       setupCardOfDay();
+      setupFeedback();
       syncModeButtons();
       updateDeckState();
     }
@@ -6132,20 +6409,20 @@ if (deckBoostyOption) {
 
     const SOCIAL_PROOF = {
       ru: [
-        { text: 'Вытянула Звезду — и весь день как будто выровнялся. Колода очень «про меня».', name: 'Марина', place: 'Москва' },
-        { text: '3D-стол затягивает. Смотрела рубашки минут десять, потом всё-таки выбрала карту.', name: 'Алекс', place: 'СПб' },
-        { text: 'Заказывала разбор на переходный период. Ответ пришёл глубокий, без воды.', name: 'Елена', place: 'Тбилиси' },
-        { text: 'Мейн-кун и такса на картах — любовь. Хочу печатную колоду.', name: 'Юля', place: 'Казань' },
-        { text: 'Бесплатный расклад на день стал утренним ритуалом. Коротко и точно.', name: 'Игорь', place: 'Новосибирск' },
-        { text: 'The Arcana Code feels like a conversation, not a lecture. Beautiful work.', name: 'Anna', place: 'Berlin' }
+        { text: 'Сначала просто крутила колоду в 3D — уже это как медитация. Потом вытянула Иерофанта и наконец поняла, о чём был спор на работе.', name: 'Марина', place: 'Москва' },
+        { text: 'Карта дня совпала с тем, что не решалась сказать вслух. Редко когда таро «попадает» без натяжки.', name: 'Даша', place: 'СПб' },
+        { text: 'Заказывала разбор на переезд. Текст без эзотерической каши — как умный разговор, только глубже.', name: 'Елена', place: 'Тбилиси' },
+        { text: 'Мейн-кун и такса на арканах — отдельная любовь. Хочу печатную колоду на стол, не только экран.', name: 'Юля', place: 'Казань' },
+        { text: 'Бесплатный расклад на одну карту стал утренним ритуалом вместо ленты новостей. Коротко и по делу.', name: 'Игорь', place: 'Новосибирск' },
+        { text: 'Не ждала, что ИИ-архетипы будут такими тёплыми. «Код Арканов» скорее про человека, чем про нейросеть.', name: 'Кира', place: 'Ереван' }
       ],
       en: [
-        { text: 'Pulled the Star this morning — the whole day settled. This deck feels personal.', name: 'Marina', place: 'Moscow' },
-        { text: 'The 3D table is addictive. I spent ten minutes with the backs before choosing.', name: 'Alex', place: 'Lisbon' },
-        { text: 'Ordered a reading for a transition. Deep, clear, no filler.', name: 'Elena', place: 'Tbilisi' },
-        { text: 'The maine coon and dachshund on the cards — pure love. Want the print deck.', name: 'Jules', place: 'London' },
-        { text: 'Daily free draw became a morning ritual. Short and exact.', name: 'Ian', place: 'Toronto' },
-        { text: 'The Arcana Code feels like a conversation, not a lecture. Beautiful work.', name: 'Anna', place: 'Berlin' }
+        { text: 'I spun the 3D deck for ages before drawing a card. The Hierophant named a work conflict I had been dodging.', name: 'Marina', place: 'Amsterdam' },
+        { text: 'Card of the Day said out loud what I would not. Rare when a deck hits without forcing it.', name: 'Dana', place: 'Lisbon' },
+        { text: 'Booked a reading before a move. No mystical mush — more like a sharp, kind conversation.', name: 'Elena', place: 'Tbilisi' },
+        { text: 'The maine coon and the dachshund on the arcana — pure love. I want the print deck on my table.', name: 'Jules', place: 'London' },
+        { text: 'The free one-card draw replaced my morning scroll. Short, clear, enough.', name: 'Ian', place: 'Toronto' },
+        { text: 'I did not expect AI archetypes to feel this warm. The Arcana Code is about people more than models.', name: 'Kira', place: 'Berlin' }
       ]
     };
 
@@ -6230,9 +6507,95 @@ if (deckBoostyOption) {
         }
       }
 
-      const open = () => openSpreadModal([card], { mode: 'browse', origin: visual, autoFlip: true });
+      const open = () => openSpreadModal([card], { mode: 'spread', origin: visual, autoFlip: true });
       openBtn?.addEventListener('click', open);
       visual?.addEventListener('click', open);
+    }
+
+
+    const FEEDBACK_KEY = 'arcana-feedback-v1';
+    // Formspree free plan: https://formspree.io — create form, paste endpoint below
+    // Example: 'https://formspree.io/f/xxxxxxxx'
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+
+    function loadFeedbackEntries() {
+      try {
+        const raw = localStorage.getItem(FEEDBACK_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch { return []; }
+    }
+
+    function saveFeedbackEntry(entry) {
+      const list = loadFeedbackEntries();
+      list.unshift(entry);
+      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list.slice(0, 40)));
+    }
+
+    function openFeedbackModal() {
+      const m = $('#feedbackModal');
+      if (!m) return;
+      $('#feedbackThanks')?.setAttribute('hidden', '');
+      $('#feedbackForm')?.removeAttribute('hidden');
+      m.classList.add('open');
+    }
+
+    function closeFeedbackModal() {
+      $('#feedbackModal')?.classList.remove('open');
+    }
+
+    function setupFeedback() {
+      $('#feedbackFab')?.addEventListener('click', openFeedbackModal);
+      $('#spreadFeedbackBtn')?.addEventListener('click', openFeedbackModal);
+      $('#feedbackClose')?.addEventListener('click', closeFeedbackModal);
+      $('#feedbackCancel')?.addEventListener('click', closeFeedbackModal);
+      $('#feedbackModal')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeFeedbackModal();
+      });
+      $('#feedbackForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = ($('#feedbackText')?.value || '').trim();
+        const name = ($('#feedbackName')?.value || '').trim() || (lang === 'en' ? 'Guest' : 'Гость');
+        const place = ($('#feedbackPlace')?.value || '').trim();
+        if (text.length < 3) return;
+        const entry = {
+          text,
+          name,
+          place,
+          lang,
+          ts: Date.now()
+        };
+        saveFeedbackEntry(entry);
+        if (!window.SOCIAL_PROOF_USER) window.SOCIAL_PROOF_USER = { ru: [], en: [] };
+        const bucket = entry.lang === 'en' ? 'en' : 'ru';
+        window.SOCIAL_PROOF_USER[bucket].unshift({ text: entry.text, name: entry.name, place: entry.place });
+        if (typeof window.__refreshSocialProof === 'function') window.__refreshSocialProof();
+
+        const finish = () => {
+          $('#feedbackForm')?.setAttribute('hidden', '');
+          $('#feedbackThanks')?.removeAttribute('hidden');
+          try { e.target.reset(); } catch {}
+        };
+
+        // Send to Formspree (free tier) so you receive email; local strip still updates
+        if (FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
+          fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              text: entry.text,
+              name: entry.name,
+              place: entry.place || '',
+              lang: entry.lang,
+              source: 'arcanacode.art',
+              _subject: 'Отзыв — Код Арканов'
+            })
+          }).catch(() => {}).finally(finish);
+        } else {
+          finish();
+        }
+      });
     }
 
     function setupSocialProof() {
@@ -6243,7 +6606,21 @@ if (deckBoostyOption) {
       const placeEl = item.querySelector('.social-proof-place');
       let idx = 0;
       let timer = 0;
-      const list = () => SOCIAL_PROOF[lang] || SOCIAL_PROOF.ru;
+      const list = () => {
+        const base = SOCIAL_PROOF[lang] || SOCIAL_PROOF.ru || [];
+        const user = (window.SOCIAL_PROOF_USER && (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru)) || [];
+        // also hydrate from localStorage once
+        if (!window.__feedbackHydrated) {
+          window.__feedbackHydrated = true;
+          window.SOCIAL_PROOF_USER = window.SOCIAL_PROOF_USER || { ru: [], en: [] };
+          loadFeedbackEntries().forEach((e) => {
+            const b = e.lang === 'en' ? 'en' : 'ru';
+            window.SOCIAL_PROOF_USER[b].push({ text: e.text, name: e.name, place: e.place || '' });
+          });
+        }
+        const live = (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru || []);
+        return [...live, ...base];
+      };
       const show = (i) => {
         const entries = list();
         if (!entries.length) return;
