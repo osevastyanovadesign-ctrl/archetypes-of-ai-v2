@@ -3868,6 +3868,92 @@ box-shadow:
       }
     }
 
+
+    /* Card of day layout + reviews column */
+    .card-day-section{
+      padding: 56px 0 48px !important;
+    }
+    .card-day-head{
+      margin: 0 0 20px !important; /* closer to card */
+      max-width: 640px;
+    }
+    .card-day-title{ margin-top: 8px !important; margin-bottom: 10px !important; }
+    .card-day-head .section-intro{ margin: 0 0 10px !important; }
+    .card-day-date{ margin: 0 0 6px !important; }
+
+    .card-day-layout{
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
+      gap: 28px 36px;
+      align-items: start;
+    }
+    .card-day-stage{ max-width: none; margin: 0; }
+
+    /* Soft ground shadow under the 3D card (like modal presence) */
+    .card-day-card{
+      filter: drop-shadow(0 18px 28px rgba(40, 32, 22, 0.28))
+              drop-shadow(0 6px 10px rgba(40, 32, 22, 0.14));
+    }
+
+    /* Compact reviews field on the right */
+    .card-day-reviews{
+      padding: 12px 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 252, 247, 0.55);
+      border: 1px solid rgba(168, 137, 83, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 420px;
+    }
+    .card-day-reviews .social-proof-label{
+      font-size: 9px;
+      letter-spacing: .14em;
+    }
+    .card-day-reviews .social-proof-track{
+      max-height: 280px !important;
+      overflow: hidden;
+      flex: 1 1 auto;
+    }
+    .card-day-reviews .social-proof-item{
+      padding: 10px 11px 8px !important;
+      border-radius: 10px !important;
+      background: #fffcf7 !important;
+      box-shadow: 0 2px 8px rgba(58,49,37,.04) !important;
+    }
+    .card-day-reviews .social-proof-text{
+      margin: 0 0 6px !important;
+      font-size: 13px !important;
+      line-height: 1.4 !important;
+    }
+    .card-day-reviews .social-proof-meta{
+      font-size: 10px !important;
+    }
+    .card-day-reviews .social-proof-marquee{ gap: 8px !important; }
+    .card-day-review-btn{
+      align-self: stretch;
+      min-height: 38px !important;
+      font-size: 9px !important;
+      padding: 0 12px !important;
+    }
+
+    @media (max-width: 900px){
+      .card-day-layout{
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .card-day-reviews{
+        max-width: 420px;
+        margin-inline: auto;
+        max-height: none;
+      }
+      .card-day-reviews .social-proof-track{ max-height: 140px !important; }
+    }
+    @media (max-width: 760px){
+      .card-day-section{ padding: 40px 0 36px !important; }
+      .card-day-head{ margin-bottom: 16px !important; }
+    }
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -4012,53 +4098,46 @@ box-shadow:
       </div>
     </section>
 
-    <!-- CARD OF THE DAY — on-page, no modal -->
+    <!-- CARD OF THE DAY — on-page 3D + compact reviews beside -->
     <section class="card-day-section reveal-on-scroll" id="card-of-day">
-      <div class="wrap">
+      <div class="wrap card-day-wrap">
         <div class="card-day-head">
           <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
           <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Одна карта на сегодня</h2>
           <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
           <div class="card-day-date" id="cardDayDate"></div>
           <p class="card-day-note" id="cardDayNote" hidden></p>
-          <div class="card-day-actions">
-            <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
-          </div>
         </div>
 
-        <div class="card-day-stage" id="cardDayStage">
-          <div class="card-day-slot" id="cardDaySlot">
-            <div class="card-day-card" id="cardDayCard" role="button" tabindex="0" aria-label="Карта дня">
-              <canvas id="cardDayCanvas" class="card-day-canvas" aria-hidden="true"></canvas>
-              <img id="cardDayImg" class="card-day-fallback" alt="" width="300" height="533" decoding="async">
+        <div class="card-day-layout">
+          <div class="card-day-stage" id="cardDayStage">
+            <div class="card-day-slot" id="cardDaySlot">
+              <div class="card-day-card" id="cardDayCard" role="button" tabindex="0" aria-label="Карта дня">
+                <canvas id="cardDayCanvas" class="card-day-canvas" aria-hidden="true"></canvas>
+                <img id="cardDayImg" class="card-day-fallback" alt="" width="300" height="533" decoding="async">
+              </div>
+              <div class="card-day-caption">
+                <strong id="cardDayName"></strong>
+                <span id="cardDaySub"></span>
+              </div>
+              <button class="card-day-toggle" type="button" id="cardDayToggle" aria-expanded="false">
+                <span>Открыть толкование</span>
+                <span class="card-day-toggle-arrow" aria-hidden="true">↓</span>
+              </button>
+              <article class="card-day-reading" id="cardDayReading" hidden></article>
             </div>
-            <div class="card-day-caption">
-              <strong id="cardDayName"></strong>
-              <span id="cardDaySub"></span>
-            </div>
-            <button class="card-day-toggle" type="button" id="cardDayToggle" aria-expanded="false">
-              <span>Открыть толкование</span>
-              <span class="card-day-toggle-arrow" aria-hidden="true">↓</span>
-            </button>
-            <article class="card-day-reading" id="cardDayReading" hidden>
-              <!-- filled by JS -->
-            </article>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="social-proof" id="voices" aria-label="Отзывы">
-      <div class="wrap social-proof-inner">
-        <div class="social-proof-label">
-          <span class="social-proof-dot" aria-hidden="true"></span>
-          <span data-i18n="socialProofLive">Отзывы</span>
-        </div>
-        <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
-          <div class="social-proof-marquee" id="socialProofMarquee"></div>
-        </div>
-        <div class="social-proof-actions">
-          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
+          <aside class="card-day-reviews" id="voices" aria-label="Отзывы">
+            <div class="social-proof-label">
+              <span class="social-proof-dot" aria-hidden="true"></span>
+              <span data-i18n="socialProofLive">Отзывы</span>
+            </div>
+            <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
+              <div class="social-proof-marquee" id="socialProofMarquee"></div>
+            </div>
+            <button class="button secondary card-day-review-btn" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
+          </aside>
         </div>
       </div>
     </section>
@@ -6784,6 +6863,8 @@ if (deckBoostyOption) {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
         renderer.setClearColor(0x000000, 0);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         scene = new THREE.Scene();
         camera = new THREE.PerspectiveCamera(28, 9/16, 0.1, 50);
         camera.position.set(0, 0, 5.1);
@@ -6791,6 +6872,14 @@ if (deckBoostyOption) {
         scene.add(new THREE.HemisphereLight(0xfff7e9, 0x776b5a, 1.45));
         const key = new THREE.DirectionalLight(0xfff3de, 2.1);
         key.position.set(-2.5, 4, 6);
+        key.castShadow = true;
+        key.shadow.mapSize.set(1024, 1024);
+        key.shadow.radius = 3;
+        key.shadow.camera.left = -3;
+        key.shadow.camera.right = 3;
+        key.shadow.camera.top = 4;
+        key.shadow.camera.bottom = -4;
+        key.shadow.camera.updateProjectionMatrix();
         scene.add(key);
         const fill = new THREE.DirectionalLight(0xdac6a2, 0.9);
         fill.position.set(3, -1, 4);
@@ -6831,7 +6920,12 @@ if (deckBoostyOption) {
           front.position.z = CARD.depth / 2 + 0.014;
           back.position.z = -CARD.depth / 2 - 0.014;
           back.rotation.y = Math.PI;
-          [body, frontBase, backBase, front, back].forEach((m) => cardGroup.add(m));
+          [body, frontBase, backBase, front, back].forEach((m) => {
+            m.castShadow = true;
+            m.receiveShadow = true;
+            cardGroup.add(m);
+          });
+          shadowPlane.receiveShadow = true;
           root.add(cardGroup);
           scene.add(root);
           cardGroup.rotation.y = 0; // face up
