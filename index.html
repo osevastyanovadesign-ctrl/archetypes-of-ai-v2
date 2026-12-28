@@ -7554,110 +7554,281 @@ if (deckBoostyOption) {
       return { card: cards[idx], note: null, key };
     }
 
-    function setupCardOfDay() {
-      const data = getCardOfDay();
-      if (!data?.card) return;
-      const { card, note, key } = data;
+    
+function setupCardOfDay() {
+  const data = getCardOfDay();
+  if (!data?.card) return;
 
-      const img = $('#cardDayImg');
-      const nameEl = $('#cardDayName');
-      const subEl = $('#cardDaySub');
-      const dateEl = $('#cardDayDate');
-      const noteEl = $('#cardDayNote');
-      const slot = $('#cardDaySlot');
-      const toggle = $('#cardDayToggle');
-      const reading = $('#cardDayReading');
-      const cardEl = $('#cardDayCard');
-      const canvas = $('#cardDayCanvas');
+  const { card, note, key } = data;
 
-      if (img) {
-        img.src = card.image;
-        img.alt = nameOf(card);
-        attachDecodedImage(img, card.image);
-      }
-      if (nameEl) nameEl.textContent = nameOf(card);
-      if (subEl) subEl.textContent = subtitleOf(card);
-      if (dateEl) {
-  try {
-    dateEl.textContent = new Date(`${key}T12:00:00Z`).toLocaleDateString(
-      lang === 'en' ? 'en-GB' : 'ru-RU',
-      {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        timeZone: 'UTC'
-      }
+  const img = $('#cardDayImg');
+  const nameEl = $('#cardDayName');
+  const subEl = $('#cardDaySub');
+  const dateEl = $('#cardDayDate');
+  const noteEl = $('#cardDayNote');
+  const slot = $('#cardDaySlot');
+  const toggle = $('#cardDayToggle');
+  const reading = $('#cardDayReading');
+  const cardEl = $('#cardDayCard');
+  const canvas = $('#cardDayCanvas');
+
+  if (img) {
+    img.src = card.image;
+    img.alt = nameOf(card);
+    attachDecodedImage(img, card.image);
+  }
+
+  if (nameEl) nameEl.textContent = nameOf(card);
+  if (subEl) subEl.textContent = subtitleOf(card);
+
+  if (dateEl) {
+    try {
+      dateEl.textContent = new Date(`${key}T12:00:00Z`).toLocaleDateString(
+        lang === 'en' ? 'en-GB' : 'ru-RU',
+        {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          timeZone: 'UTC'
+        }
+      );
+    } catch {
+      dateEl.textContent = key;
+    }
+  }
+
+  if (noteEl) {
+    noteEl.textContent = note || '';
+    noteEl.hidden = !note;
+  }
+
+  // Авторское толкование остаётся резервным вариантом,
+  // если генерация AI временно недоступна.
+  const requestKey = `${key}:${lang}:${card.id}`;
+
+  if (reading && reading.dataset.dailyAiReady !== requestKey) {
+    const parts = [];
+
+    parts.push(
+      `<div class="pushup-meta">${escapeHtml(subtitleOf(card))}</div>`
     );
-  } catch {
-    dateEl.textContent = key;
+
+    parts.push(
+      `<h3 class="pushup-title">${escapeHtml(nameOf(card))}</h3>`
+    );
+
+    if (voiceOf(card)) {
+      parts.push(`
+        <div class="pushup-question">
+          <div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div>
+          <p>${escapeHtml(voiceOf(card))}</p>
+        </div>
+      `);
+    }
+
+    if (manifestoOf(card)) {
+      parts.push(`
+        <div class="pushup-question">
+          <div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div>
+          <p>${escapeHtml(manifestoOf(card))}</p>
+        </div>
+      `);
+    }
+
+    if (meaningOf(card)) {
+      parts.push(`
+        <div class="pushup-question">
+          <div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div>
+          <p>${escapeHtml(meaningOf(card))}</p>
+        </div>
+      `);
+    }
+
+    if (questionOf(card)) {
+      parts.push(`
+        <div class="pushup-question">
+          <div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div>
+          <p>${escapeHtml(questionOf(card))}</p>
+        </div>
+      `);
+    }
+
+    if (!manifestoOf(card) && !meaningOf(card) && descOf(card)) {
+      parts.push(`<p class="pushup-text">${escapeHtml(descOf(card))}</p>`);
+    }
+
+    reading.innerHTML = parts.join('');
+
+    // Не отправляем повторный запрос при повторном вызове функции.
+    if (reading.dataset.dailyRequestKey !== requestKey) {
+      reading.dataset.dailyRequestKey = requestKey;
+
+      const dailyCardPayload = {
+        id: card.id,
+        arcana: card.arcana,
+        name: nameOf(card),
+        question: questionOf(card)
+      };
+
+      if (card.arcana === 'major') {
+        dailyCardPayload.manifesto = manifestoOf(card);
+        dailyCardPayload.meaning = meaningOf(card);
+      } else {
+        dailyCardPayload.description = descOf(card);
+        dailyCardPayload.suit = card.suit;
+        dailyCardPayload.rank = card.rank;
+        dailyCardPayload.isCourt = Boolean(card.isCourt);
+        dailyCardPayload.element = val(card.element);
+        dailyCardPayload.direction = val(card.direction);
+        dailyCardPayload.season = val(card.season);
+      }
+
+      if (voiceOf(card)) {
+        dailyCardPayload.voice = voiceOf(card);
+      }
+
+      // Генерация общего толкования для выбранной карты дня.
+      void (async () => {
+        try {
+          const response = await fetch(
+            `${PAYMENT_WORKER_URL}/generate-daily-reading`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                language: lang,
+                card: dailyCardPayload
+              })
+            }
+          );
+
+          const result = await response.json().catch(() => ({}));
+
+          if (
+            !response.ok ||
+            !result.ok ||
+            typeof result.reading !== 'string' ||
+            !result.reading.trim()
+          ) {
+            throw new Error(
+              result.error || 'Daily reading generation failed'
+            );
+          }
+
+          // Защита от устаревшего ответа при смене языка или даты.
+          if (reading.dataset.dailyRequestKey !== requestKey) return;
+
+          const toggleInside = toggle?.parentElement === reading;
+
+          if (toggleInside) {
+            toggle.remove();
+          }
+
+          const generatedText = document.createElement('div');
+          generatedText.className = 'pushup-text card-day-ai-text';
+          generatedText.textContent = result.reading.trim();
+
+          reading.replaceChildren(generatedText);
+
+          if (toggleInside && toggle) {
+            reading.appendChild(toggle);
+          }
+
+          reading.dataset.dailyAiReady = requestKey;
+
+        } catch (error) {
+          console.warn(
+            'Card of the Day AI interpretation unavailable:',
+            error
+          );
+
+          // При ошибке остаётся авторский текст карты.
+        }
+      })();
+    }
+  }
+
+  const setOpen = (open) => {
+    slot?.classList.toggle('is-open', open);
+
+    if (reading) {
+      if (open) {
+        reading.removeAttribute('hidden');
+      } else {
+        reading.setAttribute('hidden', '');
+      }
+    }
+
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(open));
+
+      const label = toggle.querySelector(
+        'span:not(.card-day-toggle-arrow)'
+      );
+
+      if (label) {
+        label.textContent = open
+          ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+          : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+      }
+
+      const arrow = toggle.querySelector('.card-day-toggle-arrow');
+
+      if (arrow) {
+        arrow.textContent = open ? '↑' : '↓';
+      }
+
+      if (open && reading) {
+        reading.appendChild(toggle);
+      } else if (
+        !open &&
+        reading &&
+        toggle.parentElement === reading
+      ) {
+        reading.before(toggle);
+      }
+    }
+  };
+
+  if (toggle && !toggle.dataset.bound) {
+    toggle.dataset.bound = '1';
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+
+  // Сохраняем существующую 3D-анимацию карты.
+  initCardDayLocal3D(card, cardEl, canvas);
+
+  if (cardEl && !cardEl.dataset.clickBound) {
+    cardEl.dataset.clickBound = '1';
+
+    let dragMoved = false;
+
+    cardEl.addEventListener('pointerdown', () => {
+      dragMoved = false;
+    });
+
+    cardEl.addEventListener('pointermove', (ev) => {
+      if (ev.buttons) dragMoved = true;
+    });
+
+    cardEl.addEventListener('click', () => {
+      if (dragMoved) return;
+    });
+  }
+
+  if (toggle) {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    setOpen(open);
   }
 }
 
-      if (reading) {
-        const parts = [];
-        parts.push(`<div class="pushup-meta">${escapeHtml(subtitleOf(card))}</div>`);
-        parts.push(`<h3 class="pushup-title">${escapeHtml(nameOf(card))}</h3>`);
-        if (voiceOf(card)) parts.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div><p>${escapeHtml(voiceOf(card))}</p></div>`);
-        if (manifestoOf(card)) parts.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div><p>${escapeHtml(manifestoOf(card))}</p></div>`);
-        if (meaningOf(card)) parts.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div><p>${escapeHtml(meaningOf(card))}</p></div>`);
-        if (questionOf(card)) parts.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div><p>${escapeHtml(questionOf(card))}</p></div>`);
-        if (!manifestoOf(card) && !meaningOf(card) && descOf(card)) parts.push(`<p class="pushup-text">${escapeHtml(descOf(card))}</p>`);
-        reading.innerHTML = parts.join('');
-      }
-
-      const setOpen = (open) => {
-        slot?.classList.toggle('is-open', open);
-        if (reading) {
-          if (open) reading.removeAttribute('hidden');
-          else reading.setAttribute('hidden', '');
-        }
-        if (toggle) {
-          toggle.setAttribute('aria-expanded', String(open));
-          const label = toggle.querySelector('span:not(.card-day-toggle-arrow)');
-          if (label) {
-            label.textContent = open
-              ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
-              : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
-          }
-          const arrow = toggle.querySelector('.card-day-toggle-arrow');
-          if (arrow) arrow.textContent = open ? '↑' : '↓';
-          if (open && reading) reading.appendChild(toggle);
-          else if (!open && reading && toggle.parentElement === reading) reading.before(toggle);
-        }
-      };
-
-      if (toggle && !toggle.dataset.bound) {
-        toggle.dataset.bound = '1';
-        toggle.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-        });
-      }
-
-      // Local WebGL 3D — same mesh language as modal, but canvas is ONLY inside the card box
-      initCardDayLocal3D(card, cardEl, canvas);
-
-      // Single click on empty area still toggles reading (not during drag)
-      if (cardEl && !cardEl.dataset.clickBound) {
-        cardEl.dataset.clickBound = '1';
-        let dragMoved = false;
-        cardEl.addEventListener('pointerdown', () => { dragMoved = false; });
-        cardEl.addEventListener('pointermove', (ev) => {
-          if (ev.buttons) dragMoved = true;
-        });
-        cardEl.addEventListener('click', () => {
-          if (dragMoved) return;
-          // optional: don't auto-open on every click — only toggle if user expects it
-          // Keep toggle button as primary; click on card flips via 3D dblclick instead
-        });
-      }
-
-      if (toggle) {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        setOpen(open);
-      }
-    }
 
     let cardDayLocal = null; // { renderer, scene, camera, cardGroup, raf, targetX, targetY }
 
