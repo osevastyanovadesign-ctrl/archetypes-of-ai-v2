@@ -4531,7 +4531,77 @@ box-shadow:
     padding: 24px 20px !important;
   }
 }
+/* HERO — больше воздуха между описанием и кнопками */
+.hero-copy > .actions {
+  margin-top: 48px !important;
+  gap: 28px !important;
+}
 
+/* CARD OF THE DAY — положение кнопки */
+.card-day-toggle {
+  align-self: center !important;
+  margin-top: 24px !important;
+  transform: none !important;
+  font-size: 10px !important;
+}
+
+.card-day-reading .card-day-toggle {
+  margin: 18px 0 0 !important;
+  transform: none !important;
+}
+
+/* CARD OF THE DAY — более компактная типографика */
+.card-day-reading .pushup-title {
+  font-size: clamp(22px, 2.2vw, 26px) !important;
+  line-height: 1.15 !important;
+  margin-bottom: 12px !important;
+}
+
+.card-day-reading .pushup-text,
+.card-day-reading .pushup-question p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.card-day-reading .pushup-meta,
+.card-day-reading .pushup-question-label {
+  font-size: 9px !important;
+}
+
+/* Панель не прокручивается, растёт по содержимому */
+.card-day-reading {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 22px 24px !important;
+}
+
+/* При открытом толковании отзывы полностью исчезают */
+.card-day-layout:has(.card-day-slot.is-open) .card-day-reviews {
+  display: none !important;
+}
+
+/* На телефонах — те же размеры и поведение */
+@media (max-width: 900px) {
+  .card-day-toggle {
+    margin-top: 12px !important;
+    transform: none !important;
+  }
+
+  .card-day-reading {
+    padding: 20px 16px !important;
+  }
+
+  .card-day-reading .pushup-title {
+    font-size: 23px !important;
+  }
+
+  .card-day-reading .pushup-text,
+  .card-day-reading .pushup-question p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+}
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
