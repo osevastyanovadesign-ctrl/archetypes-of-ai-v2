@@ -165,7 +165,7 @@
     .hero-copy .actions{animation-delay:1.6s}
 
     /* Deck section + Strict modular alignment + Preserved curtain */
-    .deck-section{position:relative;isolation:isolate;overflow:clip;padding:74px 0 80px;background-color:#eee9e1;background-image:radial-gradient(ellipse at 48% 48%,#f7f3ed 0,#eee9e1 68%,#e8e1d7 100%)}
+    .deck-section{position:relative;isolation:isolate;overflow:visible;padding:74px 0 80px;background-color:#eee9e1;background-image:radial-gradient(ellipse at 48% 48%,#f7f3ed 0,#eee9e1 68%,#e8e1d7 100%)}
     .deck-section:before{content:'';position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(to bottom,#faf8f5 0%,rgba(250,248,245,.75) 5%,transparent 23%,transparent 77%,rgba(250,248,245,.75) 95%,#faf8f5 100%),linear-gradient(to right,#faf8f5 0%,rgba(250,248,245,.75) 5%,transparent 19%,transparent 81%,rgba(250,248,245,.75) 95%,#faf8f5 100%)}
     .deck-wrap{position:relative;z-index:1;width:100%}
     .deck-head-shell{width:min(1200px,calc(100% - 56px));margin:0 auto 24px}
@@ -3954,6 +3954,99 @@ box-shadow:
       .card-day-head{ margin-bottom: 16px !important; }
     }
 
+
+    @media (max-width: 760px) {
+      /* Curtain stays until text finishes — slower than desktop */
+      .deck-section.curtain-playing .curtain-copy{
+        animation-duration: 7.2s !important;
+      }
+      .deck-section.curtain-playing .deck-curtain{
+        animation-duration: 7.2s !important;
+      }
+      @keyframes curtain-veil-seq-mobile{
+        0%, 72%{ opacity:1; filter:blur(0); visibility:visible; }
+        100%{ opacity:0; filter:blur(14px); visibility:hidden; pointer-events:none; }
+      }
+      .deck-section.curtain-playing .deck-curtain{
+        animation-name: curtain-veil-seq-mobile !important;
+      }
+      .deck-curtain{
+        display: flex !important; /* never hard-hide on mobile */
+        padding: clamp(24px, 6vh, 48px) 20px;
+      }
+      /* Deck not cropped; controls AFTER the fan */
+      .deck-section{
+        overflow: visible !important;
+        padding-bottom: 28px !important;
+      }
+      .deck-stage-shell,
+      .stage-shell,
+      .canvas-scroll{
+        overflow: visible !important;
+      }
+      .canvas-scroll{
+        margin-bottom: 8px;
+      }
+      .deck-bottom{
+        position: relative !important;
+        z-index: 2;
+        margin-top: 10px !important;
+        width: calc(100% - 28px) !important;
+      }
+      .deck-controls{
+        position: relative !important;
+        z-index: 2;
+        margin-top: 12px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+      .deck-head-shell,
+      .deck-modes-shell{
+        position: relative;
+        z-index: 2;
+      }
+    }
+
+
+    .card-day-layout{
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 220px) !important;
+      gap: 16px 20px !important;
+      align-items: end !important; /* reviews sit lower, near card bottom */
+    }
+    .card-day-card-col{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+    .card-day-caption{
+      width: 100% !important;
+      max-width: 420px !important;
+      margin: 0 !important;
+      text-align: center !important;
+      flex: none !important;
+      order: unset !important;
+    }
+    .card-day-slot{
+      gap: 16px 20px !important;
+      align-items: center !important;
+    }
+    .card-day-reviews{
+      margin-top: 48px; /* lower than title/card top */
+      align-self: end;
+    }
+    @media (max-width: 900px){
+      .card-day-layout{
+        grid-template-columns: 1fr !important;
+        align-items: stretch !important;
+      }
+      .card-day-reviews{
+        margin-top: 8px !important;
+        align-self: stretch;
+      }
+    }
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -4112,13 +4205,15 @@ box-shadow:
         <div class="card-day-layout">
           <div class="card-day-stage" id="cardDayStage">
             <div class="card-day-slot" id="cardDaySlot">
-              <div class="card-day-card" id="cardDayCard" role="button" tabindex="0" aria-label="Карта дня">
-                <canvas id="cardDayCanvas" class="card-day-canvas" aria-hidden="true"></canvas>
-                <img id="cardDayImg" class="card-day-fallback" alt="" width="300" height="533" decoding="async">
-              </div>
-              <div class="card-day-caption">
-                <strong id="cardDayName"></strong>
-                <span id="cardDaySub"></span>
+              <div class="card-day-card-col">
+                <div class="card-day-card" id="cardDayCard" role="button" tabindex="0" aria-label="Карта дня">
+                  <canvas id="cardDayCanvas" class="card-day-canvas" aria-hidden="true"></canvas>
+                  <img id="cardDayImg" class="card-day-fallback" alt="" width="300" height="533" decoding="async">
+                </div>
+                <div class="card-day-caption">
+                  <strong id="cardDayName"></strong>
+                  <span id="cardDaySub"></span>
+                </div>
               </div>
               <button class="card-day-toggle" type="button" id="cardDayToggle" aria-expanded="false">
                 <span>Открыть толкование</span>
@@ -4948,16 +5043,19 @@ closeBtn: 'Закрыть',
       const CARD_W = 1.05, CARD_H = 1.8667;
 
       window.__computeDeckMetrics = function (count, availableWidth, mobile) {
-        const cols = mobile ? 6 : (availableWidth >= 1100 ? 13 : 10);
-        const stepX = mobile ? 1.08 : 1.18;
-        const stepZ = mobile ? 1.04 : 1.14;
-        const padTop = 1.9;
-        const padBottom = 1.05;
+        // Mobile: slightly more columns + extra vertical pad so cards are not clipped
+        const cols = mobile ? 7 : (availableWidth >= 1100 ? 13 : 10);
+        const stepX = mobile ? 0.98 : 1.18;
+        const stepZ = mobile ? 0.95 : 1.14;
+        const padTop = mobile ? 1.55 : 1.9;
+        const padBottom = mobile ? 1.35 : 1.05;
         const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.12 + 0.1;
-        const pixelScale = mobile ? Math.min(72, availableWidth / (gridWidth + 0.7)) : Math.min(86, availableWidth / (gridWidth + 0.9));
+        const pixelScale = mobile
+          ? Math.min(68, availableWidth / (gridWidth + 0.55))
+          : Math.min(86, availableWidth / (gridWidth + 0.9));
         const rows = Math.max(1, Math.ceil(count / cols));
         const worldHeight = (rows - 1) * stepZ + CARD_H + padTop + padBottom;
-        const height = Math.ceil(worldHeight * pixelScale);
+        const height = Math.ceil(worldHeight * pixelScale + (mobile ? 24 : 0));
         return { cols, rows, stepX, stepZ, padTop, padBottom, pixelScale, worldHeight, height };
       };
 
@@ -5044,14 +5142,16 @@ if (deckBoostyOption) {
         window.archetypesDeckReady = null;
       };
       document.querySelector('#curtainSkip')?.addEventListener('click', cleanup);
+      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
       const begin = () => {
         if (finished || !visited || !ready || started) return;
         started = true;
         deckSection.classList.add('curtain-playing');
         curtain.addEventListener('animationend', (e) => {
-          if (e.target === curtain && e.animationName === 'curtain-veil-seq') cleanup();
+          if (e.target === curtain && (e.animationName === 'curtain-veil-seq' || e.animationName === 'curtain-veil-seq-mobile')) cleanup();
         }, { once: true });
-        setTimeout(cleanup, 7400);
+        // Mobile: wait for slower sequence to finish (text first, then veil)
+        setTimeout(cleanup, isMobileCurtain ? 9800 : 7400);
       };
       window.archetypesDeckReady = () => { ready = true; begin(); };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) cleanup();
@@ -5059,10 +5159,12 @@ if (deckBoostyOption) {
         const observer = new IntersectionObserver((entries) => {
           if (entries[0].isIntersecting) {
             visited = true;
+            // On mobile start only when more of the section is on screen
+            if (isMobileCurtain && entries[0].intersectionRatio < 0.28) return;
             begin();
             observer.disconnect();
           }
-        }, { threshold: 0.12 });
+        }, { threshold: isMobileCurtain ? [0.28, 0.4, 0.55] : 0.12 });
         observer.observe(deckSection);
       } else {
         visited = true;
