@@ -310,7 +310,7 @@
     .directions-section{
       padding:96px 0 108px;
       border-top: 0;
-      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 45%, #eee9e1 100%);
+      background: linear-gradient(180deg, #f3eee6 0%, #f1ebe3 40%, #eee9e1 100%);
     }
     .directions-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:36px;align-items:end;margin-bottom:42px}
     .directions-head .section-title{margin-bottom:0}
@@ -3309,20 +3309,20 @@ box-shadow:
     }
 
   
-    /* Social proof — vertical feed (лента) */
+    /* Social proof — compact vertical feed */
     .social-proof{
-      padding: 48px 0 56px;
+      padding: 28px 0 32px;
       border-top: 0;
-      background: linear-gradient(180deg, #ebe4d8 0%, #e8e1d6 40%, #e4ddd2 100%);
+      background: linear-gradient(180deg, #d8cec0 0%, #d6cdbf 50%, #d8cec0 100%);
       overflow: hidden;
     }
     .social-proof-inner{
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 12px;
       align-items: stretch;
       min-height: 0;
-      max-width: 720px;
+      max-width: 640px;
       margin-inline: auto;
     }
     .social-proof-label{
@@ -3353,15 +3353,15 @@ box-shadow:
     .social-proof-track{
       position: relative;
       width: 100%;
-      max-height: min(420px, 52vh);
+      max-height: 168px;
       overflow: hidden;
-      mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
     }
     .social-proof-marquee{
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       width: 100%;
       will-change: transform;
     }
@@ -3379,17 +3379,17 @@ box-shadow:
       margin: 0;
       width: 100%;
       box-sizing: border-box;
-      padding: 20px 22px;
-      border-radius: 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
       border: 0;
-      background: linear-gradient(145deg, rgba(255,255,252,.78), rgba(248,244,235,.58));
-      backdrop-filter: blur(12px) saturate(120%);
-      -webkit-backdrop-filter: blur(12px) saturate(120%);
-      box-shadow: 0 10px 28px rgba(58,49,37,.06);
+      background: linear-gradient(145deg, rgba(255,255,252,.72), rgba(248,244,235,.52));
+      backdrop-filter: blur(10px) saturate(120%);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+      box-shadow: 0 6px 18px rgba(58,49,37,.05);
     }
     .social-proof-text{
-      margin: 0 0 10px;
-      font: 500 clamp(16px, 2.1vw, 19px)/1.5 var(--serif);
+      margin: 0 0 6px;
+      font: 500 15px/1.45 var(--serif);
       color: var(--ink);
     }
     .social-proof-meta{
@@ -3407,11 +3407,11 @@ box-shadow:
       margin-top: 4px;
     }
     @media (max-width: 760px){
-      .social-proof{ padding: 36px 0 44px; }
+      .social-proof{ padding: 22px 0 26px; }
       .social-proof-inner{ max-width: none; }
-      .social-proof-track{ max-height: min(360px, 48vh); }
-      .social-proof-item{ padding: 16px 16px; }
-      .social-proof-text{ font-size: 16px; }
+      .social-proof-track{ max-height: 150px; }
+      .social-proof-item{ padding: 11px 14px; }
+      .social-proof-text{ font-size: 14px; }
     }
     @media (prefers-reduced-motion: reduce){
       .social-proof-dot{ animation: none; }
@@ -3420,39 +3420,16 @@ box-shadow:
     }
 
   
-    /* Card of the day */
+    /* Card of the day — same 3D language as gallery / free 1-card */
     .card-day-section{
-      padding: 88px 0;
-      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 40%, #eee9e1 100%);
+      padding: 72px 0 80px;
+      background: linear-gradient(180deg, #f7f3ed 0%, #f5f0e9 45%, #f3eee6 100%);
       border-top: 0;
-    }
-    .card-day-frame{
-      position: relative;
-      transform-style: preserve-3d;
-      perspective: 900px;
-    }
-    .card-day-frame::after{
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
-      pointer-events: none;
-    }
-    .card-day-glass{
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.85);
-      background: linear-gradient(145deg, rgba(255,255,252,.78), rgba(248,244,235,.62));
-      backdrop-filter: blur(18px) saturate(130%);
-      -webkit-backdrop-filter: blur(18px) saturate(130%);
-      box-shadow: 0 12px 32px rgba(58,49,37,.08);
     }
     .card-day{
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 40px 56px;
+      gap: 36px 48px;
       align-items: center;
     }
     .card-day-title{ margin-top: 12px; }
@@ -3470,6 +3447,13 @@ box-shadow:
       color: #4a433a;
       max-width: 36rem;
     }
+    .card-day-actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 4px;
+    }
     .card-day-visual{
       border: 0;
       background: transparent;
@@ -3477,39 +3461,89 @@ box-shadow:
       cursor: pointer;
       text-align: left;
       justify-self: center;
-      width: min(100%, 320px);
+      width: min(100%, 240px);
+      perspective: 950px;
+      outline: none;
     }
-    .card-day-frame{
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(168, 137, 83, 0.45);
-      box-shadow: 0 28px 56px rgba(40, 39, 37, 0.18);
+    .card-day-image{
+      position: relative;
       aspect-ratio: 9/16;
+      border-radius: var(--card-radius-x) / var(--card-radius-y);
       background: #e8e0d4;
-      animation: floatCard 7s ease-in-out infinite;
-      --fy: 0px;
-      --fr: -1deg;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)) translateZ(var(--tz, 0px)) scale(var(--sc, 1));
+      box-shadow: 0 14px 28px rgba(47,37,22,.14), 0 4px 10px rgba(47,37,22,.08);
+      transition: transform .42s var(--ease-spring), box-shadow .42s var(--ease);
     }
-    .card-day-visual:hover .card-day-frame {
-      box-shadow: 0 32px 64px rgba(40, 39, 37, 0.24);
+    .card-day-visual:hover .card-day-image,
+    .card-day-visual:focus-visible .card-day-image{
+      --ty: -6px;
+      --tz: 12px;
+      box-shadow: 0 24px 44px rgba(47,37,22,.22), 0 8px 16px rgba(47,37,22,.1);
     }
-    .card-day-frame img{
-      width: 100%;
-      height: 100%;
+    .card-day-visual.is-picking .card-day-image{
+      --ty: -14px;
+      --tz: 28px;
+      --ry: 16deg;
+      --rx: 4deg;
+      --sc: 1.04;
+      box-shadow: 0 32px 60px rgba(40,39,37,.28), 0 10px 22px rgba(40,39,37,.14);
+    }
+    .card-day-edge-right{
+      position: absolute;
+      top: 2%; bottom: 2%; right: -4px; width: 5px;
+      background: #302d29;
+      transform-origin: left center;
+      transform: rotateY(86deg);
+      border-radius: 2px;
+      pointer-events: none;
+      opacity: .85;
+    }
+    .card-day-edge-bottom{
+      position: absolute;
+      left: 3%; right: 3%; bottom: -4px; height: 5px;
+      background: #49443d;
+      transform-origin: center top;
+      transform: rotateX(-86deg);
+      border-radius: 2px;
+      pointer-events: none;
+      opacity: .75;
+    }
+    .card-day-face{
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      border: 1px solid rgba(168,137,83,.35);
+      background: #e8e0d4;
+      backface-visibility: hidden;
+    }
+    .card-day-face img{
+      width: 100%; height: 100%;
       object-fit: cover;
+      opacity: 0;
+      transition: opacity .25s ease;
     }
+    .card-day-face img.is-loaded{ opacity: 1; }
     .card-day-caption{
       margin-top: 14px;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.85);
+      background: linear-gradient(145deg, rgba(255,255,252,.78), rgba(248,244,235,.62));
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      box-shadow: 0 10px 28px rgba(58,49,37,.07);
     }
     .card-day-caption strong{
-      font: 600 22px/1.1 var(--serif);
+      font: 600 20px/1.12 var(--serif);
       color: var(--ink);
     }
     .card-day-caption span{
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: .08em;
       text-transform: uppercase;
       color: var(--gold);
@@ -3517,31 +3551,17 @@ box-shadow:
     @media (max-width: 900px){
       .card-day{
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 24px;
         text-align: center;
       }
       .card-day .section-intro{ margin-inline: auto; }
-      .card-day-visual{ justify-self: center; }
-      .card-day-caption{ align-items: center; }
-      .card-day-section{ padding: 64px 0; }
+      .card-day-visual{ justify-self: center; width: min(100%, 200px); }
+      .card-day-caption{ align-items: center; text-align: center; }
+      .card-day-actions{ justify-content: center; }
+      .card-day-section{ padding: 56px 0 64px; }
     }
 
-  
 
-    
-    /* Ensure interpretation panels paint above fixed WebGL canvas siblings */
-    .spread-modal .pushup-card,
-    .spread-modal .paid-spread-panel,
-    .spread-modal .paid-spread-reading,
-    .spread-modal .reading-toggle,
-    .spread-modal .spread-modal-actions,
-    .spread-modal .spread-modal-head {
-      position: relative;
-      z-index: 5;
-    }
-    .spread-modal .slot-3d-box {
-      z-index: 4;
-    }
 
     /* =====================================================================
        MOBILE FIX PASS — spreads, hero gap, no clipping, feedback
@@ -3963,14 +3983,20 @@ box-shadow:
           <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
           <div class="card-day-date" id="cardDayDate"></div>
           <p class="card-day-note" id="cardDayNote" hidden></p>
-          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
-          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab" style="margin-top:12px">Написать отзыв</button>
+          <div class="card-day-actions">
+            <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
+            <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
+          </div>
         </div>
         <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
-          <div class="card-day-frame">
-            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+          <div class="card-day-image">
+            <span class="card-day-edge-right" aria-hidden="true"></span>
+            <span class="card-day-edge-bottom" aria-hidden="true"></span>
+            <div class="card-day-face">
+              <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+            </div>
           </div>
-          <div class="card-day-caption card-day-glass">
+          <div class="card-day-caption">
             <strong id="cardDayName"></strong>
             <span id="cardDaySub"></span>
           </div>
@@ -6636,9 +6662,39 @@ if (deckBoostyOption) {
         }
       }
 
-      const open = () => openSpreadModal([card], { mode: 'browse', origin: visual, autoFlip: true });
+      // Same flow as free 1-card spread: 3D modal + glass interpretation panel
+      const open = () => {
+        if (!card) return;
+        if (reduced) {
+          openSpreadModal([card], { mode: 'spread', origin: visual || openBtn, autoFlip: true });
+          return;
+        }
+        visual?.classList.add('is-picking');
+        window.setTimeout(() => {
+          visual?.classList.remove('is-picking');
+          openSpreadModal([card], { mode: 'spread', origin: visual || openBtn, autoFlip: true });
+        }, 160);
+      };
       openBtn?.addEventListener('click', open);
       visual?.addEventListener('click', open);
+
+      // 3D tilt on the preview card (same language as gallery)
+      if (visual && !reduced) {
+        const box = visual.querySelector('.card-day-image');
+        visual.addEventListener('pointermove', (ev) => {
+          if (!box) return;
+          const rect = visual.getBoundingClientRect();
+          const px = ((ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+          const py = ((ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+          box.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`);
+          box.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`);
+        });
+        visual.addEventListener('pointerleave', () => {
+          if (!box) return;
+          box.style.removeProperty('--rx');
+          box.style.removeProperty('--ry');
+        });
+      }
     }
 
 
