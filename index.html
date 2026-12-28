@@ -3314,7 +3314,7 @@ box-shadow:
     .social-proof{
       padding: 28px 0 32px;
       border-top: 0;
-      background: linear-gradient(180deg, #d8cec0 0%, #d6cdbf 50%, #d8cec0 100%);
+      background: linear-gradient(180deg, #f3eee6 0%, #f0ebe3 50%, #eee9e1 100%);
       overflow: hidden;
     }
     .social-proof-inner{
@@ -3750,6 +3750,62 @@ box-shadow:
       margin: 8px 0 0;
     }
 
+
+    /* Card of day: always show face image; WebGL paints on top when available */
+    .card-day-composition .slot-3d-fallback {
+      opacity: 1 !important;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(47, 37, 22, 0.18);
+    }
+    .card-day-composition .slot-3d-box {
+      background: transparent;
+    }
+    /* Hide fallback only when WebGL is actively painting this slot */
+    .card-day-composition .slot-3d-box.is-webgl-live .slot-3d-fallback {
+      opacity: 0 !important;
+    }
+    /* Feedback modal must be above canvas */
+    #feedbackModal {
+      z-index: 1200 !important;
+    }
+    #feedbackModal.open {
+      display: flex !important;
+    }
+    .feedback-form-card {
+      position: relative;
+      z-index: 2;
+      max-height: min(90vh, 640px);
+      overflow: auto;
+    }
+    /* Smooth section backgrounds — no hard seams */
+    .card-day-section {
+      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 100%) !important;
+      border: 0 !important;
+      border-top: 0 !important;
+      border-bottom: 0 !important;
+    }
+    .social-proof {
+      background: linear-gradient(180deg, #f3eee6 0%, #f0ebe3 45%, #eee9e1 100%) !important;
+      border: 0 !important;
+      border-top: 0 !important;
+      border-bottom: 0 !important;
+      box-shadow: none !important;
+    }
+    .social-proof-actions .button.secondary,
+    .card-day-actions .button.secondary {
+      border-color: rgba(168, 137, 83, 0.28);
+      background: transparent;
+      box-shadow: none;
+    }
+    .gallery-section {
+      background: linear-gradient(180deg, var(--paper) 0%, #f7f3ed 100%) !important;
+      border: 0 !important;
+    }
+    .directions-section {
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -4171,10 +4227,12 @@ box-shadow:
     </div>
   </footer>
 
+  <!-- WebGL canvas lives at body level so card-of-day can render when modal is closed -->
+  <canvas class="spread-modal-canvas" id="modal3DCanvas" aria-hidden="true"></canvas>
+  <div class="modal-card-fx-layer" id="modalCardFxLayer" aria-hidden="true"></div>
+
   <!-- UNIFIED 3D SPREAD & GALLERY MODAL (WITH PUSH-UP WINDOWS) -->
   <div class="modal-overlay" id="spreadModal" role="dialog" aria-modal="true" aria-labelledby="spreadModalHeading">
-    <canvas class="spread-modal-canvas" id="modal3DCanvas"></canvas>
-    <div class="modal-card-fx-layer" id="modalCardFxLayer" aria-hidden="true"></div>
     <div class="spread-modal" id="spreadModalCard">
       <button class="modal-close-btn" id="spreadModalClose" type="button" aria-label="Закрыть">×</button>
       <div class="spread-modal-head">
@@ -6736,7 +6794,11 @@ if (deckBoostyOption) {
         window.__cardDayObs.disconnect();
         window.__cardDayObs.observe(boxEl);
         boxEl.classList.remove('no-webgl');
+        cardDayVisible = true; // paint immediately; observer keeps it in sync
         scheduleCardDayRender();
+        // Keep image visible until first successful frame
+        window.setTimeout(() => scheduleCardDayRender(), 80);
+        window.setTimeout(() => scheduleCardDayRender(), 300);
       };
       tryInit();
     }
@@ -6752,6 +6814,9 @@ if (deckBoostyOption) {
         const rect = el.getBoundingClientRect();
         if (rect.width < 2 || rect.height < 2) return;
         const dpr = Math.min(devicePixelRatio || 1, 1.75);
+        // Clear full canvas so only the scissor region keeps the card
+        modalRenderer.setScissorTest(false);
+        modalRenderer.clear();
         const rw = Math.max(1, Math.floor(window.innerWidth * dpr));
         const rh = Math.max(1, Math.floor(window.innerHeight * dpr));
         if (modalRenderer.domElement.width !== rw || modalRenderer.domElement.height !== rh) {
@@ -6794,6 +6859,7 @@ if (deckBoostyOption) {
           });
         }
         if (entry.mesh.root) entry.mesh.root.visible = true;
+        el.classList.add('is-webgl-live');
         modalRenderer.render(modalScene, modalCamera);
         prev.forEach(([obj, v]) => { obj.visible = v; });
         modalRenderer.setScissorTest(false);
@@ -6829,25 +6895,36 @@ if (deckBoostyOption) {
 
     function openFeedbackModal() {
       const m = $('#feedbackModal');
-      if (!m) return;
+      if (!m) {
+        console.warn('feedbackModal missing');
+        return;
+      }
       $('#feedbackThanks')?.setAttribute('hidden', '');
       $('#feedbackForm')?.removeAttribute('hidden');
       m.classList.add('open');
+      m.style.display = 'flex';
+      try { $('#feedbackText')?.focus(); } catch {}
     }
 
     function closeFeedbackModal() {
-      $('#feedbackModal')?.classList.remove('open');
+      const m = $('#feedbackModal');
+      if (!m) return;
+      m.classList.remove('open');
+      m.style.display = '';
     }
 
     function setupFeedback() {
+      if (window.__feedbackBound) return;
+      window.__feedbackBound = true;
       document.addEventListener('click', (e) => {
-        if (e.target.closest('[data-feedback-open], #feedbackFab, #spreadFeedbackBtn')) {
-          e.preventDefault();
-          openFeedbackModal();
-        }
-      });
-      $('#feedbackFab')?.addEventListener('click', openFeedbackModal);
-      $('#spreadFeedbackBtn')?.addEventListener('click', openFeedbackModal);
+        const btn = e.target.closest('[data-feedback-open], #feedbackFab, #spreadFeedbackBtn');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openFeedbackModal();
+      }, true);
+      $('#feedbackFab')?.addEventListener('click', (e) => { e.preventDefault(); openFeedbackModal(); });
+      $('#spreadFeedbackBtn')?.addEventListener('click', (e) => { e.preventDefault(); openFeedbackModal(); });
       $('#feedbackClose')?.addEventListener('click', closeFeedbackModal);
       $('#feedbackCancel')?.addEventListener('click', closeFeedbackModal);
       $('#feedbackModal')?.addEventListener('click', (e) => {
