@@ -3899,8 +3899,8 @@ box-shadow:
     .card-day-reviews{
       padding: 12px 12px 14px;
       border-radius: 14px;
-      background: rgba(255, 252, 247, 0.55);
-      border: 1px solid rgba(168, 137, 83, 0.12);
+      background: rgba(255, 252, 247, 0.72);
+      border: 1px solid rgba(168, 137, 83, 0.08);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -4011,30 +4011,40 @@ box-shadow:
     .card-day-layout{
       grid-template-columns: minmax(0, 1fr) minmax(180px, 220px) !important;
       gap: 16px 20px !important;
-      align-items: end !important; /* reviews sit lower, near card bottom */
+      align-items: center !important;
     }
     .card-day-card-col{
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 0; /* name tight under the card */
       flex: 0 0 auto;
     }
     .card-day-caption{
       width: 100% !important;
       max-width: 420px !important;
-      margin: 0 !important;
+      margin: 6px 0 0 !important;
+      padding: 0 !important;
       text-align: center !important;
       flex: none !important;
       order: unset !important;
+    }
+    .card-day-caption strong{
+      display: block;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .card-day-caption span{
+      display: block;
+      margin-top: 2px;
     }
     .card-day-slot{
       gap: 16px 20px !important;
       align-items: center !important;
     }
     .card-day-reviews{
-      margin-top: 48px; /* lower than title/card top */
-      align-self: end;
+      margin-top: 12px;
+      align-self: center;
     }
     @media (max-width: 900px){
       .card-day-layout{
@@ -4044,6 +4054,163 @@ box-shadow:
       .card-day-reviews{
         margin-top: 8px !important;
         align-self: stretch;
+      }
+    }
+
+
+    /* Continuous soft backgrounds — no hard seams between sections */
+    .hero{
+      background: linear-gradient(180deg, var(--paper) 0%, #faf8f5 70%, #f7f3ed 100%) !important;
+    }
+    .deck-section{
+      background-color: #eee9e1 !important;
+      background-image:
+        radial-gradient(ellipse at 48% 48%, #f7f3ed 0%, #eee9e1 68%, #e8e1d7 100%),
+        linear-gradient(180deg, #f7f3ed 0%, transparent 12%, transparent 88%, #f3eee6 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .gallery-section{
+      background: linear-gradient(180deg, #f3eee6 0%, #f7f3ed 35%, #f7f3ed 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .card-day-section{
+      background: linear-gradient(180deg, #f7f3ed 0%, #f5f0e9 45%, #f3eee6 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .directions-section{
+      background: linear-gradient(180deg, #f3eee6 0%, #f5f0e9 40%, #f7f3ed 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .about-section{
+      background: linear-gradient(180deg, #f7f3ed 0%, #faf8f5 50%, var(--paper) 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .editions,
+    .editions-section,
+    section.editions{
+      background: linear-gradient(180deg, var(--paper) 0%, #f7f3ed 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .personal,
+    section.personal,
+    .personal-section{
+      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 50%, #eee9e1 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .social-proof,
+    .card-day-reviews{
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    footer,
+    .site-footer,
+    .footer-inner{
+      border-top: 0 !important;
+      box-shadow: none !important;
+    }
+    footer{
+      background: linear-gradient(180deg, #eee9e1 0%, #e8e1d7 40%, #e4ddd2 100%) !important;
+    }
+
+
+    /* Card of day — final alignment: centered card, name flush under, reviews mid-card */
+    .card-day-wrap{
+      max-width: 1100px;
+    }
+    .card-day-layout{
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 220px) !important;
+      gap: 12px 18px !important;
+      align-items: start !important;
+      justify-content: center !important;
+      max-width: 860px !important;
+      margin: 0 auto !important;
+    }
+    .card-day-stage{
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+    }
+    .card-day-slot{
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 14px 18px !important;
+      width: 100% !important;
+    }
+    .card-day-card-col{
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 0 !important;
+      margin: 0 auto !important;
+      width: min(420px, 52vw) !important;
+      max-width: 420px !important;
+    }
+    .card-day-card{
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+    }
+    /* Name dead-center under the card, minimal gap */
+    .card-day-caption{
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 4px 0 0 !important;
+      padding: 0 !important;
+      text-align: center !important;
+      flex: none !important;
+      order: unset !important;
+      box-sizing: border-box !important;
+    }
+    .card-day-caption strong,
+    .card-day-caption span{
+      display: block !important;
+      width: 100% !important;
+      text-align: center !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding: 0 !important;
+    }
+    .card-day-caption strong{
+      margin-top: 0 !important;
+      line-height: 1.2 !important;
+    }
+    .card-day-caption span{
+      margin-top: 2px !important;
+    }
+    /* Reviews aligned to the card body (not bottom of container) */
+    .card-day-reviews{
+      margin-top: calc(min(420px, 52vw) * 0.22) !important; /* ~ top third of card height */
+      align-self: start !important;
+      max-height: 360px !important;
+    }
+    .card-day-toggle{
+      margin-inline: auto !important;
+    }
+    @media (max-width: 900px){
+      .card-day-layout{
+        grid-template-columns: 1fr !important;
+        max-width: 100% !important;
+      }
+      .card-day-reviews{
+        margin-top: 10px !important;
+        max-height: none !important;
+      }
+      .card-day-card-col{
+        width: min(260px, 70vw) !important;
       }
     }
 
