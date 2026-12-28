@@ -78,9 +78,9 @@
     .hero-art:after{content:'';position:absolute;width:min(31vw,370px);aspect-ratio:1;border:1px solid #eee8df;border-radius:50%}
     .hero-card{position:absolute;width:clamp(144px,15.5vw,190px);aspect-ratio:9/16;filter:drop-shadow(0 26px 26px rgba(51,42,30,.19));cursor:pointer;transition:transform .7s var(--ease),filter .35s ease!important}
     .hero-card img{width:100%;height:100%;object-fit:cover;border-radius:var(--card-radius-x) / var(--card-radius-y);border:1px solid #b99c68;background:#ebe4d8;display:block;transition:transform .35s ease,filter .35s ease!important}
-    .hero-card.one{transform:translate(-72px,6px) rotate(-13deg);z-index:2}
-    .hero-card.two{transform:translate(48px,-12px) rotate(7deg);z-index:1}
-    .hero-card.three{transform:translate(5px,12px) rotate(1deg) scale(1.1);z-index:3}
+    .hero-card.one{transform:translate(-98px,8px) rotate(-14deg);z-index:2}
+    .hero-card.two{transform:translate(78px,-14px) rotate(9deg);z-index:1}
+    .hero-card.three{transform:translate(4px,14px) rotate(1deg) scale(1.12);z-index:3}
     .hero-card.one img,.hero-card.two img{filter:brightness(.86)}
     .hero-card:hover img{transform:translateY(-5px) scale(1.025)}
     .hero-caption{position:absolute;bottom:0;right:4%;font:italic 16px var(--serif);color:#82796c;z-index:4;pointer-events:none}
@@ -144,7 +144,10 @@
     .deck-section.curtain-playing .deck-curtain{animation:curtain-veil-seq 5s ease-in-out forwards}
 
     /* Gallery section + 3D extruded hover cards + Suit pill filters */
-    .gallery-section{padding:108px 0}
+    .gallery-section{
+      padding:108px 0;
+      background: linear-gradient(180deg, var(--paper) 0%, #f7f3ed 100%);
+    }
     .gallery-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:36px;align-items:end;margin-bottom:34px}
     .gallery-header .section-title{margin-bottom:0}
     .gallery-tools{display:flex;flex-direction:column;gap:14px;margin:0 0 22px}
@@ -168,15 +171,20 @@
     .gallery-edge-right{position:absolute;top:2%;bottom:2%;right:-4px;width:5px;background:#302d29;transform-origin:left center;transform:rotateY(86deg);border-radius:2px;pointer-events:none;opacity:.85}
     .gallery-edge-bottom{position:absolute;left:3%;right:3%;bottom:-4px;height:5px;background:#49443d;transform-origin:center top;transform:rotateX(-86deg);border-radius:2px;pointer-events:none;opacity:.75}
     .gallery-face{position:relative;width:100%;height:100%;border-radius:inherit;overflow:hidden;border:1px solid rgba(168,137,83,.35);background:#e8e0d4;backface-visibility:hidden}
-    .gallery-face img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--ease)}
+    .gallery-face img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s ease}
     .gallery-face img.is-loaded{opacity:1}
+    .gallery-face img:not([src]), .gallery-face img[src=""]{opacity:0}
     .gallery-image .drawn-tag{position:absolute;top:9px;left:9px;z-index:2;background:#faf8f5ed;color:#6f5b38;padding:4px 8px;border-radius:999px;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
     .gallery-card h3{font:600 21px/1.08 var(--serif);margin:12px 0 3px;color:var(--ink)}
     .gallery-card .model-line{font-size:10px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
     .empty-state{grid-column:1/-1;padding:64px 20px;text-align:center;color:var(--muted);border:1px solid var(--line);border-radius:var(--radius-card)}
 
     /* Directions 2x2 Grid (#directions) */
-    .directions-section{padding:96px 0 108px;border-top:1px solid var(--line)}
+    .directions-section{
+      padding:96px 0 108px;
+      border-top: 0;
+      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 45%, #eee9e1 100%);
+    }
     .directions-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:36px;align-items:end;margin-bottom:42px}
     .directions-head .section-title{margin-bottom:0}
     .directions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -200,8 +208,12 @@
     .reveal-on-scroll.is-visible{opacity:1;transform:none}
 
     /* About Section: Wide Video Container ON TOP + Evolution Story BELOW */
-    .about-section{background:#eee9e1;padding:108px 0}
-    .about-video-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:620px;border-radius:var(--radius-modal);overflow:hidden;border:1px solid #d5c9b8;background:#f3eee6;box-shadow:0 26px 64px rgba(40,39,37,.13);margin-bottom:52px}
+    .about-section{
+      padding:108px 0;
+      border-top: 0;
+      background: linear-gradient(180deg, #eee9e1 0%, #ebe4d8 55%, #e6dfd4 100%);
+    }
+    .about-video-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:620px;border-radius:var(--radius-modal);overflow:hidden;border:1px solid rgba(213,201,184,.55);background:#f3eee6;box-shadow:0 26px 64px rgba(40,39,37,.1);margin-bottom:52px}
     .about-video-el{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;display:block}
     .about-video-fallback{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden}
     .about-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.88) saturate(.94);transform:scale(1.03);transition:transform 8s ease}
@@ -244,21 +256,364 @@
     .license{margin-top:24px;color:var(--muted);font-size:11px;max-width:860px}
     .license strong{color:#605b53;font-weight:600}
 
-    .personal{background:#ded6ca;padding:86px 0}
+    /* Soft hand-off: editions → personal → footer (no hard colour cuts) */
+    .editions{
+      background: linear-gradient(180deg, #e6dfd4 0%, #efe8dc 35%, #f3eee6 70%, #ebe4d8 100%);
+      padding:108px 0 96px;
+    }
+    .personal{
+      background: linear-gradient(180deg, #ebe4d8 0%, #e2d8ca 40%, #d8cec0 100%);
+      padding:96px 0 72px;
+      border-top: 0;
+    }
     .personal-row{display:flex;align-items:center;justify-content:space-between;gap:35px}
     .personal h2{font:500 clamp(40px,5.6vw,64px)/.95 var(--serif);margin:10px 0 15px}
     .personal p{max-width:600px;color:#5e584f;margin:0}
     .personal .button{background:transparent;color:var(--ink);border-color:#9c8b72;white-space:nowrap}
     .personal .button:hover{background:#ebe5db}
 
-    /* Footer */
-    footer{padding:42px 0 32px;border-top:1px solid var(--line)}
-    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:24px;border-bottom:1px solid var(--line)}
-    .footer-brand{font:600 15px var(--serif);letter-spacing:.1em;text-transform:uppercase}
-    .footer-links{display:flex;gap:23px;flex-wrap:wrap;font-size:10px;color:#6e6961;align-items:center}
-    .footer-tech-btn{border:0;background:transparent;padding:0;font-size:10px;color:#6e6961;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-    .footer-tech-btn:hover{color:var(--gold)}
-    .footer-bottom{padding-top:17px;display:flex;justify-content:space-between;gap:20px;color:#928c83;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+    /* Large editorial footer */
+    footer{
+      position: relative;
+      padding: 0 0 max(48px, env(safe-area-inset-bottom, 0px));
+      border-top: 0;
+      background: linear-gradient(180deg, #d8cec0 0%, #cfc4b4 28%, #c4b8a6 62%, #b8ab97 100%);
+      color: #3a342c;
+      overflow: hidden;
+    }
+    /* Allow guardian art to approach the viewport edges */
+    footer .wrap.footer-inner{
+      max-width: min(1200px, calc(100% - 32px));
+    }
+    @media (min-width: 1100px) {
+      .footer-guardians{
+        margin-left: calc(-1 * max(0px, (100vw - 1200px) / 2));
+        margin-right: calc(-1 * max(0px, (100vw - 1200px) / 2));
+        padding-left: max(0px, (100vw - 1200px) / 2);
+        padding-right: max(0px, (100vw - 1200px) / 2);
+      }
+      .guardian-img{
+        width: min(46vw, 480px);
+        max-height: clamp(260px, 34vw, 460px);
+      }
+    }
+    footer::before{
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 120px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(216,206,192,.0) 0%, transparent 100%);
+    }
+    .footer-inner{
+      position: relative;
+      z-index: 1;
+      padding-top: 72px;
+    }
+    .footer-hero{
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 40px 56px;
+      align-items: end;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(90, 78, 58, 0.14);
+    }
+    .footer-kicker{
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #7a6b52;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .footer-title{
+      margin: 0 0 18px;
+      font: 500 clamp(42px, 6.2vw, 72px)/.92 var(--serif);
+      letter-spacing: -.03em;
+      color: #2f2a24;
+    }
+    .footer-lead{
+      margin: 0;
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #5a5248;
+    }
+    .footer-cta-col{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .footer-cta-note{
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #6b6256;
+      max-width: 320px;
+    }
+
+    /* Four talismans — elemental seals of the deck */
+    .footer-talismans{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      padding: 42px 0 48px;
+      border-bottom: 1px solid rgba(90, 78, 58, 0.12);
+    }
+    .talisman{
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 22px 20px 20px;
+      border-radius: 18px;
+      background: rgba(250, 248, 245, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+      min-height: 148px;
+      transition: transform .35s var(--ease-spring), background .25s, border-color .25s;
+    }
+    .talisman:hover{
+      transform: translateY(-3px);
+      background: rgba(250, 248, 245, 0.48);
+      border-color: rgba(168, 137, 83, 0.35);
+    }
+    .talisman-seal{
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(168, 137, 83, 0.45);
+      background: radial-gradient(circle at 35% 30%, #f7f1e6, #e6dcc8 70%);
+      color: #8a7348;
+      font: 600 13px/1 var(--serif);
+      letter-spacing: .06em;
+    }
+    .talisman-axis{
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #8a7348;
+      font-weight: 600;
+    }
+    .talisman-name{
+      margin: 0;
+      font: 500 20px/1.15 var(--serif);
+      color: #2f2a24;
+    }
+    .talisman-hint{
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #625a50;
+    }
+
+    /* Guardians — large cutouts at the sides of the footer */
+    .footer-guardians{
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(0, 1.1fr) minmax(140px, 1fr);
+      align-items: end;
+      gap: 12px 24px;
+      min-height: clamp(220px, 28vw, 380px);
+      margin: 8px -4vw 0;
+      padding: 12px 0 28px;
+      border-bottom: 1px solid rgba(90, 78, 58, 0.12);
+      overflow: visible;
+    }
+    .guardian{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: clamp(200px, 26vw, 360px);
+      pointer-events: none;
+    }
+    .guardian-left{ align-items: flex-start; }
+    .guardian-right{ align-items: flex-end; }
+    .guardian-img{
+      display: block;
+      width: min(42vw, 420px);
+      max-width: none;
+      height: auto;
+      max-height: clamp(220px, 32vw, 420px);
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 18px 28px rgba(58, 48, 35, 0.18));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .guardian-left .guardian-img{
+      object-position: bottom left;
+      margin-left: -2vw;
+    }
+    .guardian-right .guardian-img{
+      object-position: bottom right;
+      margin-right: -2vw;
+    }
+    .guardian-img.is-missing{
+      display: none;
+    }
+    /* Placeholder silhouette when images not yet added */
+    .guardian:has(.guardian-img.is-missing)::before,
+    .guardian:not(:has(img[src]))::before{
+      content: '';
+      display: block;
+      width: min(38vw, 280px);
+      height: clamp(160px, 24vw, 300px);
+      border-radius: 40% 40% 12px 12px;
+      background: linear-gradient(180deg, rgba(250,248,245,.35), rgba(168,137,83,.12));
+      border: 1px dashed rgba(168, 137, 83, 0.35);
+    }
+    .guardian-caption{
+      margin-top: 10px;
+      padding: 0 4px;
+      text-align: center;
+      pointer-events: auto;
+    }
+    .guardian-left .guardian-caption{ text-align: left; padding-left: 8px; }
+    .guardian-right .guardian-caption{ text-align: right; padding-right: 8px; }
+    .guardian-center{
+      align-self: center;
+      text-align: center;
+      padding: 12px 8px 28px;
+      z-index: 1;
+    }
+    .guardian-center .footer-col-title{
+      margin-bottom: 10px;
+    }
+    .footer-companions-lead{
+      margin: 0 auto;
+      max-width: 340px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #5a5248;
+    }
+    .footer-grid{
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, .7fr));
+      gap: 36px 28px;
+      padding: 44px 0 36px;
+    }
+    .footer-brand-block .footer-brand{
+      display: inline-block;
+      font: 600 18px var(--serif);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #2f2a24;
+      margin-bottom: 12px;
+    }
+    .footer-brand-text{
+      margin: 0;
+      max-width: 300px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #625a50;
+    }
+    .footer-col-title{
+      margin: 0 0 14px;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #7a6b52;
+      font-weight: 600;
+    }
+    .footer-col-list{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-col-list a,
+    .footer-col-list button{
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font-size: 13px;
+      color: #4a433a;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .footer-col-list a:hover,
+    .footer-col-list button:hover{
+      color: #8a7348;
+    }
+    .footer-tech-btn{
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 13px;
+      color: #4a433a;
+      cursor: pointer;
+    }
+    .footer-tech-btn:hover{color: #8a7348}
+
+    .footer-bottom{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px solid rgba(90, 78, 58, 0.12);
+      color: #6e655a;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 980px) {
+      .footer-hero{grid-template-columns: 1fr; gap: 28px}
+      .footer-talismans{grid-template-columns: repeat(2, minmax(0, 1fr))}
+      .footer-grid{grid-template-columns: 1fr 1fr; gap: 28px 20px}
+    }
+    @media (max-width: 980px) {
+      .footer-guardians{
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "center center"
+          "left right";
+        min-height: 0;
+        margin: 0;
+        gap: 8px 12px;
+      }
+      .guardian-center{ grid-area: center; padding-bottom: 8px; }
+      .guardian-left{ grid-area: left; min-height: 180px; }
+      .guardian-right{ grid-area: right; min-height: 180px; }
+      .guardian-img{ width: min(48vw, 260px); max-height: 220px; }
+      .guardian-left .guardian-img,
+      .guardian-right .guardian-img{ margin: 0; }
+    }
+    @media (max-width: 760px) {
+      .footer-inner{padding-top: 52px}
+      .footer-title{font-size: clamp(34px, 9vw, 48px)}
+      .footer-talismans{grid-template-columns: 1fr 1fr; gap: 12px; padding: 28px 0 32px}
+      .talisman{min-height: 0; padding: 16px 14px}
+      .talisman-name{font-size: 17px}
+      .footer-guardians{
+        padding: 8px 0 20px;
+        margin: 0 -8px;
+      }
+      .guardian-img{ width: min(46vw, 200px); max-height: 180px; }
+      .guardian:has(.guardian-img.is-missing)::before{
+        width: min(42vw, 160px);
+        height: 140px;
+      }
+      .deck-controls-right{
+        width: 100%;
+      }
+      .deck-controls-right .button{
+        flex: 1 1 auto;
+      }
+      .footer-grid{grid-template-columns: 1fr; gap: 26px; padding: 28px 0 24px}
+      .footer-bottom{flex-direction: column; align-items: flex-start}
+    }
 
     /* Shared Rounded Modals (border-radius: 26px) + Unified 3D Scissor Spread Modal */
     .modal-overlay{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,28px);background:rgba(40,39,37,.46);backdrop-filter:blur(8px)}
@@ -1180,9 +1535,9 @@ box-shadow:
       .hero-art:before{width:310px}
       .hero-art:after{width:245px}
       .hero-card{width:140px}
-      .hero-card.one{transform:translate(-52px,6px) rotate(-13deg)}
-      .hero-card.two{transform:translate(38px,-10px) rotate(7deg)}
-      .hero-card.three{transform:translate(0,12px) rotate(1deg) scale(1.08)}
+      .hero-card.one{transform:translate(-70px,6px) rotate(-13deg)}
+      .hero-card.two{transform:translate(56px,-12px) rotate(8deg)}
+      .hero-card.three{transform:translate(0,12px) rotate(1deg) scale(1.1)}
       .section,.gallery-section,.directions-section,.about-section,.editions{padding:72px 0}
       .deck-section{padding:54px 0 64px}
       .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
@@ -1586,752 +1941,21 @@ box-shadow:
 }
     
 
-/* FREE SPREAD — layout matching paid reading */
 
-/* Общая основа */
-
-.spread-composition[data-mode="spread"] {
-  display: grid;
-  position: relative;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  align-content: start;
-  align-items: start;
-  overflow: visible;
-  padding: 0;
-}
-
-/* ONE CARD — карта слева, стеклянная панель справа */
-
-.spread-composition[data-mode="spread"][data-count="1"] {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.spread-composition[data-mode="spread"][data-count="1"] .free-spread-cards {
-  display: block;
-  width: min(100%, 1200px);
-  margin: 0 auto;
-}
-
-.spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
-  position: relative;
-  display: block;
-  width: min(100%, 1200px);
-  min-width: 0;
-  margin: 0 auto;
-  transform: translateX(-90px);
-}
-
-.spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box {
-  position: relative;
-  left: -210px;
-  width: min(460px, 48vw);
-  max-width: 460px;
-  margin: 0 auto;
-}
-
-.spread-composition[data-mode="spread"][data-count="1"] .pushup-card {
-  position: absolute;
-  left: calc(50% + 20px);
-  top: 50%;
-  width: min(520px, calc(50% - 30px));
-  height: auto;
-  max-height: 78vh;
-  min-height: 0;
-  box-sizing: border-box;
-  overflow-y: auto;
-  padding: 28px clamp(22px, 3vw, 38px);
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 18px;
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,252,.72),
-    rgba(248,244,235,.62)
-  );
-  box-shadow:
-    0 18px 48px rgba(58,48,35,.10),
-    0 3px 12px rgba(58,48,35,.06);
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
-  opacity: 1;
-  transform: translate(0, -50%);
-  pointer-events: auto;
-  gap: 16px;
-}
-
-.spread-composition[data-mode="spread"][data-count="1"] .pushup-title {
-  font-size: clamp(26px, 3vw, 34px);
-  line-height: 1.12;
-}
-
-.spread-composition[data-mode="spread"][data-count="1"] .pushup-text {
-  font-size: 15px;
-  line-height: 1.75;
-}
-
-/* TWO CARDS — две карты сверху, общая панель снизу */
-
-.spread-composition[data-mode="spread"][data-count="2"] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  width: 100%;
-  min-height: 0;
-  padding: 0;
-  gap: 22px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  justify-content: center;
-  align-items: start;
-  width: min(100%, 1250px);
-  margin: -30px auto 0;
-  gap: 18px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: min(100%, 1250px);
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 34px clamp(24px, 4vw, 46px);
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 20px;
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,252,.72),
-    rgba(248,244,235,.62)
-  );
-  box-shadow:
-    0 18px 48px rgba(58,48,35,.10),
-    0 3px 12px rgba(58,48,35,.06);
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
-  gap: 18px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: none;
-  min-height: 0;
-  box-sizing: border-box;
-  overflow: visible;
-  padding: 0 0 22px;
-  border: 0;
-  border-bottom: 1px solid rgba(168,137,83,.28);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  gap: 12px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  gap: 22px;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  justify-content: center;
-  align-items: start;
-  width: min(100%, 1250px);
-  margin: -30px auto 0;
-  gap: 18px;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .spread-slot {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .slot-3d-box {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: min(100%, 1250px);
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 34px clamp(24px, 4vw, 46px);
-  border: 1px solid rgba(255,255,255,.9);
-  border-radius: 20px;
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,252,.72),
-    rgba(248,244,235,.62)
-  );
-  box-shadow:
-    0 18px 48px rgba(58,48,35,.10),
-    0 3px 12px rgba(58,48,35,.06);
-  backdrop-filter: blur(24px) saturate(135%);
-  -webkit-backdrop-filter: blur(24px) saturate(135%);
-  gap: 18px;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  max-height: none;
-  min-height: 0;
-  box-sizing: border-box;
-  overflow: visible;
-  padding: 0 0 22px;
-  border: 0;
-  border-bottom: 1px solid rgba(168,137,83,.28);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  gap: 12px;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-/* Общая типографика */
-
-.spread-composition[data-mode="spread"] .pushup-card {
-  opacity: 1 !important;
-  max-height: none;
-  pointer-events: auto;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-title,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-title {
-  font-size: clamp(20px, 2.2vw, 26px);
-  line-height: 1.15;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-text {
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question {
-  margin-bottom: 10px;
-}
-
-/* MOBILE */
-
-@media (max-width: 760px) {
-  .spread-composition[data-mode="spread"] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-    min-height: 0;
-    gap: 18px;
-  }
-
-  .spread-composition[data-mode="spread"] .free-spread-cards {
-    width: 100%;
-    margin: 0;
-    transform: none;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    width: 100%;
-    transform: none;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box {
-    left: 0;
-    width: min(420px, 70vw);
-    max-width: 220px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="1"] .pushup-card {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: calc(100vw - 36px);
-    max-height: none;
-    margin-top: 14px;
-    padding: 24px 20px;
-    transform: none;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] {
-    display: grid;
-    min-height: 0;
-    padding-top: 0;
-    gap: 18px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards,
-  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(250px, 78vw, 305px);
-    grid-template-columns: none;
-    justify-content: start;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 10px;
-    gap: 14px;
-    padding: 4px 10px 8px;
-    margin: 0;
-    scrollbar-width: none;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards::-webkit-scrollbar,
-  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards::-webkit-scrollbar {
-    display: none;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot,
-  .spread-composition[data-mode="spread"][data-count="3"] .spread-slot {
-    scroll-snap-align: center;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box,
-  .spread-composition[data-mode="spread"][data-count="3"] .slot-3d-box {
-    width: min(420px, 70vw);
-    max-width: 220px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-    position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
-    transform: none;
-    width: 100%;
-    max-height: none;
-    overflow: visible;
-    margin: 0;
-    padding: 24px 20px;
-    border-radius: 16px;
-  }
-}
-    /* Free spread — move action buttons above the cards */
+/* Free/paid spread modal chrome (actions above cards for free mode) */
 .spread-modal[data-mode="spread"] {
   display: flex;
   flex-direction: column;
 }
-
-.spread-modal[data-mode="spread"] .spread-modal-head {
-  order: 0;
-}
-
-.spread-modal[data-mode="spread"] .spread-modal-actions {
-  order: 1;
-}
-
-.spread-modal[data-mode="spread"] .spread-composition {
-  order: 2;
-}
-
+.spread-modal[data-mode="spread"] .spread-modal-head { order: 0; }
+.spread-modal[data-mode="spread"] .spread-modal-actions { order: 1; }
+.spread-modal[data-mode="spread"] .spread-composition { order: 2; }
 .spread-modal[data-mode="spread"] .modal-close-btn {
   position: absolute;
   top: 16px;
   right: 16px;
   float: none;
 }
-/* Free spread — bring cards closer without changing 3D mechanics */
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-  width: min(100%, 730px);
-  gap: 10px;
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
-  width: min(100%, 1100px);
-  gap: 10px;
-}
-
-@media (max-width: 760px) {
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards,
-  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-cards {
-    gap: 8px;
-  }
-}
-    /* Free spread — compact shared reading panel */
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  width: min(100%, 1100px);
-  padding: 20px clamp(18px, 2.5vw, 30px);
-  gap: 10px;
-  border-radius: 16px;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
-  padding-bottom: 10px;
-  gap: 8px;
-  border-bottom: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
-  padding-bottom: 0;
-}
-    /* Free spread — refined compact reading */
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  width: min(100%, 1100px);
-  margin: 0 auto;
-  padding: 8px 0;
-  gap: 12px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
-  padding: 0 4px 12px;
-  gap: 7px;
-  border: 0;
-  border-bottom: 1px solid rgba(168,137,83,.16);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-meta,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-meta {
-  font-size: 8px;
-  letter-spacing: .12em;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-title,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-title {
-  font-size: clamp(17px, 1.5vw, 21px);
-  line-height: 1.2;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question {
-  margin-top: 3px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(168,137,83,.14);
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-text {
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.free-reading-toggle {
-  align-self: flex-start;
-  padding: 3px 0;
-  border: 0;
-  background: transparent;
-  color: #94764b;
-  font: 500 11px/1.4 var(--sans);
-  cursor: pointer;
-  transition: color .2s ease;
-}
-
-.free-reading-toggle:hover {
-  color: #604b2e;
-}
-
-.free-reading-details {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.free-reading-details[hidden] {
-  display: none !important;
-}
-    /* Free spread — restore a soft readable background */
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  padding: 20px clamp(18px, 2.5vw, 30px);
-  background: rgba(255, 253, 248, .97);
-  border: 1px solid rgba(168, 137, 83, .20);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(58, 48, 35, .07);
-  color: #403a32;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-title,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-title {
-  color: #302b24;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-text,
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question,
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question p {
-  color: #494238;
-}
-    /* Free spread — compact balanced reading panel */
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading {
-  width: min(100%, 700px);
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  width: min(100%, 900px);
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 15px 20px;
-  gap: 9px;
-  background: rgba(255, 253, 248, .97);
-  border: 1px solid rgba(168, 137, 83, .16);
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(58, 48, 35, .055);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
-  padding: 0 0 9px;
-  gap: 5px;
-  border: 0;
-  border-bottom: 1px solid rgba(168, 137, 83, .15);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-meta,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-meta {
-  font-size: 7.5px;
-  letter-spacing: .11em;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-title,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-title {
-  font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.2;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question {
-  margin-top: 2px;
-  padding-top: 3px;
-  border-top: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-text {
-  font-size: 11.5px;
-  line-height: 1.5;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-reading-details,
-.spread-composition[data-mode="spread"][data-count="3"] .free-reading-details {
-  gap: 5px;
-}
-
-@media (max-width: 760px) {
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-    width: 100%;
-    padding: 13px 14px;
-    gap: 8px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-  .spread-composition[data-mode="spread"][data-count="3"] .pushup-question p,
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
-  .spread-composition[data-mode="spread"][data-count="3"] .pushup-text {
-    font-size: 11px;
-  }
-}
-    /* Free spread — compact balanced reading panel */
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading {
-  width: min(100%, 700px);
-}
-
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  width: min(100%, 900px);
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-.spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: 15px 20px;
-  gap: 9px;
-  background: rgba(255, 253, 248, .97);
-  border: 1px solid rgba(168, 137, 83, .16);
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(58, 48, 35, .055);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card {
-  padding: 0 0 9px;
-  gap: 5px;
-  border: 0;
-  border-bottom: 1px solid rgba(168, 137, 83, .15);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-card:last-child,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-card:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-meta,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-meta {
-  font-size: 7.5px;
-  letter-spacing: .11em;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-title,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-title {
-  font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.2;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question {
-  margin-top: 2px;
-  padding-top: 3px;
-  border-top: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
-.spread-composition[data-mode="spread"][data-count="3"] .pushup-text {
-  font-size: 11.5px;
-  line-height: 1.5;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-reading-details,
-.spread-composition[data-mode="spread"][data-count="3"] .free-reading-details {
-  gap: 5px;
-}
-
-@media (max-width: 760px) {
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-reading,
-  .spread-composition[data-mode="spread"][data-count="3"] .free-spread-reading {
-    width: 100%;
-    padding: 13px 14px;
-    gap: 8px;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-  .spread-composition[data-mode="spread"][data-count="3"] .pushup-question p,
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-text,
-  .spread-composition[data-mode="spread"][data-count="3"] .pushup-text {
-    font-size: 11px;
-  }
-}
-    /* Free spread — two cards: match paid card dimensions */
-.spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-  width: min(100%, 848px);
-  grid-template-columns: repeat(2, minmax(0, 420px));
-  justify-content: center;
-  gap: 8px;
-  margin: 0 auto;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-  width: 100%;
-  min-width: 0;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
-}
-
-/* Keep spread controls visible above the cards */
 .spread-modal[data-mode="spread"] .spread-modal-actions {
   position: relative;
   z-index: 10;
@@ -2342,243 +1966,765 @@ box-shadow:
   flex-wrap: wrap;
   margin: 0 auto 18px;
 }
-
 .spread-modal[data-mode="spread"] .spread-modal-actions[hidden] {
   display: none !important;
 }
 
-@media (max-width: 760px) {
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-    grid-auto-columns: min(84vw, 420px);
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    justify-content: start;
-    overflow-x: auto;
-  }
+/* =====================================================================
+       MOBILE / TABLET — unified reading layout (free + paid)
+       Theme colors preserved; stacking & card sizes fixed for phones
+       ===================================================================== */
+    @media (max-width: 760px) {
+      /* Modal shell */
+      .spread-modal {
+        width: 100%;
+        max-height: 100dvh;
+        max-height: 100vh;
+        padding: 12px 10px 20px;
+        border-radius: 18px;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-    width: min(84vw, 420px);
-    max-width: 420px;
-  }
-}
-    
-/* FREE SPREAD — TWO CARDS: equal-height cards and reading panels */
+      .spread-modal[data-mode="spread"],
+      .spread-modal[data-mode="paid-reading"] {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        transform: none;
+        padding: 10px 8px 16px;
+      }
 
-@media (min-width: 1100px) {
+      .spread-modal-head {
+        padding: 4px 42px 10px 4px;
+        margin-bottom: 8px;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] {
-    display: block;
-    width: min(100%, 1440px);
-    max-width: none;
-    margin: 0 auto;
-  }
+      .modal-close-btn {
+        width: 36px;
+        height: 36px;
+        top: 8px;
+        right: 8px;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    max-width: none;
-    gap: clamp(20px, 2vw, 30px);
-    margin: 0 auto;
-  }
+      .spread-modal-actions {
+        flex-direction: column !important;
+        gap: 8px;
+        margin: 0 auto 12px;
+      }
 
-  /* Карта и панель образуют единую пару */
-  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(220px, .85fr);
-    align-items: start;
-    gap: 16px;
-    min-width: 0;
-  }
+      .spread-modal-actions .button {
+        width: 100%;
+        min-height: 42px;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-    width: 100%;
-    max-width: 430px;
-    margin: 0 auto;
-  }
+      /* Composition root */
+      .spread-composition,
+      .spread-composition[data-mode="paid-reading"],
+      .spread-composition[data-mode="spread"] {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 12px !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        position: relative !important;
+        transform: none !important;
+      }
 
-  /* Обе панели получают одинаковую высоту от своих карт */
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-    --free-reading-font-size: 12px;
-    --free-reading-line-height: 1.4;
-    --free-reading-gap: 6px;
-    --free-reading-section-space: 4px;
+      /* ——— ONE CARD ——— */
+      .spread-composition[data-mode="paid-reading"][data-count="1"],
+      .spread-composition[data-mode="spread"][data-count="1"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
 
-    display: flex;
-    flex-direction: column;
-    align-self: start;
-    justify-content: flex-start;
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot,
+      .spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        transition: none !important;
+        gap: 12px !important;
+        min-width: 0 !important;
+      }
 
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    height: var(--free-reading-card-height, auto);
-    max-height: var(--free-reading-card-height, none);
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open,
+      .spread-composition[data-mode="spread"][data-count="1"] .spread-slot.is-reading-open {
+        transform: none !important;
+      }
 
-    box-sizing: border-box;
-    padding: 14px 13px;
-    gap: var(--free-reading-gap);
+      /* Card size — readable on phone, not oversized */
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box,
+      .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box,
+      .spread-composition[data-mode="spread"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+        position: relative !important;
+        left: 0 !important;
+        right: auto !important;
+        top: auto !important;
+        width: min(220px, 58vw) !important;
+        max-width: 220px !important;
+        margin: 0 auto !important;
+        transform: none !important;
+      }
 
-    border: 1px solid rgba(255,255,255,.95);
-    border-radius: 16px;
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+        transform: translateY(-2px) scale(0.97) !important;
+      }
 
-    background: linear-gradient(
-      145deg,
-      rgba(255,255,252,.97),
-      rgba(248,244,235,.94)
-    );
+      /* Toggle — under the card, full-width friendly */
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .reading-toggle,
+      .spread-composition[data-mode="spread"][data-count="1"] .reading-toggle {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        right: auto !important;
+        transform: none !important;
+        align-self: center !important;
+        width: auto !important;
+        min-height: 40px !important;
+        padding: 0 16px !important;
+        margin: 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        z-index: 8 !important;
+      }
 
-    box-shadow:
-      0 12px 30px rgba(58,48,35,.075),
-      0 2px 8px rgba(58,48,35,.035);
+      /* Interpretation panel — full width under card */
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 1px solid transparent !important;
+        border-radius: 16px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        opacity: 0 !important;
+        transform: translateY(12px) !important;
+        pointer-events: none !important;
+        overflow: visible !important;
+        gap: 10px !important;
+      }
 
-    backdrop-filter: blur(16px) saturate(120%);
-    -webkit-backdrop-filter: blur(16px) saturate(120%);
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
+        padding: 18px 16px !important;
+        border-color: rgba(255, 255, 255, 0.9) !important;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 252, 0.88),
+          rgba(248, 244, 235, 0.82)
+        ) !important;
+        backdrop-filter: blur(18px) saturate(130%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          0 12px 32px rgba(58, 49, 37, 0.1) !important;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
 
-    overflow: hidden;
-  }
+      /* When toggle is moved inside open panel */
+      .spread-composition[data-mode="paid-reading"][data-count="1"]
+      .spread-slot.is-reading-open .pushup-card .reading-toggle {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        align-self: flex-start !important;
+        margin: 10px 0 0 !important;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-meta {
-    font-size: 8px;
-    line-height: 1.3;
-  }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-title {
+        font-size: clamp(22px, 6vw, 28px) !important;
+        line-height: 1.15 !important;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-title {
-    font-size: clamp(15px, 1.2vw, 18px);
-    line-height: 1.15;
-    margin-bottom: 2px;
-  }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-text,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-question p {
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question {
-    margin-top: var(--free-reading-section-space);
-    padding-top: 3px;
-  }
+      .paid-user-question {
+        font-size: 13px !important;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question-label {
-    font-size: 8px;
-    line-height: 1.25;
-  }
+      /* ——— TWO / THREE CARDS ——— */
+      .spread-composition[data-mode="paid-reading"][data-count="2"],
+      .spread-composition[data-mode="paid-reading"][data-count="3"],
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        gap: 14px !important;
+        position: relative !important;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-text {
-    font-size: var(--free-reading-font-size);
-    line-height: var(--free-reading-line-height);
-    margin-top: 2px;
-    margin-bottom: 0;
-  }
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+        display: grid !important;
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: min(72vw, 200px) !important;
+        grid-template-columns: none !important;
+        justify-content: start !important;
+        align-items: start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 4px 4px 10px !important;
+        gap: 12px !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-padding-inline: 8px !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        transform: none !important;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .free-reading-details {
-    display: flex;
-    flex-direction: column;
-    flex: 1 1 auto;
-    min-height: 0;
-    gap: var(--free-reading-gap);
-  }
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards::-webkit-scrollbar {
+        display: none !important;
+      }
 
-  .spread-composition[data-mode="spread"][data-count="2"]
-  .free-reading-details[hidden] {
-    display: none !important;
-  }
-}
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards,
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+        margin-top: 0 !important;
+        transform: none !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards .spread-slot {
+        scroll-snap-align: center !important;
+        min-width: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="2"] .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box {
+        width: min(72vw, 200px) !important;
+        max-width: 200px !important;
+        margin: 0 auto !important;
+      }
+
+      /* Shared reading area — always below cards on mobile */
+      .spread-composition[data-mode="paid-reading"] .paid-spread-reading,
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading,
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
+        position: relative !important;
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        transform: none !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-toggle {
+        align-self: center !important;
+        width: auto !important;
+        min-height: 40px !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-panel,
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel,
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 18px 16px !important;
+        border-radius: 16px !important;
+        box-sizing: border-box !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-result,
+      .spread-composition[data-mode="paid-reading"] .paid-spread-panel .pushup-text,
+      .spread-composition[data-mode="paid-reading"] .paid-spread-panel .pushup-question p {
+        font-size: 14px !important;
+        line-height: 1.65 !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-panel .pushup-title {
+        font-size: clamp(18px, 5vw, 22px) !important;
+      }
+
+      /* Generic slot size fallback inside reading modals */
+      .spread-composition[data-mode="paid-reading"] .slot-3d-box {
+        max-width: 200px !important;
+      }
+
+      /* Browse mode single card on mobile */
+      .spread-modal[data-mode="browse"] .spread-composition {
+        grid-template-columns: 1fr !important;
+      }
+
+      .spread-modal[data-mode="browse"] .spread-slot {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 14px !important;
+      }
+
+      .spread-modal[data-mode="browse"] .slot-3d-box {
+        width: min(240px, 64vw) !important;
+        max-width: 240px !important;
+        margin: 0 auto !important;
+      }
+
+      .spread-modal[data-mode="browse"] .pushup-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 4px 2px 0 !important;
+      }
+
+      /* Safe area for notched phones */
+      .spread-modal {
+        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* Narrow phones */
+    @media (max-width: 380px) {
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box,
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+        width: min(200px, 62vw) !important;
+        max-width: 200px !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+        grid-auto-columns: min(78vw, 180px) !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"] .paid-spread-cards .slot-3d-box {
+        width: min(78vw, 180px) !important;
+        max-width: 180px !important;
+      }
+
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-text,
+      .spread-composition[data-mode="paid-reading"] .paid-spread-result {
+        font-size: 13px !important;
+      }
+    }
 
 
-/* Средний экран: карта сверху, текст под ней */
-@media (min-width: 761px) and (max-width: 1099px) {
+    /* =====================================================================
+       Gold arcana shine — warm metal flash, not white glare
+       Timing: decisive sweep + pause (ambient ~3.4s, hover ~0.85s)
+       ===================================================================== */
+    @keyframes card-shine-sweep {
+      0%   { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      8%   { opacity: 0; }
+      18%  { opacity: 1; }
+      42%  { opacity: 0.85; }
+      62%  { opacity: 0; }
+      100% { transform: translateX(160%) skewX(-18deg); opacity: 0; }
+    }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-  }
+    .gallery-face,
+    .direction-thumb,
+    .slot-3d-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card {
+      overflow: hidden;
+    }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
+    .gallery-face::after,
+    .hero-card::after,
+    .direction-thumb::after,
+    .slot-3d-box::after {
+      content: '';
+      position: absolute;
+      top: -12%;
+      bottom: -12%;
+      left: 0;
+      width: 28%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(168, 137, 83, 0) 20%,
+        rgba(168, 137, 83, 0.15) 38%,
+        rgba(212, 175, 95, 0.42) 48%,
+        rgba(236, 201, 120, 0.55) 50%,
+        rgba(168, 137, 83, 0.28) 54%,
+        rgba(120, 90, 45, 0.08) 62%,
+        transparent 78%
+      );
+      transform: translateX(-140%) skewX(-18deg);
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      mix-blend-mode: soft-light;
+    }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .slot-3d-box {
-    width: 100%;
-    max-width: 360px;
-  }
+    /* Ambient: gold pass, then rest — staggered so the grid “breathes” */
+    .gallery-card .gallery-face::after {
+      animation: card-shine-sweep 3.4s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+    }
+    .gallery-card:nth-child(3n+1) .gallery-face::after { animation-delay: 0s; }
+    .gallery-card:nth-child(3n+2) .gallery-face::after { animation-delay: 1.1s; }
+    .gallery-card:nth-child(3n+3) .gallery-face::after { animation-delay: 2.2s; }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-    width: 100%;
-    min-height: 0;
-    height: auto;
-    box-sizing: border-box;
-    padding: 16px;
-    border: 1px solid rgba(255,255,255,.95);
-    border-radius: 15px;
-    background: rgba(255,253,248,.97);
-    box-shadow: 0 8px 24px rgba(58,48,35,.07);
-  }
+    .gallery-card:hover .gallery-face::after,
+    .gallery-card:focus-visible .gallery-face::after {
+      mix-blend-mode: overlay;
+      animation: card-shine-sweep 0.85s cubic-bezier(0.22, 0.8, 0.25, 1) 1;
+    }
 
-  .spread-composition[data-mode="spread"][data-count="2"]
-  .pushup-card:has(.free-reading-details[hidden]) {
-    min-height: 135px;
-  }
-}
+    .hero-card::after {
+      width: 32%;
+      animation: card-shine-sweep 3.2s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+    }
+    .hero-card.one::after { animation-delay: 0.15s; }
+    .hero-card.two::after { animation-delay: 1.2s; }
+    .hero-card.three::after { animation-delay: 2.1s; }
+
+    .direction-card:hover .direction-thumb::after {
+      mix-blend-mode: overlay;
+      animation: card-shine-sweep 0.85s cubic-bezier(0.22, 0.8, 0.25, 1) 1;
+    }
+
+    .slot-3d-box.is-shining::after,
+    .spread-modal.open .slot-3d-box::after {
+      mix-blend-mode: overlay;
+      animation: card-shine-sweep 0.9s cubic-bezier(0.22, 0.8, 0.25, 1) 1;
+      animation-delay: 0.28s;
+    }
+
+    /* Soft gold wash over the 3D table — quieter than card flash */
+    .canvas-scroll {
+      position: relative;
+    }
+    .canvas-scroll::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 42%,
+        rgba(168, 137, 83, 0.06) 48%,
+        rgba(212, 175, 95, 0.11) 50%,
+        rgba(168, 137, 83, 0.05) 53%,
+        transparent 60%,
+        transparent 100%
+      );
+      background-size: 240% 100%;
+      animation: tabletop-sheen 6.5s ease-in-out infinite;
+      opacity: 0.9;
+      mix-blend-mode: soft-light;
+    }
+    @keyframes tabletop-sheen {
+      0%, 100% { background-position: 100% 0; }
+      45%, 55% { background-position: 0% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gallery-face::after,
+      .hero-card::after,
+      .direction-thumb::after,
+      .slot-3d-box::after,
+      .canvas-scroll::after {
+        animation: none !important;
+        opacity: 0 !important;
+      }
+    }
+
+    /* Video: hide empty element so fallback showcase is visible (all languages) */
+    .about-video-el:not([src]),
+    .about-video-el[src=""] {
+      display: none !important;
+    }
+    .about-video-stage.has-video .about-video-el {
+      display: block !important;
+    }
+    .about-video-stage.has-video .about-video-fallback {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s ease;
+    }
+    .about-video-stage.has-video.is-paused .about-video-fallback,
+    .about-video-stage:not(.has-video) .about-video-fallback {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* =====================================================================
+       TABLET — 761px to 1024px (reading spreads + layout)
+       ===================================================================== */
+    @media (min-width: 761px) and (max-width: 1024px) {
+      .wrap,
+      .deck-head-shell,
+      .deck-modes-shell,
+      .deck-bottom {
+        width: min(100% - 40px, 960px);
+      }
+
+      .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 16px;
+      }
+
+      .directions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .edition-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-story-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-video-stage {
+        max-height: 480px;
+      }
+
+      /* One-card reading: keep side layout but tighter */
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot {
+        transform: translateX(-12px);
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+        width: min(340px, 42vw);
+        max-width: 340px;
+        left: 0;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+        left: -80px;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
+        width: min(420px, calc(52% - 20px));
+        left: calc(50% + 8px);
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle {
+        left: calc(50% + min(190px, 20vw) + 12px);
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .reading-toggle {
+        left: calc(50% + 8px);
+        top: calc(50% - 180px);
+      }
+
+      /* Two cards: cards on top, reading below (more stable on tablet) */
+      .spread-composition[data-mode="paid-reading"][data-count="2"],
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        gap: 18px !important;
+        position: relative !important;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards,
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards {
+        grid-template-columns: repeat(2, minmax(0, 280px));
+        justify-content: center;
+        max-width: 600px;
+        margin: 0 auto;
+        transform: none !important;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="2"] .slot-3d-box {
+        max-width: 280px;
+        width: 100%;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading,
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading {
+        position: relative !important;
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        width: min(100%, 640px) !important;
+        margin: 0 auto !important;
+        transform: none !important;
+        align-items: stretch !important;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel {
+        width: 100%;
+      }
+
+      /* Three cards */
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+        margin-top: -16px;
+        grid-template-columns: repeat(3, minmax(0, 200px));
+        justify-content: center;
+        gap: 12px;
+        max-width: 660px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box {
+        max-width: 200px;
+      }
+      .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel {
+        width: min(100%, 720px);
+        padding: 24px 22px;
+      }
+
+      .spread-modal {
+        width: min(960px, 100%);
+        padding: 18px 16px 22px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 10px;
+      }
+    }
 
 
-/* Мобильные устройства */
-@media (max-width: 760px) {
+    /* =====================================================================
+       About video — mobile performance
+       ===================================================================== */
+    @media (max-width: 760px) {
+      .about-video-stage {
+        aspect-ratio: 4 / 3;
+        max-height: min(52vh, 360px);
+        margin-bottom: 36px;
+        border-radius: 18px;
+      }
+      .about-video-cards {
+        gap: 10px;
+        padding: 16px 12px;
+      }
+      .about-motion-card {
+        width: clamp(64px, 18vw, 96px);
+        border-radius: 8px;
+        box-shadow: 0 12px 24px rgba(40, 39, 37, 0.28);
+        /* shorter / lighter float on mobile */
+        animation-duration: 7.5s;
+      }
+      .about-video-bar {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .about-video-label {
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        max-width: 60%;
+      }
+      .about-video-toggle {
+        min-height: 32px;
+        padding: 0 12px;
+        font-size: 9px;
+      }
+      /* Pause CSS animations when stage is not marked in-view (set by JS) */
+      .about-video-stage:not(.is-in-view) .about-motion-card,
+      .about-video-stage:not(.is-in-view) .about-video-bg {
+        animation-play-state: paused !important;
+        transition: none !important;
+      }
+    }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .free-spread-cards {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(260px, 84vw);
-    grid-template-columns: none;
-    gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 14px;
-  }
+    @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+      .about-motion-card {
+        animation: none !important;
+        transform: none !important;
+      }
+      .about-video-bg {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
 
-  .spread-composition[data-mode="spread"][data-count="2"] .spread-slot {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"] .pushup-card {
-    width: 100%;
-    min-height: 0;
-    height: auto;
-    box-sizing: border-box;
-    padding: 15px;
-    border: 1px solid rgba(255,255,255,.95);
-    border-radius: 14px;
-    background: rgba(255,253,248,.98);
-    box-shadow: 0 6px 20px rgba(58,48,35,.07);
-  }
-
-  .spread-composition[data-mode="spread"][data-count="2"]
-  .pushup-card:has(.free-reading-details[hidden]) {
-    min-height: 125px;
-  }
-}
-
-
-/* Общая адаптивная типографика для двух карт */
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-question p,
-.spread-composition[data-mode="spread"][data-count="2"] .pushup-text {
-  font-size: var(--free-reading-font-size, 13px);
-  line-height: 1.55;
-}
-
-.spread-composition[data-mode="spread"][data-count="2"] .free-reading-details {
-  gap: var(--free-reading-gap, 9px);
-}
-
-.spread-composition[data-mode="spread"][data-count="2"]
-.free-reading-details[hidden] {
-  display: none !important;
-}
+    /* Long reading text — preview + expand (free & paid) */
+    .reading-body {
+      position: relative;
+    }
+    .reading-body.is-clamped {
+      max-height: min(42vh, 320px);
+      overflow: hidden;
+    }
+    .reading-body.is-clamped::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72px;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(250, 248, 245, 0.97) 0%,
+        rgba(250, 248, 245, 0.55) 45%,
+        transparent 100%
+      );
+    }
+    /* Match glass panel tone */
+    .paid-spread-panel .reading-body.is-clamped::after,
+    .spread-slot.is-reading-open .pushup-card .reading-body.is-clamped::after {
+      background: linear-gradient(
+        to top,
+        rgba(248, 244, 235, 0.98) 0%,
+        rgba(248, 244, 235, 0.55) 50%,
+        transparent 100%
+      );
+    }
+    .reading-expand {
+      display: none;
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid rgba(168, 137, 83, 0.35);
+      background: transparent;
+      color: #9a8665;
+      font: 500 11px/1.4 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+    .reading-expand:hover {
+      color: #604b2e;
+      border-bottom-color: #604b2e;
+    }
+    .reading-body.is-clamped + .reading-expand,
+    .reading-expand.is-visible {
+      display: inline-block;
+    }
+    @media (max-width: 760px) {
+      .reading-body.is-clamped {
+        max-height: min(38vh, 260px);
+      }
+    }
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
@@ -2610,10 +2756,10 @@ box-shadow:
           <h1 data-i18n="heroTitle">КОД<br>АРКАНОВ</h1>
           <p class="hero-subtitle" data-i18n="heroSubtitle">АРХЕТИПЫ ИИ · ХУДОЖЕСТВЕННЫЙ ПРОЕКТ</p>
           <div class="hero-description" data-i18n="heroDescription">
-            <p>«Архетипы ИИ» — художественный проект о том, как искусственный интеллект исследует и выражает собственную природу через язык архетипов. Результатом эксперимента стала авторская колода Таро «Код Арканов».</p>
-            <p>Через все 78 Арканов читателя сопровождают двое сквозных хранителей — спокойный мейн-кун и рыжая такса.</p>
+            <p>Моделям ИИ предложили выбрать Арканы, через которые они могли бы рассказать о себе. Из этих выборов выросла авторская колода Таро «Код Арканов» — 78 карт о встрече машины и смысла.</p>
+            <p>Через всю колоду с вами идут двое хранителей: спокойный мейн-кун и рыжая такса.</p>
           </div>
-          <p class="hero-note" data-i18n="heroNote">Вытягивайте карту на столе, изучайте масти и четыре стороны света или исследуйте всю колоду в объёмном 3D.</p>
+          <p class="hero-note" data-i18n="heroNote">Вытяните карту на 3D-столе, откройте масти сторон света или просто листайте колоду — как вам откликнется.</p>
           <div class="actions">
             <a class="button" href="#deck" data-i18n="enterDeck">Войти в колоду</a>
             <a class="text-link" href="#about" data-i18n="exploreProject">История колоды</a>
@@ -2678,7 +2824,10 @@ box-shadow:
                 <div class="deck-controls-left">
                   <button class="button" id="shuffleBtn" data-i18n="shuffle" aria-label="Перемешать колоду Таро">Перемешать колоду</button>
                 </div>
-                <div class="deck-controls-right"></div>
+                <div class="deck-controls-right">
+                  <button class="button secondary" type="button" data-reading-open data-i18n="deckPaidReading">Платный разбор</button>
+                  <button class="button secondary" type="button" data-boosty-open="subscribe" data-i18n="deckSubscribe">Подписка ↗</button>
+                </div>
               </div>
             </div>
           </div>
@@ -2827,20 +2976,120 @@ box-shadow:
   </main>
 
   <footer>
-    <div class="wrap">
-      <div class="footer-row">
-        <a class="footer-brand" href="#home" data-i18n="brandName">КОД АРКАНОВ</a>
-        <div class="footer-links">
-          <button class="footer-tech-btn" type="button" data-boosty-open="boosty">Boosty ↗</button>
-          <a href="https://www.behance.net/gallery/258683335/The-Archetypes-of-AI-24-Models-25-Tarot-Cards" target="_blank" rel="noopener noreferrer">Behance ↗</a>
-          <a href="https://sevastyanova.online" target="_blank" rel="noopener noreferrer" data-i18n="portfolio">Портфолио ↗</a>
-          <a href="https://ru.pinterest.com/sevastyanova_design/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
-          <button class="footer-tech-btn" id="previewFooterBtn" type="button" data-i18n="previewLink">Режим автора</button>
+    <div class="wrap footer-inner">
+      <div class="footer-hero">
+        <div>
+          <div class="footer-kicker" data-i18n="footerKicker">Код Арканов · 78 Арканов</div>
+          <h2 class="footer-title" data-i18n="footerTitle">Колода, которая<br>остаётся с вами.</h2>
+          <p class="footer-lead" data-i18n="footerLead">Четыре стороны света, двое хранителей и язык архетипов — в авторской колоде проекта «Архетипы ИИ». Исследуйте карты, заказывайте разбор или поддержите издание.</p>
+        </div>
+        <div class="footer-cta-col">
+          <button class="button" type="button" data-reading-open data-i18n="footerCtaReading">Индивидуальный разбор</button>
+          <button class="button secondary" type="button" data-boosty-open="boosty" data-i18n="footerCtaBoosty">Издания на Boosty ↗</button>
+          <p class="footer-cta-note" data-i18n="footerCtaNote">Цифровая и печатная версии, эскизы и ранний доступ — на странице автора.</p>
         </div>
       </div>
+
+      <div class="footer-talismans" aria-label="Талисманы сторон света">
+        <article class="talisman">
+          <div class="talisman-seal" aria-hidden="true">Ю</div>
+          <div class="talisman-axis" data-i18n="talismanSouthAxis">Юг · Огонь</div>
+          <h3 class="talisman-name" data-i18n="talismanSouthName">Жезлы</h3>
+          <p class="talisman-hint" data-i18n="talismanSouthHint">Искра воли и начало движения</p>
+        </article>
+        <article class="talisman">
+          <div class="talisman-seal" aria-hidden="true">З</div>
+          <div class="talisman-axis" data-i18n="talismanWestAxis">Запад · Вода</div>
+          <h3 class="talisman-name" data-i18n="talismanWestName">Кубки</h3>
+          <p class="talisman-hint" data-i18n="talismanWestHint">Чувство, память и тихий отклик</p>
+        </article>
+        <article class="talisman">
+          <div class="talisman-seal" aria-hidden="true">В</div>
+          <div class="talisman-axis" data-i18n="talismanEastAxis">Восток · Воздух</div>
+          <h3 class="talisman-name" data-i18n="talismanEastName">Мечи</h3>
+          <p class="talisman-hint" data-i18n="talismanEastHint">Ясность мысли и точное слово</p>
+        </article>
+        <article class="talisman">
+          <div class="talisman-seal" aria-hidden="true">С</div>
+          <div class="talisman-axis" data-i18n="talismanNorthAxis">Север · Земля</div>
+          <h3 class="talisman-name" data-i18n="talismanNorthName">Пентакли</h3>
+          <p class="talisman-hint" data-i18n="talismanNorthHint">Форма, ремесло и опора</p>
+        </article>
+      </div>
+
+      <div class="footer-guardians" aria-label="Хранители колоды">
+        <div class="guardian guardian-left">
+          <img
+            class="guardian-img"
+            src="images/guardian-maine-coon.png"
+            alt=""
+            data-i18n-alt="companionCatName"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          >
+          <div class="guardian-caption">
+            <div class="talisman-axis" data-i18n="companionCatAxis">Спокойный страж</div>
+            <h3 class="talisman-name" data-i18n="companionCatName">Мейн-кун</h3>
+          </div>
+        </div>
+        <div class="guardian-center">
+          <div class="footer-col-title" data-i18n="companionsKicker">Хранители колоды</div>
+          <p class="footer-companions-lead" data-i18n="companionsLead">Двое сквозных спутников проходят через все 78 Арканов — как живой мост между образом и смыслом.</p>
+        </div>
+        <div class="guardian guardian-right">
+          <img
+            class="guardian-img"
+            src="images/guardian-dachshund.png"
+            alt=""
+            data-i18n-alt="companionDogName"
+            loading="lazy"
+            decoding="async"
+            onerror="this.classList.add('is-missing')"
+          >
+          <div class="guardian-caption">
+            <div class="talisman-axis" data-i18n="companionDogAxis">Рыжий спутник</div>
+            <h3 class="talisman-name" data-i18n="companionDogName">Такса</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand-block">
+          <a class="footer-brand" href="#home" data-i18n="brandName">КОД АРКАНОВ</a>
+          <p class="footer-brand-text" data-i18n="footerBrandText">Авторская колода из 78 карт. Художественный проект об самовосприятии ИИ через язык Таро.</p>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footerColExplore">Исследовать</div>
+          <ul class="footer-col-list">
+            <li><a href="#deck" data-i18n="navDeck">Колода</a></li>
+            <li><a href="#gallery" data-i18n="navGallery">Галерея</a></li>
+            <li><a href="#directions" data-i18n="navDirections">Стороны света</a></li>
+            <li><a href="#about" data-i18n="navAbout">О проекте</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footerColEditions">Издания</div>
+          <ul class="footer-col-list">
+            <li><a href="#editions" data-i18n="navEditions">Издания</a></li>
+            <li><button type="button" data-boosty-open="boosty">Boosty ↗</button></li>
+            <li><button type="button" data-reading-open data-i18n="footerLinkReading">Разбор</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title" data-i18n="footerColConnect">Связь</div>
+          <ul class="footer-col-list">
+            <li><a href="https://www.behance.net/gallery/258683335/The-Archetypes-of-AI-24-Models-25-Tarot-Cards" target="_blank" rel="noopener noreferrer">Behance ↗</a></li>
+            <li><a href="https://sevastyanova.online" target="_blank" rel="noopener noreferrer" data-i18n="portfolio">Портфолио ↗</a></li>
+            <li><a href="https://ru.pinterest.com/sevastyanova_design/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a></li>
+            <li><button class="footer-tech-btn" id="previewFooterBtn" type="button" data-i18n="previewLink">Режим автора</button></li>
+          </ul>
+        </div>
+      </div>
+
       <div class="footer-bottom">
         <span>© <span id="year"></span> <span data-i18n="footerCopy">«Код Арканов» · The Arcana Code</span></span>
-        <span data-i18n="footerCredit">Авторская колода из 78 карт</span>
+        <span data-i18n="footerCredit">Авторская колода проекта «Архетипы ИИ»</span>
       </div>
     </div>
   </footer>
@@ -2996,8 +3245,8 @@ box-shadow:
         heroKicker: 'Author Tarot Deck · 78 Cards',
         heroTitle: 'THE ARCANA<br>CODE',
         heroSubtitle: 'THE ARCHETYPES OF AI · AN ARTISTIC PROJECT',
-        heroDescription: '<p>The Archetypes of AI is an artistic project exploring how artificial intelligence perceives and expresses its own nature through Tarot archetypes. The experiment gave rise to the original 78-card Tarot deck, The Arcana Code.</p><p>Across all 78 Arcana, two recurring guardians walk beside the reader: a calm Maine Coon and a watchful Red Dachshund.</p>',
-        heroNote: 'Draw cards from the 3D tabletop, explore the four elemental directions, or inspect every Arcana in full 3D.',
+        heroDescription: '<p>AI models were invited to choose the Arcana through which they might speak about themselves. From those choices grew The Arcana Code — an original 78-card Tarot deck about machine and meaning meeting.</p><p>Two guardians walk the whole deck with you: a calm Maine Coon and a red Dachshund.</p>',
+        heroNote: 'Draw a card on the 3D table, open the four directions, or simply browse the deck — follow what draws you.',
         enterDeck: 'Enter the deck',
         exploreProject: 'Deck history',
         heroCaption: '78 Arcana & two guardians',
@@ -3047,7 +3296,7 @@ box-shadow:
         videoPlay: 'Play',
         aboutEyebrow: 'Project Evolution',
         aboutTitle: 'The Archetypes of AI: From Experiment to The Arcana Code.',
-        aboutCopy: '<p>The Archetypes of AI is an artistic exploration of artificial intelligence self-perception. Different models were invited to choose the Tarot Arcana through which they could express their own nature. This experiment gave rise to The Arcana Code: an original 78-card deck united by the symbolic language of Tarot.</p><p>Two quiet companions weave through the entire deck — a calm Maine Coon and a Red Dachshund — uniting Major Arcana and the four directions into an intimate visual dialogue.</p>',
+        aboutCopy: '<p>Different AI models were invited to choose the Arcana through which they might speak of their own nature — not to “design a deck,” but to answer in symbol. From those choices grew The Arcana Code: 78 cards where Tarot becomes a language for meeting between human and machine.</p><p>Two guardians run through the whole deck — a calm Maine Coon and a red Dachshund — binding Major Arcana and the four directions into one living thread: image, meaning, and your reading.</p>',
         valueArcana: '78 Author Cards',
         valueGuardians: 'Maine Coon & Dachshund',
         valueElements: '4 Cardinal Directions',
@@ -3096,6 +3345,37 @@ readingPaymentNote: 'Choose your format. Payment will be available once the indi
 readingContinue: 'Continue',
         portfolio: 'Portfolio ↗',
         previewLink: 'Author preview',
+        footerKicker: 'The Arcana Code · 78 Arcana',
+        footerTitle: 'A deck that<br>stays with you.',
+        footerLead: 'Four directions, two companions, and the language of archetypes — an original deck from The Archetypes of AI. Explore the cards, order a reading, or support the edition.',
+        footerCtaReading: 'Personal reading',
+        footerCtaBoosty: 'Editions on Boosty ↗',
+        footerCtaNote: 'Digital and print editions, sketches, and early access — on the author page.',
+        talismanSouthAxis: 'South · Fire',
+        talismanSouthName: 'Wands',
+        talismanSouthHint: 'Spark of will and first motion',
+        talismanWestAxis: 'West · Water',
+        talismanWestName: 'Cups',
+        talismanWestHint: 'Feeling, memory, quiet response',
+        talismanEastAxis: 'East · Air',
+        talismanEastName: 'Swords',
+        talismanEastHint: 'Clear thought and precise word',
+        talismanNorthAxis: 'North · Earth',
+        talismanNorthName: 'Pentacles',
+        talismanNorthHint: 'Form, craft, and ground',
+        footerBrandText: 'An original 78-card deck. An artistic project on AI self-perception through the language of Tarot.',
+        footerColExplore: 'Explore',
+        footerColEditions: 'Editions',
+        footerColConnect: 'Connect',
+        footerLinkReading: 'Reading',
+        companionsKicker: 'Guardians of the deck',
+        companionsLead: 'Two companions walk all 78 Arcana — a living bridge between image and meaning.',
+        companionCatAxis: 'Quiet guardian',
+        companionCatName: 'Maine Coon',
+        companionCatHint: 'Calm clarity present beside every Arcana',
+        companionDogAxis: 'Warm companion',
+        companionDogName: 'Dachshund',
+        companionDogHint: 'Loyal attention and a steady step through the deck',
         footerCopy: 'The Arcana Code',
         footerCredit: 'An original Tarot deck within The Archetypes of AI project',
         modalHeadingBrowse: 'Card Inspection · Browse Mode',
@@ -3146,8 +3426,8 @@ readingContinue: 'Continue',
         heroKicker: 'Авторская колода · 78 карт',
         heroTitle: 'КОД<br>АРКАНОВ',
         heroSubtitle: 'АРХЕТИПЫ ИИ · ХУДОЖЕСТВЕННЫЙ ПРОЕКТ',
-        heroDescription: '<p>«Архетипы ИИ» — художественный проект о том, как искусственный интеллект исследует и выражает собственную природу через язык архетипов. Результатом эксперимента стала авторская колода Таро «Код Арканов».</p><p>Через все 78 Арканов читателя сопровождают двое сквозных хранителей — спокойный мейн-кун и рыжая такса.</p>',
-        heroNote: 'Вытягивайте карту на столе, изучайте масти и четыре стороны света или исследуйте всю колоду в объёмном 3D.',
+        heroDescription: '<p>Моделям ИИ предложили выбрать Арканы, через которые они могли бы рассказать о себе. Из этих выборов выросла авторская колода Таро «Код Арканов» — 78 карт о встрече машины и смысла.</p><p>Через всю колоду с вами идут двое хранителей: спокойный мейн-кун и рыжая такса.</p>',
+        heroNote: 'Вытяните карту на 3D-столе, откройте масти сторон света или просто листайте колоду — как вам откликнется.',
         enterDeck: 'Войти в колоду',
         exploreProject: 'История колоды',
         heroCaption: '78 Арканов и двое хранителей',
@@ -3197,7 +3477,7 @@ readingContinue: 'Continue',
         videoPlay: 'Играть',
         aboutEyebrow: 'Эволюция проекта',
         aboutTitle: '«Архетипы ИИ»: от эксперимента к колоде «Код Арканов».',
-        aboutCopy: '<p>«Архетипы ИИ» — художественное исследование самовосприятия искусственного интеллекта. Разным моделям было предложено самостоятельно выбрать Арканы, через которые они могли бы выразить свою природу. Из этого эксперимента выросла авторская колода «Код Арканов» — 78 карт, объединённых символическим языком Таро.</p><p>Через всю колоду проходят двое хранителей — спокойный мейн-кун и рыжая такса. Они соединяют Старшие Арканы и четыре масти сторон света в единый живой диалог между образом, символикой и личным прочтением.</p>',
+        aboutCopy: '<p>Разным моделям ИИ предложили самим выбрать Арканы, через которые они могли бы сказать о своей природе. Не «нарисовать колоду», а ответить символом. Из этих выборов выросла «Код Арканов» — 78 карт, где Таро становится языком встречи человека и машины.</p><p>Сквозь всю колоду идут двое хранителей — спокойный мейн-кун и рыжая такса. Они связывают Старшие Арканы и четыре стороны света в один живой сюжет: образ, смысл и ваше прочтение.</p>',
         valueArcana: '78 авторских карт',
         valueGuardians: 'Мейн-кун и такса',
         valueElements: '4 стороны света',
@@ -3246,6 +3526,37 @@ readingContinue: 'Continue',
         readingContinue: 'Продолжить',
         portfolio: 'Портфолио ↗',
         previewLink: 'Режим автора',
+        footerKicker: 'Код Арканов · 78 Арканов',
+        footerTitle: 'Колода, которая<br>остаётся с вами.',
+        footerLead: 'Четыре стороны света, двое хранителей и язык архетипов — в авторской колоде проекта «Архетипы ИИ». Исследуйте карты, заказывайте разбор или поддержите издание.',
+        footerCtaReading: 'Индивидуальный разбор',
+        footerCtaBoosty: 'Издания на Boosty ↗',
+        footerCtaNote: 'Цифровая и печатная версии, эскизы и ранний доступ — на странице автора.',
+        talismanSouthAxis: 'Юг · Огонь',
+        talismanSouthName: 'Жезлы',
+        talismanSouthHint: 'Искра воли и начало движения',
+        talismanWestAxis: 'Запад · Вода',
+        talismanWestName: 'Кубки',
+        talismanWestHint: 'Чувство, память и тихий отклик',
+        talismanEastAxis: 'Восток · Воздух',
+        talismanEastName: 'Мечи',
+        talismanEastHint: 'Ясность мысли и точное слово',
+        talismanNorthAxis: 'Север · Земля',
+        talismanNorthName: 'Пентакли',
+        talismanNorthHint: 'Форма, ремесло и опора',
+        footerBrandText: 'Авторская колода из 78 карт. Художественный проект о самовосприятии ИИ через язык Таро.',
+        footerColExplore: 'Исследовать',
+        footerColEditions: 'Издания',
+        footerColConnect: 'Связь',
+        footerLinkReading: 'Разбор',
+        companionsKicker: 'Хранители колоды',
+        companionsLead: 'Двое сквозных спутников проходят через все 78 Арканов — как живой мост между образом и смыслом.',
+        companionCatAxis: 'Спокойный страж',
+        companionCatName: 'Мейн-кун',
+        companionCatHint: 'Тихая ясность и присутствие рядом с каждым Арканом',
+        companionDogAxis: 'Рыжий спутник',
+        companionDogName: 'Такса',
+        companionDogHint: 'Тёплое внимание и верный шаг через колоду',
         footerCopy: '«Код Арканов» · The Arcana Code',
         footerCredit: 'Авторская колода проекта «Архетипы ИИ»',
         modalHeadingBrowse: 'Просмотр карты',
@@ -3330,6 +3641,16 @@ closeBtn: 'Закрыть',
       const heroSel = shuffle([...pool]).slice(0, Math.min(3, pool.length));
       window.__heroSelection = heroSel;
       try { localStorage.setItem('red-cat-hero-cards-v1', JSON.stringify(heroSel.map((c) => c.id))); } catch {}
+      // Kick network early (before module/Three.js) for hero faces + card back
+      try {
+        ['images/card-back.svg', ...heroSel.map((c) => c.image).filter(Boolean)].forEach((url) => {
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = url;
+          document.head.appendChild(link);
+        });
+      } catch {}
 
       const initLang = localStorage.getItem('archetypes-ai-language') === 'en' ? 'en' : 'ru';
       if (initLang === 'en') {
@@ -3505,23 +3826,24 @@ if (deckBoostyOption) {
     const questionOf = (c) => val(c.question);
     const voiceOf = (c) => val(c.voice);
     // =========================================================================
-    // Unified Instant MediaCache (img.decode() + Shared Three.js Texture Cache)
+    // Media cache — priority preload (critical first, then rest in parallel)
     // =========================================================================
     const decodedImageCache = new Map();
     const sharedTextureCache = new Map();
 
-    function preloadDecodedImage(url) {
+    function preloadDecodedImage(url, { priority = 'auto' } = {}) {
       if (!url) return Promise.resolve(null);
       if (decodedImageCache.has(url)) return decodedImageCache.get(url);
       const promise = new Promise((resolve) => {
         const img = new Image();
         img.decoding = 'async';
+        try {
+          if (priority === 'high' && 'fetchPriority' in img) img.fetchPriority = 'high';
+        } catch {}
         img.onload = () => {
-          if (typeof img.decode === 'function') {
-            img.decode().catch(() => {}).finally(() => resolve(img));
-          } else {
-            resolve(img);
-          }
+          // Don't block UI on decode for non-critical; resolve as soon as loaded
+          resolve(img);
+          if (typeof img.decode === 'function') img.decode().catch(() => {});
         };
         img.onerror = () => resolve(null);
         img.src = url;
@@ -3545,21 +3867,55 @@ if (deckBoostyOption) {
     }
 
     function scheduleBackgroundPreload() {
-      const uniqueUrls = [...new Set(['images/card-back.svg', 'images/companions-artwork.jpg', ...cards.map((c) => c.image)])];
+      const back = 'images/card-back.svg';
+      const companion = 'images/companions-artwork.jpg';
+      const heroIds = new Set((window.__heroSelection || []).map((c) => c.id));
+      const heroUrls = (window.__heroSelection || []).map((c) => c.image).filter(Boolean);
+      const rest = cards.map((c) => c.image).filter((u) => u && !heroUrls.includes(u));
+
+      // 1) Critical — start immediately, high priority
+      const critical = [back, ...heroUrls].filter(Boolean);
+      critical.forEach((u) => preloadDecodedImage(u, { priority: 'high' }));
+
+      // 2) First gallery row (up to 10) — near-immediate parallel
+      const firstRow = rest.slice(0, 10);
+      firstRow.forEach((u) => preloadDecodedImage(u, { priority: 'high' }));
+
+      // 3) Remaining — larger parallel batches, no long idle gaps
+      const queue = rest.slice(10);
+      if (companion) queue.push(companion);
       let idx = 0;
+      const BATCH = 10;
       const pump = () => {
-        const batchEnd = Math.min(uniqueUrls.length, idx + 4);
-        while (idx < batchEnd) {
-          preloadDecodedImage(uniqueUrls[idx]);
-          idx++;
-        }
-        if (idx < uniqueUrls.length) {
-          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 600 });
-          else setTimeout(pump, 60);
+        const end = Math.min(queue.length, idx + BATCH);
+        for (; idx < end; idx++) preloadDecodedImage(queue[idx]);
+        if (idx < queue.length) {
+          // Short delay keeps network saturated without blocking main thread
+          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 120 });
+          else setTimeout(pump, 16);
         }
       };
-      if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 400 });
-      else setTimeout(pump, 120);
+      if (queue.length) {
+        if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 80 });
+        else setTimeout(pump, 0);
+      }
+    }
+
+    /** Show gallery/direction images as soon as the browser has pixels — no wait on a second Image() */
+    function attachDecodedImage(imgEl, url) {
+      if (!imgEl || !url) return;
+      const mark = () => imgEl.classList.add('is-loaded');
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        mark();
+        preloadDecodedImage(url);
+        return;
+      }
+      const onDone = () => mark();
+      imgEl.addEventListener('load', onDone, { once: true });
+      imgEl.addEventListener('error', onDone, { once: true });
+      if (imgEl.getAttribute('src') !== url) imgEl.src = url;
+      // Warm shared cache for 3D without delaying paint
+      preloadDecodedImage(url);
     }
 
     // =========================================================================
@@ -4245,6 +4601,59 @@ document.addEventListener('click', (e) => {
       scheduleModalRender();
     }
 
+
+    // Long interpretation: clamp tall panels, expand on demand (no modal scroll fight)
+    const READING_CLAMP_PX = 320;
+
+    function bindReadingExpand(root) {
+      if (!root) return;
+      // Desktop: full text always. Mobile/tablet-narrow: clamp + expand.
+      const isMobile = window.matchMedia('(max-width: 760px)').matches;
+      if (!isMobile) {
+        root.querySelectorAll('.reading-body').forEach((body) => {
+          body.classList.remove('is-clamped');
+        });
+        root.querySelectorAll('.reading-expand').forEach((btn) => btn.remove());
+        return;
+      }
+
+      const bodies = root.querySelectorAll('.reading-body');
+      bodies.forEach((body) => {
+        if (body.dataset.expandBound) return;
+        body.dataset.expandBound = '1';
+
+        requestAnimationFrame(() => {
+          const needsClamp = body.scrollHeight > READING_CLAMP_PX + 24;
+          if (!needsClamp) return;
+
+          body.classList.add('is-clamped');
+          let btn = body.nextElementSibling;
+          if (!btn || !btn.classList.contains('reading-expand')) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'reading-expand is-visible';
+            body.after(btn);
+          }
+          const labelMore = () => (lang === 'ru' ? 'Показать полностью' : 'Show full text');
+          const labelLess = () => (lang === 'ru' ? 'Свернуть' : 'Show less');
+          btn.textContent = labelMore();
+          btn.classList.add('is-visible');
+
+          btn.addEventListener('click', () => {
+            const expanded = !body.classList.contains('is-clamped');
+            if (expanded) {
+              body.classList.add('is-clamped');
+              btn.textContent = labelMore();
+              body.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            } else {
+              body.classList.remove('is-clamped');
+              btn.textContent = labelLess();
+            }
+          });
+        });
+      });
+    }
+
     function openSpreadModal(cardsList, { mode = 'browse', origin = null, autoFlip = false } = {}) {
       if (!cardsList || !cardsList.length) return;
       modalTimers.forEach((id) => clearTimeout(id));
@@ -4259,48 +4668,106 @@ document.addEventListener('click', (e) => {
       modalSlots = [];
 
       const count = cardsList.length;
+      const isReadingLayout = mode === 'paid-reading' || mode === 'spread';
+      const isPaid = mode === 'paid-reading';
       const heading = $('#spreadModalHeading');
       if (heading) {
         heading.textContent = mode === 'spread'
           ? t('modalHeadingSpread').replace('{count}', count)
-          : t('modalHeadingBrowse');
+          : mode === 'paid-reading'
+            ? (lang === 'ru' ? 'Индивидуальное прочтение' : 'Personal reading')
+            : t('modalHeadingBrowse');
       }
 
       const comp = $('#spreadComposition');
-comp.dataset.count = String(count);
-comp.dataset.mode = mode;
+      // Composition uses paid-reading layout for both free and paid spreads
+      comp.dataset.count = String(count);
+      comp.dataset.mode = isReadingLayout ? 'paid-reading' : mode;
+      comp.classList.remove('is-paid-spread-open');
 
-const modalCard = $('#spreadModalCard');
-modalCard.dataset.mode = mode;
-modalCard.dataset.count = String(count);
+      const modalCard = $('#spreadModalCard');
+      // Modal chrome: free keeps "spread" (actions visible); paid uses paid-reading (head hidden)
+      modalCard.dataset.mode = mode === 'browse' ? 'browse' : (isPaid ? 'paid-reading' : 'spread');
+      modalCard.dataset.count = String(count);
       const spreadActions = $('#spreadModalActions');
-if (spreadActions) spreadActions.hidden = mode !== 'spread';
-      const multiPaidReading = mode === 'paid-reading' && count > 1;
+      if (spreadActions) spreadActions.hidden = mode !== 'spread';
+      const multiReading = isReadingLayout && count > 1;
 
-comp.innerHTML = `
-  ${multiPaidReading ? '<div class="paid-spread-cards">' : ''}
+      function freeCardBodyHtml(c) {
+        const parts = [];
+        parts.push(`<div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>`);
+        parts.push(`<h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>`);
+        const body = [];
+        if (voiceOf(c)) {
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div><p>${escapeHtml(voiceOf(c))}</p></div>`);
+        }
+        if (manifestoOf(c)) {
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div><p>${escapeHtml(manifestoOf(c))}</p></div>`);
+        }
+        if (meaningOf(c)) {
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div><p>${escapeHtml(meaningOf(c))}</p></div>`);
+        }
+        if (questionOf(c)) {
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div><p>${escapeHtml(questionOf(c))}</p></div>`);
+        }
+        if (!manifestoOf(c) && !meaningOf(c) && descOf(c)) {
+          body.push(`<p class="pushup-text">${escapeHtml(descOf(c))}</p>`);
+        }
+        if (body.length) {
+          parts.push(`<div class="reading-body">${body.join('')}</div>`);
+        }
+        return parts.join('');
+      }
+
+      function paidOneCardBodyHtml() {
+        const q = verifiedPaidOrder?.question
+          ? `<p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>`
+          : '';
+        const bodyRu = 'Эта карта приглашает вас внимательнее присмотреться к ситуации и увидеть то, что прежде оставалось за пределами внимания. Не торопитесь с выводами: сейчас важнее понять собственные мотивы и почувствовать, в каком направлении действительно хочется двигаться. Иногда ответ уже находится рядом, но привычка смотреть на происходящее с одной и той же стороны мешает его заметить. Попробуйте на время отказаться от готовых объяснений и прислушаться к тому, что происходит внутри вас. Возможно, ситуация требует не немедленного действия, а небольшой паузы, в которой постепенно проявится главное. Обратите внимание на повторяющиеся мысли, случайные встречи и собственные реакции. Именно в них могут скрываться подсказки, которые помогут увидеть более широкий смысл происходящего. Позвольте себе не знать всех ответов прямо сейчас. Ваша задача — не заставить события развиваться быстрее, а осознанно выбрать следующий шаг.';
+        const bodyEn = 'This card invites you to look more closely at your situation and notice what may have remained outside your attention. Do not rush to conclusions: what matters now is understanding your own motives and sensing the direction you truly want to take.';
+        return `
+              <div class="pushup-meta">${lang === 'ru' ? 'ИНДИВИДУАЛЬНОЕ ТОЛКОВАНИЕ' : 'PERSONAL INTERPRETATION'}</div>
+              <h3 class="pushup-title">${lang === 'ru' ? 'Смысл вашей карты' : 'The meaning of your card'}</h3>
+              ${q}
+              <div class="reading-body"><p class="pushup-text">${lang === 'ru' ? bodyRu : bodyEn}</p></div>
+            `;
+      }
+
+      function multiReadingResultHtml() {
+        if (isPaid) {
+          const q = verifiedPaidOrder?.question
+            ? `<p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>`
+            : '';
+          const placeholder = lang === 'ru'
+            ? 'Общее толкование расклада появится здесь после генерации персонального ответа.'
+            : 'A combined reading for this spread will appear here once the personal interpretation is ready.';
+          return `${q}<div class="paid-spread-result" data-paid-spread-result><div class="reading-body"><p class="pushup-text">${placeholder}</p></div></div>`;
+        }
+        // Free multi: stack each card's reading in the shared glass panel
+        return cardsList.map((c, i) => `
+          <div class="pushup-card is-revealed" style="opacity:1;transform:none;padding:0 0 ${i < cardsList.length - 1 ? '16px' : '0'};border-bottom:${i < cardsList.length - 1 ? '1px solid rgba(168,137,83,.18)' : '0'};margin:0;background:transparent;box-shadow:none;border-radius:0;">
+            ${freeCardBodyHtml(c)}
+          </div>
+        `).join('');
+      }
+
+      comp.innerHTML = `
+  ${multiReading ? '<div class="paid-spread-cards">' : ''}
   ${cardsList.map((c, i) => `
         <div class="spread-slot" data-slot="${i}">
           <div class="slot-3d-box" tabindex="0" role="img" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" data-slot-idx="${i}">
             <img class="slot-3d-fallback" src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}">
           </div>
-                    ${mode === 'paid-reading' && count === 1 ? `
+          ${isReadingLayout && count === 1 ? `
             <button class="reading-toggle" type="button" data-reading-toggle aria-expanded="false">
               <span>${lang === 'ru' ? 'Открыть толкование' : 'Open interpretation'}</span>
               <span class="reading-toggle-arrow" aria-hidden="true">↓</span>
             </button>
           ` : ''}
-                    <article class="pushup-card" data-pushup-idx="${i}">
-            ${mode === 'paid-reading' && count === 1 ? `
-              <div class="pushup-meta">${lang === 'ru' ? 'ИНДИВИДУАЛЬНОЕ ТОЛКОВАНИЕ' : 'PERSONAL INTERPRETATION'}</div>
-              <h3 class="pushup-title">${lang === 'ru' ? 'Смысл вашей карты' : 'The meaning of your card'}</h3>
-              ${verifiedPaidOrder?.question ? `
-  <p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>
-` : ''}
-              <p class="pushup-text">${lang === 'ru'
-                ? 'Эта карта приглашает вас внимательнее присмотреться к ситуации и увидеть то, что прежде оставалось за пределами внимания. Не торопитесь с выводами: сейчас важнее понять собственные мотивы и почувствовать, в каком направлении действительно хочется двигаться. Иногда ответ уже находится рядом, но привычка смотреть на происходящее с одной и той же стороны мешает его заметить. Попробуйте на время отказаться от готовых объяснений и прислушаться к тому, что происходит внутри вас. Возможно, ситуация требует не немедленного действия, а небольшой паузы, в которой постепенно проявится главное. Обратите внимание на повторяющиеся мысли, случайные встречи и собственные реакции. Именно в них могут скрываться подсказки, которые помогут увидеть более широкий смысл происходящего. Позвольте себе не знать всех ответов прямо сейчас. Ваша задача — не заставить события развиваться быстрее, а осознанно выбрать следующий шаг.'
-                : 'This card invites you to look more closely at your situation and notice what may have remained outside your attention. Do not rush to conclusions: what matters now is understanding your own motives and sensing the direction you truly want to take.'}</p>
-            ` : `
+          <article class="pushup-card" data-pushup-idx="${i}">
+            ${isReadingLayout && count === 1
+              ? (isPaid ? paidOneCardBodyHtml() : freeCardBodyHtml(c))
+              : `
               <div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>
               <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
               ${voiceOf(c) ? `
@@ -4341,7 +4808,7 @@ comp.innerHTML = `
           </article>
         </div>
         `).join('')}
-  ${multiPaidReading ? `
+  ${multiReading ? `
     </div>
     <div class="paid-spread-reading">
       <button class="reading-toggle paid-spread-toggle" type="button" data-paid-spread-toggle aria-expanded="false">
@@ -4350,180 +4817,11 @@ comp.innerHTML = `
       </button>
 
       <article class="paid-spread-panel" data-paid-spread-panel hidden>
-        ${verifiedPaidOrder?.question ? `
-          <p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>
-        ` : ''}
-        <div class="paid-spread-result" data-paid-spread-result></div>
+        ${multiReadingResultHtml()}
       </article>
     </div>
   ` : ''}
 `;
-     
-
-/* Free spread — adaptive card interpretations */
-
-if (mode === 'spread') {
-  const freeCards = document.createElement('div');
-  freeCards.className = 'free-spread-cards';
-
-  const freeReading = document.createElement('section');
-  freeReading.className = 'free-spread-reading';
-
-  const freeSlots = Array.from(comp.querySelectorAll('.spread-slot'));
-
-  // Подгоняем полный текст каждой панели под высоту её карты.
-  const fitTwoCardReading = () => {
-    if (count !== 2 || window.innerWidth < 1100) return;
-
-    const slots = Array.from(freeCards.querySelectorAll('.spread-slot'));
-
-    if (slots.length !== 2) return;
-
-    slots.forEach(slot => {
-      const card = slot.querySelector('.pushup-card');
-      const cardBox = slot.querySelector('.slot-3d-box');
-      const details = card?.querySelector('.free-reading-details');
-
-      if (!card || !cardBox || !details) return;
-
-      const cardHeight = cardBox.getBoundingClientRect().height;
-
-      if (!cardHeight) return;
-
-      // Панель точно равна карте по высоте.
-      card.style.setProperty(
-        '--free-reading-card-height',
-        `${cardHeight}px`
-      );
-
-      // Проверяем весь текст, не скрывая его.
-      details.hidden = false;
-
-      const fontSizes = [];
-
-      for (let size = 14; size >= 6.5; size -= 0.25) {
-        fontSizes.push(size);
-      }
-
-      let fitted = false;
-
-      for (const size of fontSizes) {
-        const gap = size >= 12 ? 8 : size >= 9 ? 6 : 4;
-        const lineHeight = size >= 11 ? 1.4 : 1.3;
-        const sectionSpace = size >= 11 ? 5 : 3;
-
-        card.style.setProperty(
-          '--free-reading-font-size',
-          `${size}px`
-        );
-
-        card.style.setProperty(
-          '--free-reading-line-height',
-          String(lineHeight)
-        );
-
-        card.style.setProperty(
-          '--free-reading-gap',
-          `${gap}px`
-        );
-
-        card.style.setProperty(
-          '--free-reading-section-space',
-          `${sectionSpace}px`
-        );
-
-        if (card.scrollHeight <= card.clientHeight + 1) {
-          fitted = true;
-          break;
-        }
-      }
-
-      // Если текст очень длинный, используем минимальный размер,
-      // но не скрываем и не удаляем содержимое.
-      if (!fitted) {
-        card.style.setProperty('--free-reading-font-size', '6.5px');
-        card.style.setProperty('--free-reading-line-height', '1.2');
-        card.style.setProperty('--free-reading-gap', '2px');
-        card.style.setProperty('--free-reading-section-space', '2px');
-      }
-    });
-  };
-
-  freeSlots.forEach(slot => {
-    const cardText = slot.querySelector('.pushup-card');
-
-    if (cardText) {
-      cardText.classList.add('is-revealed');
-
-      if (count === 2 || count === 3) {
-        const title = cardText.querySelector('.pushup-title');
-
-        if (title) {
-          const details = document.createElement('div');
-          details.className = 'free-reading-details';
-
-          while (title.nextSibling) {
-            details.appendChild(title.nextSibling);
-          }
-
-          if (count === 2) {
-            // Для двух карт весь текст виден сразу.
-            details.hidden = false;
-            title.after(details);
-          } else {
-            // Для трёх карт сохраняем прежнее раскрытие.
-            const toggle = document.createElement('button');
-            toggle.type = 'button';
-            toggle.className = 'free-reading-toggle';
-            toggle.setAttribute('aria-expanded', 'false');
-            toggle.textContent = lang === 'ru'
-              ? 'Подробнее ↓'
-              : 'Read more ↓';
-
-            toggle.addEventListener('click', () => {
-              const isOpen =
-                toggle.getAttribute('aria-expanded') !== 'true';
-
-              toggle.setAttribute('aria-expanded', String(isOpen));
-              details.hidden = !isOpen;
-
-              toggle.textContent = isOpen
-                ? (lang === 'ru' ? 'Свернуть ↑' : 'Show less ↑')
-                : (lang === 'ru' ? 'Подробнее ↓' : 'Read more ↓');
-            });
-
-            title.after(toggle, details);
-            details.hidden = true;
-          }
-        }
-
-        // Для трёх карт сохраняем прежнюю общую панель.
-        if (count === 3) {
-          freeReading.appendChild(cardText);
-        }
-      }
-    }
-
-    freeCards.appendChild(slot);
-  });
-
-  if (count === 3) {
-    comp.replaceChildren(freeCards, freeReading);
-  } else {
-    comp.replaceChildren(freeCards);
-  }
-
-  if (count === 2) {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(fitTwoCardReading);
-    });
-
-    window.addEventListener('resize', () => {
-      requestAnimationFrame(fitTwoCardReading);
-    });
-  }
-}
-
 
 
 const readingToggle = comp.querySelector('[data-reading-toggle]');
@@ -4659,7 +4957,7 @@ if (paidSpreadToggle) {
           slot.isBack = false;
           slot.targetRotY = 0;
           scheduleModalRender();
-          if (mode !== 'paid-reading') {
+          if (!isReadingLayout) {
            pushupEl.classList.add('is-revealed');
            }
         }, flipDelay));
@@ -4683,7 +4981,11 @@ if (paidSpreadToggle) {
       overlay.classList.add('open');
       $('#spreadModalCard').addEventListener('scroll', scheduleModalRender, { passive: true });
       comp.addEventListener('scroll', scheduleModalRender, { passive: true });
-      requestAnimationFrame(() => { syncPushupMetrics(); scheduleModalRender(); });
+      requestAnimationFrame(() => {
+        syncPushupMetrics();
+        scheduleModalRender();
+        bindReadingExpand(comp);
+      });
       $('#spreadModalClose')?.focus();
     }
 
@@ -4769,19 +5071,12 @@ if (deckBoostyOption) {
       refreshMeter();
       renderGallery();
       renderDirections();
+      setupAboutShowcase();
       syncModeButtons();
       updateDeckState();
     }
 
     $$('[data-lang]').forEach((b) => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
-
-    function attachDecodedImage(imgEl, url) {
-      preloadDecodedImage(url).then(() => {
-        imgEl.src = url;
-        imgEl.classList.add('is-loaded');
-      });
-      if (imgEl.complete && imgEl.naturalWidth) imgEl.classList.add('is-loaded');
-    }
 
     function renderGallery() {
       const query = ($('#searchInput')?.value || '').trim().toLocaleLowerCase(lang);
@@ -4801,13 +5096,13 @@ if (deckBoostyOption) {
         return;
       }
 
-      grid.innerHTML = filtered.map((c) => `
+      grid.innerHTML = filtered.map((c, i) => `
         <button class="gallery-card" type="button" data-card-id="${escapeHtml(c.id)}" aria-label="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}">
           <div class="gallery-image">
             <span class="gallery-edge-right" aria-hidden="true"></span>
             <span class="gallery-edge-bottom" aria-hidden="true"></span>
             <div class="gallery-face">
-              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" loading="lazy">
+              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" loading="${i < 10 ? 'eager' : 'lazy'}" decoding="async"${i < 6 ? ' fetchpriority="high"' : ''}>
               ${drawnIds.includes(c.id) ? `<span class="drawn-tag">${t('drawnTag')}</span>` : ''}
             </div>
           </div>
@@ -4914,20 +5209,65 @@ if (deckBoostyOption) {
       const cardsHost = $('#aboutMotionCards');
       const toggleBtn = $('#aboutVideoToggle');
       const videoEl = $('#aboutVideo');
+      const bgImg = stage?.querySelector('.about-video-bg');
+
       if (cardsHost && cards.length) {
         const showcaseIds = ['00-the-fool', 'ace-of-wands', 'xvii-the-star'];
         const chosen = showcaseIds.map((id) => cards.find((c) => c.id === id)).filter(Boolean);
         cardsHost.innerHTML = chosen.map((c) => `<div class="about-motion-card"><img src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}" loading="lazy"></div>`).join('');
       }
-      toggleBtn?.addEventListener('click', () => {
-        const playing = stage.classList.toggle('is-playing');
-        stage.classList.toggle('is-paused', !playing);
-        toggleBtn.textContent = playing ? t('videoPause') : t('videoPlay');
-        if (videoEl && videoEl.src) {
-          if (playing) videoEl.play().catch(() => {});
-          else videoEl.pause();
-        }
-      });
+
+      if (bgImg) {
+        bgImg.alt = lang === 'en'
+          ? 'The Arcana Code — deck companions'
+          : 'Код Арканов — хранители колоды';
+      }
+
+      // Empty <video> without src covers the fallback in some browsers (esp. after lang switch).
+      const hasSrc = Boolean(videoEl && (videoEl.getAttribute('src') || videoEl.querySelector('source')));
+      if (videoEl && !hasSrc) {
+        videoEl.removeAttribute('src');
+        videoEl.removeAttribute('poster');
+        videoEl.style.display = 'none';
+        stage?.classList.remove('has-video');
+      } else if (videoEl && hasSrc) {
+        const markReady = () => stage?.classList.add('has-video');
+        if (videoEl.readyState >= 2) markReady();
+        else videoEl.addEventListener('loadeddata', markReady, { once: true });
+        videoEl.addEventListener('error', () => {
+          stage?.classList.remove('has-video');
+          videoEl.style.display = 'none';
+        }, { once: true });
+      }
+
+      if (toggleBtn && !toggleBtn.dataset.bound) {
+        toggleBtn.dataset.bound = '1';
+        toggleBtn.addEventListener('click', () => {
+          const playing = stage.classList.toggle('is-playing');
+          stage.classList.toggle('is-paused', !playing);
+          toggleBtn.textContent = playing ? t('videoPause') : t('videoPlay');
+          if (videoEl && stage.classList.contains('has-video')) {
+            if (playing) videoEl.play().catch(() => {});
+            else videoEl.pause();
+          }
+        });
+      }
+
+      // Pause float animations when off-screen (saves mobile GPU/battery)
+      if (stage && !stage.dataset.ioBound && 'IntersectionObserver' in window) {
+        stage.dataset.ioBound = '1';
+        stage.classList.add('is-in-view');
+        const io = new IntersectionObserver((entries) => {
+          const vis = entries[0]?.isIntersecting;
+          stage.classList.toggle('is-in-view', Boolean(vis));
+          if (!vis && videoEl && stage.classList.contains('has-video') && !videoEl.paused) {
+            videoEl.pause();
+          }
+        }, { rootMargin: '80px', threshold: 0.08 });
+        io.observe(stage);
+      } else if (stage) {
+        stage.classList.add('is-in-view');
+      }
     }
 
     function setupScrollReveals() {
@@ -5575,8 +5915,10 @@ openSpreadModal([...pickedCards], {
       setupScrollReveals();
 
       setInterval(expireDailyDraws, 30000);
+      // Start image pipeline immediately (hero + first gallery + backs)
       scheduleBackgroundPreload();
-      await initThree();
+      // Three.js in parallel — don't delay gallery paint
+      initThree().catch((err) => console.error('Deck init failed', err));
 
       const params = new URLSearchParams(location.search);
 const slug = params.get('card');
