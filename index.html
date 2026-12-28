@@ -4867,11 +4867,11 @@ box-shadow:
       <p data-i18n="feedbackLead">Короткая фраза о колоде или раскладе — она может появиться в ленте «Сейчас пишут».</p>
       <form id="feedbackForm">
         <label for="feedbackText" data-i18n="feedbackTextLabel">Ваш отзыв</label>
-        <textarea id="feedbackText" name="text" required maxlength="280" data-i18n-placeholder="feedbackPlaceholder" placeholder="Одно-два предложения…"></textarea>
+        <textarea id="feedbackText" name="text" autocomplete="off" required maxlength="280" data-i18n-placeholder="feedbackPlaceholder" placeholder="Одно-два предложения…"></textarea>
         <label for="feedbackName" data-i18n="feedbackNameLabel">Имя</label>
-        <input id="feedbackName" name="name" maxlength="40" data-i18n-placeholder="feedbackNamePh" placeholder="Как к вам обращаться">
+        <input id="feedbackName" name="name" autocomplete="off" maxlength="40" data-i18n-placeholder="feedbackNamePh" placeholder="Как к вам обращаться">
         <label for="feedbackPlace" data-i18n="feedbackPlaceLabel">Город (необязательно)</label>
-        <input id="feedbackPlace" name="place" maxlength="40" placeholder="">
+        <input id="feedbackPlace" name="place" autocomplete="off" maxlength="40" placeholder="">
         <div class="feedback-form-actions">
           <button class="button" type="submit" data-i18n="feedbackSend">Отправить</button>
           <button class="button secondary" type="button" id="feedbackCancel" data-i18n="feedbackCancel">Закрыть</button>
@@ -4980,7 +4980,7 @@ box-shadow:
         feedbackPlaceLabel: 'City (optional)',
         feedbackSend: 'Send',
         feedbackCancel: 'Close',
-        feedbackThanks: 'Thank you — saved on this device and added to the live strip.',
+        feedbackThanks: 'Thank you! Your review has been sent for moderation.',
 
         cardDayOpen: 'Open the card',
         cardDayIntro: 'A shared daily card for everyone who visits. It changes with the calendar date — come back tomorrow for a new message.',
@@ -5180,7 +5180,7 @@ readingContinue: 'Continue',
         feedbackPlaceLabel: 'Город (необязательно)',
         feedbackSend: 'Отправить',
         feedbackCancel: 'Закрыть',
-        feedbackThanks: 'Спасибо — отзыв сохранён на этом устройстве и добавлен в ленту.',
+        feedbackThanks: 'Спасибо! Ваш отзыв отправлен.',
 
         cardDayOpen: 'Открыть карту',
         cardDayIntro: 'Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.',
@@ -7423,102 +7423,128 @@ if (deckBoostyOption) {
 
 
 
-    const FEEDBACK_KEY = 'arcana-feedback-v1';
-    // Formspree free plan: https://formspree.io — create form, paste endpoint below
-    // Example: 'https://formspree.io/f/xxxxxxxx'
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+    
+    // =========================================================================
+    // FEEDBACK — Cloudflare Worker + D1
+    // =========================================================================
 
-
-    function loadFeedbackEntries() {
-      try {
-        const raw = localStorage.getItem(FEEDBACK_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
-      } catch { return []; }
-    }
-
-    function saveFeedbackEntry(entry) {
-      const list = loadFeedbackEntries();
-      list.unshift(entry);
-      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list.slice(0, 40)));
-    }
+    let approvedFeedback = { ru: [], en: [] };
+    let socialProofRequestId = 0;
 
     function openFeedbackModal() {
-      const m = $('#feedbackModal');
-      if (!m) return;
+      const modal = $('#feedbackModal');
+      if (!modal) return;
+
       $('#feedbackThanks')?.setAttribute('hidden', '');
       $('#feedbackForm')?.removeAttribute('hidden');
-      m.classList.add('open');
-      m.style.display = 'flex';
+
+      modal.classList.add('open');
+      modal.style.display = 'flex';
     }
 
     function closeFeedbackModal() {
-      const m = $('#feedbackModal');
-      if (!m) return;
-      m.classList.remove('open');
-      m.style.display = '';
+      const modal = $('#feedbackModal');
+      if (!modal) return;
+
+      $('#feedbackForm')?.reset();
+      $('#feedbackForm')?.removeAttribute('hidden');
+      $('#feedbackThanks')?.setAttribute('hidden', '');
+
+      modal.classList.remove('open');
+      modal.style.display = '';
     }
 
     function setupFeedback() {
       if (window.__feedbackBound) return;
       window.__feedbackBound = true;
-      // Any "Написать отзыв" / feedback control opens the form
+
       document.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-feedback-open], #feedbackFab, #spreadFeedbackBtn, [data-i18n="feedbackFab"]');
+        const btn = e.target.closest(
+          '[data-feedback-open], #feedbackFab, #spreadFeedbackBtn, [data-i18n="feedbackFab"]'
+        );
+
         if (!btn) return;
-        // don't intercept submit buttons inside the form itself
         if (btn.closest('#feedbackForm') || btn.closest('#feedbackModal .feedback-form-card')) return;
+
         e.preventDefault();
         openFeedbackModal();
       }, true);
+
       $('#feedbackFab')?.addEventListener('click', openFeedbackModal);
       $('#spreadFeedbackBtn')?.addEventListener('click', openFeedbackModal);
+
       $('#feedbackClose')?.addEventListener('click', closeFeedbackModal);
       $('#feedbackCancel')?.addEventListener('click', closeFeedbackModal);
+
       $('#feedbackModal')?.addEventListener('click', (e) => {
         if (e.target === e.currentTarget) closeFeedbackModal();
       });
-      $('#feedbackForm')?.addEventListener('submit', (e) => {
+
+      const form = $('#feedbackForm');
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+
         const text = ($('#feedbackText')?.value || '').trim();
-        const name = ($('#feedbackName')?.value || '').trim() || (lang === 'en' ? 'Guest' : 'Гость');
+        const authorName = ($('#feedbackName')?.value || '').trim();
         const place = ($('#feedbackPlace')?.value || '').trim();
-        if (text.length < 3) return;
-        const entry = {
-          text,
-          name,
-          place,
-          lang,
-          ts: Date.now()
-        };
-        saveFeedbackEntry(entry);
-        if (!window.SOCIAL_PROOF_USER) window.SOCIAL_PROOF_USER = { ru: [], en: [] };
-        const bucket = entry.lang === 'en' ? 'en' : 'ru';
-        window.SOCIAL_PROOF_USER[bucket].unshift({ text: entry.text, name: entry.name, place: entry.place });
-        if (typeof window.__refreshSocialProof === 'function') window.__refreshSocialProof();
+        const language = lang === 'en' ? 'en' : 'ru';
 
-        const finish = () => {
-          $('#feedbackForm')?.setAttribute('hidden', '');
-          $('#feedbackThanks')?.removeAttribute('hidden');
-          try { e.target.reset(); } catch {}
-        };
+        if (text.length < 5 || text.length > 280) {
+          alert(language === 'en'
+            ? 'Please enter between 5 and 280 characters.'
+            : 'Отзыв должен содержать от 5 до 280 символов.');
+          return;
+        }
 
-        // Send to Formspree (free tier) so you receive email; local strip still updates
-        if (FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
-          fetch(FORMSPREE_ENDPOINT, {
+        const submitButton = form.querySelector('[type="submit"]');
+        if (submitButton?.disabled) return;
+
+        if (submitButton) submitButton.disabled = true;
+
+        try {
+          const response = await fetch(`${PAYMENT_WORKER_URL}/feedback`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
             body: JSON.stringify({
-              text: entry.text,
-              name: entry.name,
-              place: entry.place || '',
-              lang: entry.lang,
-              source: 'arcanacode.art',
-              _subject: 'Отзыв — Код Арканов'
+              text,
+              authorName,
+              place,
+              language,
+              website: ''
             })
-          }).catch(() => {}).finally(finish);
-        } else {
-          finish();
+          });
+
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok || !result.ok) {
+            throw new Error(result.error || 'Feedback submission failed');
+          }
+
+          form.reset();
+          form.setAttribute('hidden', '');
+
+          const thanks = $('#feedbackThanks');
+          if (thanks) {
+            thanks.textContent = language === 'en'
+              ? 'Thank you! Your review has been sent for moderation.'
+              : 'Спасибо! Ваш отзыв отправлен на модерацию.';
+            thanks.removeAttribute('hidden');
+          }
+
+        } catch (error) {
+          console.error('Feedback submission error:', error);
+
+          alert(language === 'en'
+            ? 'Could not send your review. Please try again.'
+            : 'Не удалось отправить отзыв. Попробуйте ещё раз.');
+
+        } finally {
+          if (submitButton) submitButton.disabled = false;
         }
       });
     }
@@ -7527,49 +7553,81 @@ if (deckBoostyOption) {
       const marquee = $('#socialProofMarquee');
       if (!marquee) return;
 
-      const buildList = () => {
-        const base = SOCIAL_PROOF[lang] || SOCIAL_PROOF.ru || [];
-        if (!window.__feedbackHydrated) {
-          window.__feedbackHydrated = true;
-          window.SOCIAL_PROOF_USER = window.SOCIAL_PROOF_USER || { ru: [], en: [] };
-          loadFeedbackEntries().forEach((e) => {
-            const b = e.lang === 'en' ? 'en' : 'ru';
-            window.SOCIAL_PROOF_USER[b].push({ text: e.text, name: e.name, place: e.place || '' });
-          });
-        }
-        const live = (window.SOCIAL_PROOF_USER && (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru)) || [];
-        return [...live, ...base];
-      };
+      const currentLanguage = lang === 'en' ? 'en' : 'ru';
+      const requestId = ++socialProofRequestId;
 
       const render = () => {
-        const entries = buildList();
+        const base = SOCIAL_PROOF[currentLanguage] || SOCIAL_PROOF.ru || [];
+        const approved = approvedFeedback[currentLanguage] || [];
+        const entries = [...approved, ...base];
+
         marquee.classList.remove('is-scrolling');
         marquee.style.animationDuration = '';
+
         if (!entries.length) {
           marquee.innerHTML = '';
           return;
         }
-        const itemHtml = (e) => `
+
+        const itemHtml = (entry) => `
           <blockquote class="social-proof-item">
-            <p class="social-proof-text">${escapeHtml(e.text)}</p>
+            <p class="social-proof-text">${escapeHtml(entry.text)}</p>
             <footer class="social-proof-meta">
-              <span class="social-proof-name">${escapeHtml(e.name || '')}</span>
-              <span class="social-proof-place">${e.place ? '· ' + escapeHtml(e.place) : ''}</span>
+              <span class="social-proof-name">${escapeHtml(entry.name || '')}</span>
+              <span class="social-proof-place">${entry.place ? '· ' + escapeHtml(entry.place) : ''}</span>
             </footer>
           </blockquote>`;
-        const shouldScroll = entries.length > 2 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const shouldScroll =
+          entries.length > 2 &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         const list = shouldScroll ? entries.concat(entries) : entries;
+
         marquee.innerHTML = list.map(itemHtml).join('');
+
         if (shouldScroll) {
-          const secs = Math.max(20, entries.length * 5);
-          marquee.style.animationDuration = secs + 's';
+          const seconds = Math.max(20, entries.length * 5);
+          marquee.style.animationDuration = seconds + 's';
           marquee.classList.add('is-scrolling');
         }
       };
 
       window.__refreshSocialProof = render;
       render();
+
+      fetch(`${PAYMENT_WORKER_URL}/feedback?language=${currentLanguage}`, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json'
+        },
+        cache: 'no-store'
+      })
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error(`Feedback request failed: ${response.status}`);
+          }
+
+          return response.json();
+        })
+        .then((result) => {
+          if (requestId !== socialProofRequestId) return;
+          if (!result.ok || !Array.isArray(result.feedback)) return;
+
+          approvedFeedback[currentLanguage] = result.feedback.map((entry) => ({
+            text: entry.text || '',
+            name: entry.author_name || entry.authorName ||
+              (currentLanguage === 'en' ? 'Guest' : 'Гость'),
+            place: entry.place || ''
+          })).filter((entry) => entry.text);
+
+          render();
+        })
+        .catch((error) => {
+          console.warn('Could not load approved feedback:', error);
+        });
     }
+
 
     function setupAboutShowcase() {
       const stage = $('#aboutVideoStage');
