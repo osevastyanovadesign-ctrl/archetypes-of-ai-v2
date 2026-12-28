@@ -5919,6 +5919,7 @@ document.addEventListener('click', (e) => {
           modalRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
           modalRenderer.outputColorSpace = THREE.SRGBColorSpace;
           modalRenderer.setScissorTest(true);
+          modalRenderer.setClearColor(0x000000, 0);
           modalScene = new THREE.Scene();
           modalCamera = new THREE.PerspectiveCamera(28, CARD.ratio, 0.1, 100);
           modalCamera.position.set(0, 0, 5.2);
@@ -6456,6 +6457,14 @@ if (paidSpreadToggle) {
       modalTimers.forEach((id) => clearTimeout(id));
       modalTimers = [];
       modalOpen = false;
+      try {
+        if (modalRenderer) {
+          modalRenderer.setScissorTest(false);
+          modalRenderer.setClearColor(0x000000, 0);
+          modalRenderer.clear();
+        }
+      } catch {}
+
       window.setTimeout(() => scheduleCardDayRender(true), 40);
       if (modalRaf) {
         cancelAnimationFrame(modalRaf);
@@ -6970,22 +6979,17 @@ if (deckBoostyOption) {
           }
         }
 
-        // Clear full canvas then scissor to the slot
-        modalRenderer.setScissorTest(false);
-        modalRenderer.clear();
-        modalRenderer.setScissorTest(true);
-
         const left = rect.left;
         const bottom = window.innerHeight - rect.bottom;
         const sw = Math.max(1, rect.width);
         const sh = Math.max(1, rect.height);
 
-        // Clip to viewport
+        // Clip to viewport (CSS pixels)
         const clipLeft = Math.max(0, left);
         const clipRight = Math.min(window.innerWidth, left + sw);
         const clipTop = Math.max(0, rect.top);
-        const clipBottom = Math.min(window.innerHeight, rect.bottom);
-        if (clipRight <= clipLeft || clipBottom <= clipTop) {
+        const clipBottomScreen = Math.min(window.innerHeight, rect.bottom);
+        if (clipRight <= clipLeft || clipBottomScreen <= clipTop) {
           el.classList.remove('is-webgl-live');
           return;
         }
@@ -7012,8 +7016,14 @@ if (deckBoostyOption) {
           entry.mesh.root.position.set(0, 0, 0);
         }
 
+        // CRITICAL: only clear/draw inside the card slot scissor —
+        // never clear the full-screen canvas (that whitewashed the whole page)
+        const scissorY = window.innerHeight - clipBottomScreen;
+        const scissorH = clipBottomScreen - clipTop;
+        modalRenderer.setScissorTest(true);
         modalRenderer.setViewport(left, bottom, sw, sh);
-        modalRenderer.setScissor(clipLeft, window.innerHeight - clipBottom, clipRight - clipLeft, clipBottom - clipTop);
+        modalRenderer.setScissor(clipLeft, scissorY, clipRight - clipLeft, scissorH);
+        modalRenderer.clear(); // clears ONLY the scissor region when scissor test is on
         modalRenderer.render(modalScene, modalCamera);
 
         prev.forEach(([obj, v]) => { obj.visible = v; });
@@ -7025,10 +7035,7 @@ if (deckBoostyOption) {
           Math.abs(entry.targetRotY - g.rotation.y) > 0.002 ||
           Math.abs(entry.targetRotX - g.rotation.x) > 0.002
         );
-        if (stillMoving || cardDayVisible) {
-          // Keep a light loop while visible so scroll updates stay smooth when forced
-          if (stillMoving) cardDayRaf = requestAnimationFrame(loop);
-        }
+        if (stillMoving) cardDayRaf = requestAnimationFrame(loop);
       };
       cardDayRaf = requestAnimationFrame(loop);
     }
