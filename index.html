@@ -4602,7 +4602,53 @@ box-shadow:
     line-height: 1.6 !important;
   }
 }
+/* KEY OF THE DAY — larger card, more compact reading panel */
 
+/* Desktop */
+@media (min-width: 901px) {
+  .card-day-slot.is-open {
+    grid-template-columns: minmax(0, 400px) minmax(0, 520px) !important;
+    justify-content: center !important;
+    gap: clamp(28px, 3vw, 48px) !important;
+  }
+
+  .card-day-card-col,
+  .card-day-slot.is-open .card-day-card-col {
+    width: 400px !important;
+    max-width: 400px !important;
+  }
+
+  .card-day-card {
+    width: 400px !important;
+    max-width: 400px !important;
+  }
+
+  .card-day-reading,
+  .card-day-slot.is-open .card-day-reading {
+    width: 100% !important;
+    max-width: 520px !important;
+    padding: 24px 28px !important;
+  }
+}
+
+/* Mobile and tablet */
+@media (max-width: 900px) {
+  .card-day-card-col {
+    width: min(280px, 76vw) !important;
+    max-width: 280px !important;
+  }
+
+  .card-day-card {
+    width: 100% !important;
+    max-width: 280px !important;
+  }
+
+  .card-day-reading {
+    width: 100% !important;
+    max-width: 520px !important;
+    padding: 20px 18px !important;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -4750,13 +4796,12 @@ box-shadow:
     <section class="card-day-section reveal-on-scroll" id="card-of-day">
       <div class="wrap card-day-wrap">
         <div class="card-day-head">
-          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
-          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Одна карта на сегодня</h2>
-          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
-          <div class="card-day-date" id="cardDayDate"></div>
-          <p class="card-day-note" id="cardDayNote" hidden></p>
-        </div>
-
+  <div class="eyebrow" data-i18n="cardDayEyebrow">Ключ дня</div>
+  <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Ключ дня</h2>
+  <p class="section-intro" data-i18n="cardDayIntro">Один общий ключ для всех. Каждый день — новый образ и короткое авторское толкование.</p>
+  <div class="card-day-date" id="cardDayDate"></div>
+  <p class="card-day-note" id="cardDayNote" hidden></p>
+</div>
         <div class="card-day-layout">
           <div class="card-day-stage" id="cardDayStage">
             <div class="card-day-slot" id="cardDaySlot">
@@ -5248,9 +5293,9 @@ exploreProject: 'Animated deck showcase',
         feedbackThanks: 'Thank you! Your review has been sent.',
 
         cardDayOpen: 'Open the card',
-        cardDayIntro: 'A shared daily card for everyone who visits. It changes with the calendar date — come back tomorrow for a new message.',
-        cardDayTitle: 'One card for today',
-        cardDayEyebrow: 'Card of the day',
+        cardDayIntro: 'One shared key for everyone. Each day brings a new image and a short original interpretation.',
+        cardDayTitle: 'Daily Key',
+        cardDayEyebrow: 'Key of the day',
         videoPause: 'Pause',
         videoPlay: 'Play',
         aboutEyebrow: 'Project Evolution',
@@ -5448,9 +5493,9 @@ exploreProject: 'Анимированный показ колоды',
         feedbackThanks: 'Спасибо! Ваш отзыв отправлен.',
 
         cardDayOpen: 'Открыть карту',
-        cardDayIntro: 'Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.',
-        cardDayTitle: 'Одна карта на сегодня',
-        cardDayEyebrow: 'Карта дня',
+        cardDayIntro: 'Один общий ключ для всех. Каждый день — новый образ и короткое авторское толкование.',
+        cardDayTitle: 'Ключ дня',
+        cardDayEyebrow: 'Ключ дня',
         videoPause: 'Пауза',
         videoPlay: 'Играть',
         aboutEyebrow: 'Эволюция проекта',
@@ -7485,8 +7530,8 @@ if (deckBoostyOption) {
     };
 
     function calendarDateKey(d = new Date()) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+}
 
     function hashDateToIndex(dateKey, modulo) {
       let h = 2166136261;
@@ -7533,17 +7578,21 @@ if (deckBoostyOption) {
       if (nameEl) nameEl.textContent = nameOf(card);
       if (subEl) subEl.textContent = subtitleOf(card);
       if (dateEl) {
-        try {
-          dateEl.textContent = new Date(key + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru-RU', {
-            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-          });
-        } catch { dateEl.textContent = key; }
+  try {
+    dateEl.textContent = new Date(`${key}T12:00:00Z`).toLocaleDateString(
+      lang === 'en' ? 'en-GB' : 'ru-RU',
+      {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        timeZone: 'UTC'
       }
-      if (noteEl) {
-        const n = note ? (note[lang] || note.ru || note.en) : '';
-        if (n) { noteEl.hidden = false; noteEl.textContent = n; }
-        else { noteEl.hidden = true; noteEl.textContent = ''; }
-      }
+    );
+  } catch {
+    dateEl.textContent = key;
+  }
+}
 
       if (reading) {
         const parts = [];
