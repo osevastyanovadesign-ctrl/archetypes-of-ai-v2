@@ -3421,21 +3421,21 @@ box-shadow:
     }
 
   
-    /* Card of the day — inline 1-card reading (no modal) */
+    /* Card of the day — head + reuse exact 1-card spread composition classes */
     .card-day-section{
-      padding: 64px 0 80px;
-      background: linear-gradient(180deg, #f7f3ed 0%, #f5f0e9 45%, #f3eee6 100%);
-      border-top: 0;
+      padding: 72px 0 88px;
+      background: linear-gradient(180deg, #f7f3ed 0%, #f5f0e9 50%, #f3eee6 100%);
     }
     .card-day-head{
+      /* Align with other section titles (.wrap already provides horizontal grid) */
       max-width: 640px;
-      margin: 0 auto 36px;
-      text-align: center;
+      margin: 0 0 40px;
+      text-align: left;
     }
     .card-day-title{ margin-top: 10px; margin-bottom: 14px; }
     .card-day-head .section-intro{
-      margin: 0 auto 14px;
-      max-width: 520px;
+      margin: 0 0 14px;
+      max-width: 560px;
     }
     .card-day-date{
       margin: 0 0 8px;
@@ -3454,240 +3454,35 @@ box-shadow:
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      justify-content: center;
-      margin-top: 8px;
-    }
-    /* Stage mirrors free 1-card reading layout */
-    .card-day-stage{
-      position: relative;
-      width: min(100%, 1100px);
-      margin: 0 auto;
-      min-height: 420px;
-    }
-    .card-day-slot{
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      transition: transform .75s cubic-bezier(.22,.8,.25,1);
-    }
-    @media (min-width: 761px) {
-      .card-day-slot{
-        display: block;
-        min-height: 520px;
-        transform: translateX(-12px);
-      }
-      .card-day-slot.is-reading-open{
-        transform: translateX(-48px);
-      }
-      .card-day-card-wrap{
-        position: relative;
-        width: min(420px, 42vw);
-        max-width: 420px;
-        margin: 0 auto;
-        transition: transform .75s cubic-bezier(.22,.8,.25,1), left .75s cubic-bezier(.22,.8,.25,1);
-        left: 0;
-      }
-      .card-day-slot.is-reading-open .card-day-card-wrap{
-        left: -180px;
-      }
-      .card-day-reading-toggle{
-        position: absolute;
-        left: calc(50% + min(230px, 22vw) + 12px);
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 4;
-      }
-      .card-day-slot.is-reading-open .card-day-reading-toggle{
-        top: calc(50% - 200px);
-        left: calc(50% + 8px);
-      }
-      .card-day-panel{
-        position: absolute;
-        left: calc(50% + 12px);
-        top: 50%;
-        width: min(480px, calc(50% - 24px));
-        transform: translate(20px, -50%);
-        opacity: 0;
-        pointer-events: none;
-        max-height: 0;
-        overflow: hidden;
-        padding: 0;
-        border: 1px solid transparent;
-        border-radius: 18px;
-        transition: opacity .45s ease, transform .65s ease, padding .45s ease, max-height .45s ease;
-      }
-      .card-day-slot.is-reading-open .card-day-panel{
-        opacity: 1;
-        pointer-events: auto;
-        max-height: none;
-        overflow: visible;
-        transform: translate(0, -50%);
-        padding: 26px clamp(20px, 2.5vw, 34px);
-        border-color: rgba(255,255,255,.9);
-        background: linear-gradient(145deg, rgba(255,255,252,.92), rgba(248,244,235,.88));
-        box-shadow:
-          inset 0 1px 0 rgba(255,255,255,.95),
-          0 18px 48px rgba(58,49,37,.1);
-      }
-    }
-    .card-day-card-wrap{
-      width: min(100%, 280px);
-      perspective: 950px;
-    }
-    .card-day-image{
-      position: relative;
-      aspect-ratio: 9/16;
-      border-radius: var(--card-radius-x) / var(--card-radius-y);
-      background: #e8e0d4;
-      transform-style: preserve-3d;
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)) translateZ(var(--tz, 0px)) scale(var(--sc, 1));
-      box-shadow: 0 16px 36px rgba(47,37,22,.16), 0 4px 12px rgba(47,37,22,.08);
-      transition: transform .42s var(--ease-spring), box-shadow .42s var(--ease);
-      cursor: pointer;
-    }
-    .card-day-image:hover{
-      --ty: -6px;
-      --tz: 10px;
-      box-shadow: 0 24px 48px rgba(47,37,22,.2);
-    }
-    .card-day-edge-right{
-      position: absolute; top: 2%; bottom: 2%; right: -4px; width: 5px;
-      background: #302d29; transform-origin: left center; transform: rotateY(86deg);
-      border-radius: 2px; pointer-events: none; opacity: .85;
-    }
-    .card-day-edge-bottom{
-      position: absolute; left: 3%; right: 3%; bottom: -4px; height: 5px;
-      background: #49443d; transform-origin: center top; transform: rotateX(-86deg);
-      border-radius: 2px; pointer-events: none; opacity: .75;
-    }
-    .card-day-face{
-      position: relative; width: 100%; height: 100%;
-      border-radius: inherit; overflow: hidden;
-      border: 1px solid rgba(168,137,83,.4); background: #e8e0d4;
-    }
-    .card-day-face img{
-      width: 100%; height: 100%; object-fit: cover;
-      opacity: 0; transition: opacity .25s ease;
-    }
-    .card-day-face img.is-loaded{ opacity: 1; }
-    .card-day-caption{
-      margin-top: 12px;
-      text-align: center;
-    }
-    .card-day-caption strong{
-      display: block;
-      font: 600 20px/1.15 var(--serif);
-      color: var(--ink);
-    }
-    .card-day-caption span{
-      display: block;
       margin-top: 4px;
-      font-size: 10px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--gold);
     }
-    .card-day-reading-toggle{
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      min-height: 44px;
-      padding: 0 18px;
-      border: 1px solid rgba(168,137,83,.28);
-      border-radius: 4px;
-      background: transparent;
-      color: #9a8665;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background .25s, border-color .25s, color .25s;
+    /* Inline composition: full-size 1-card, not constrained by modal */
+    .card-day-composition{
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 560px;
     }
-    .card-day-reading-toggle:hover{
-      background: rgba(250,246,237,.4);
-      border-color: rgba(168,137,83,.5);
-      color: #817052;
-    }
-    .card-day-panel .pushup-meta{
-      font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--gold); font-weight: 600; margin-bottom: 6px;
-    }
-    .card-day-panel .pushup-title{
-      margin: 0 0 10px;
-      font: 500 clamp(22px, 2.4vw, 30px)/1.12 var(--serif);
-      color: var(--ink);
-    }
-    .card-day-panel .pushup-text,
-    .card-day-panel .pushup-question p{
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.7;
-      color: #54504a;
-    }
-    .card-day-panel .pushup-question{ margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(168,137,83,.2); }
-    .card-day-panel .pushup-question-label{
-      font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--gold); font-weight: 600; margin-bottom: 4px;
+    .card-day-composition .slot-3d-box{
+      /* Match free 1-card size */
+      width: min(460px, 48vw) !important;
+      max-width: 460px !important;
     }
     @media (max-width: 760px) {
       .card-day-section{ padding: 48px 0 56px; }
-      .card-day-head{ margin-bottom: 24px; text-align: center; }
-      .card-day-stage{ min-height: 0; }
-      .card-day-slot{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
-        transform: none !important;
+      .card-day-head{
+        max-width: none;
+        margin-bottom: 24px;
+        text-align: left;
       }
-      .card-day-card-wrap{
-        width: min(220px, 58vw);
-        left: auto !important;
+      .card-day-composition{
+        min-height: 0;
       }
-      .card-day-reading-toggle{
-        position: relative !important;
-        left: auto !important;
-        top: auto !important;
-        transform: none !important;
-      }
-      .card-day-panel{
-        position: relative !important;
-        left: auto !important;
-        top: auto !important;
-        width: 100% !important;
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transform: translateY(10px);
-        pointer-events: none;
-        padding: 0;
-        border: 1px solid transparent;
-        border-radius: 16px;
-        transition: opacity .4s ease, transform .45s ease, padding .4s ease, max-height .4s ease;
-      }
-      .card-day-slot.is-reading-open .card-day-panel{
-        opacity: 1;
-        pointer-events: auto;
-        max-height: none;
-        overflow: visible;
-        transform: none;
-        padding: 18px 16px;
-        border-color: rgba(255,255,255,.9);
-        background: linear-gradient(145deg, rgba(255,255,252,.94), rgba(248,244,235,.9));
-        box-shadow: 0 12px 32px rgba(58,49,37,.08);
-      }
-      .card-day-slot.is-reading-open .card-day-panel .card-day-reading-toggle{
-        margin-top: 12px;
-        align-self: flex-start;
+      .card-day-composition .slot-3d-box{
+        width: min(220px, 58vw) !important;
+        max-width: 220px !important;
       }
     }
-
-
-
 
     /* =====================================================================
        MOBILE FIX PASS — spreads, hero gap, no clipping, feedback
@@ -4103,7 +3898,7 @@ box-shadow:
       </div>
     </section>
 
-    <!-- CARD OF THE DAY (inline 1-card reading, no modal) -->
+    <!-- CARD OF THE DAY — exact 1-card reading structure (no modal) -->
     <section class="card-day-section reveal-on-scroll" id="card-of-day">
       <div class="wrap">
         <div class="card-day-head">
@@ -4117,37 +3912,38 @@ box-shadow:
           </div>
         </div>
 
-        <div class="card-day-stage">
-          <div class="card-day-slot" id="cardDaySlot">
-            <div class="card-day-card-wrap" id="cardDayVisual">
-              <div class="card-day-image" id="cardDayImage" role="button" tabindex="0" aria-label="Карта дня">
-                <span class="card-day-edge-right" aria-hidden="true"></span>
-                <span class="card-day-edge-bottom" aria-hidden="true"></span>
-                <div class="card-day-face">
-                  <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
-                </div>
-              </div>
-              <div class="card-day-caption">
-                <strong id="cardDayName"></strong>
-                <span id="cardDaySub"></span>
-              </div>
+        <!-- Same classes / structure as free 1-card spread -->
+        <div class="spread-composition card-day-composition" data-mode="paid-reading" data-count="1" id="cardDayComposition">
+          <div class="spread-slot" id="cardDaySlot">
+            <div class="slot-3d-box" id="cardDaySlot3d" tabindex="0" role="button" aria-label="Карта дня">
+              <img class="slot-3d-fallback" id="cardDayFallback" alt="" decoding="async">
             </div>
-
-            <button class="card-day-reading-toggle" type="button" id="cardDayReadingToggle" aria-expanded="false">
-              <span data-i18n="cardDayOpenReading">Открыть толкование</span>
+            <button class="reading-toggle" type="button" id="cardDayReadingToggle" data-reading-toggle aria-expanded="false">
+              <span>Открыть толкование</span>
               <span class="reading-toggle-arrow" aria-hidden="true">↓</span>
             </button>
-
-            <article class="card-day-panel" id="cardDayPanel">
-              <div class="pushup-meta" id="cardDayPanelMeta"></div>
-              <h3 class="pushup-title" id="cardDayPanelTitle"></h3>
-              <div class="reading-body" id="cardDayPanelBody"></div>
+            <article class="pushup-card" id="cardDayPanel" data-pushup-idx="0">
+              <!-- filled by setupCardOfDay -->
             </article>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="social-proof" id="voices" aria-label="Отзывы">
+      <div class="wrap social-proof-inner">
+        <div class="social-proof-label">
+          <span class="social-proof-dot" aria-hidden="true"></span>
+          <span data-i18n="socialProofLive">Отзывы</span>
+        </div>
+        <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
+          <div class="social-proof-marquee" id="socialProofMarquee"></div>
+        </div>
+        <div class="social-proof-actions">
+          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
+        </div>
+      </div>
+    </section>
 
     <!-- FOUR DIRECTIONS (2x2 GRID ABOVE ABOUT) -->
     <section class="directions-section" id="directions">
@@ -4252,20 +4048,7 @@ box-shadow:
       </div>
     </section>
 
-    <section class="social-proof" id="voices" aria-label="Отзывы">
-      <div class="wrap social-proof-inner">
-        <div class="social-proof-label">
-          <span class="social-proof-dot" aria-hidden="true"></span>
-          <span data-i18n="socialProofLive">Отзывы</span>
-        </div>
-        <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
-          <div class="social-proof-marquee" id="socialProofMarquee"></div>
-        </div>
-        <div class="social-proof-actions">
-          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
-        </div>
-      </div>
-    </section>
+
   </main>
 
   <footer>
@@ -6047,6 +5830,9 @@ document.addEventListener('click', (e) => {
         modalRenderer.clear();
         modalRenderer.setScissorTest(true);
 
+        // Hide inline card-of-day mesh while modal is rendering
+        if (cardDayMeshEntry?.mesh?.root) cardDayMeshEntry.mesh.root.visible = false;
+
         modalSlots.forEach((slot, idx) => {
           const d = slot;
           const diffY = d.targetRotY - d.mesh.cardGroup.rotation.y;
@@ -6493,6 +6279,7 @@ if (paidSpreadToggle) {
       modalTimers.forEach((id) => clearTimeout(id));
       modalTimers = [];
       modalOpen = false;
+      window.setTimeout(() => scheduleCardDayRender(), 40);
       if (modalRaf) {
         cancelAnimationFrame(modalRaf);
         modalRaf = 0;
@@ -6775,132 +6562,249 @@ if (deckBoostyOption) {
       const data = getCardOfDay();
       if (!data?.card) return;
       const { card, note, key } = data;
-      const img = $('#cardDayImg');
-      const nameEl = $('#cardDayName');
-      const subEl = $('#cardDaySub');
+
       const dateEl = $('#cardDayDate');
       const noteEl = $('#cardDayNote');
       const slot = $('#cardDaySlot');
+      const box = $('#cardDaySlot3d');
       const toggle = $('#cardDayReadingToggle');
       const panel = $('#cardDayPanel');
-      const panelMeta = $('#cardDayPanelMeta');
-      const panelTitle = $('#cardDayPanelTitle');
-      const panelBody = $('#cardDayPanelBody');
-      const imageBox = $('#cardDayImage');
+      const fallback = $('#cardDayFallback');
+      const comp = $('#cardDayComposition');
 
-      if (img) {
-        img.src = card.image;
-        img.alt = nameOf(card);
-        attachDecodedImage(img, card.image);
-      }
-      if (nameEl) nameEl.textContent = nameOf(card);
-      if (subEl) subEl.textContent = subtitleOf(card);
       if (dateEl) {
         try {
           dateEl.textContent = new Date(key + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru-RU', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
           });
-        } catch {
-          dateEl.textContent = key;
-        }
+        } catch { dateEl.textContent = key; }
       }
       if (noteEl) {
         const n = note ? (note[lang] || note.ru || note.en) : '';
-        if (n) {
-          noteEl.hidden = false;
-          noteEl.textContent = n;
-        } else {
-          noteEl.hidden = true;
-          noteEl.textContent = '';
-        }
+        if (n) { noteEl.hidden = false; noteEl.textContent = n; }
+        else { noteEl.hidden = true; noteEl.textContent = ''; }
       }
 
-      // Fill interpretation panel (same content as free 1-card spread)
-      if (panelMeta) panelMeta.textContent = subtitleOf(card);
-      if (panelTitle) panelTitle.textContent = nameOf(card);
-      if (panelBody) {
-        const chunks = [];
+      // Exact free 1-card interpretation body
+      if (panel) {
+        const parts = [];
+        parts.push(`<div class="pushup-meta">${escapeHtml(subtitleOf(card))}</div>`);
+        parts.push(`<h3 class="pushup-title">${escapeHtml(nameOf(card))}</h3>`);
+        const body = [];
         if (voiceOf(card)) {
-          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div><p>${escapeHtml(voiceOf(card))}</p></div>`);
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div><p>${escapeHtml(voiceOf(card))}</p></div>`);
         }
         if (manifestoOf(card)) {
-          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div><p>${escapeHtml(manifestoOf(card))}</p></div>`);
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div><p>${escapeHtml(manifestoOf(card))}</p></div>`);
         }
         if (meaningOf(card)) {
-          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div><p>${escapeHtml(meaningOf(card))}</p></div>`);
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div><p>${escapeHtml(meaningOf(card))}</p></div>`);
         }
         if (questionOf(card)) {
-          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div><p>${escapeHtml(questionOf(card))}</p></div>`);
+          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div><p>${escapeHtml(questionOf(card))}</p></div>`);
         }
         if (!manifestoOf(card) && !meaningOf(card) && descOf(card)) {
-          chunks.push(`<p class="pushup-text">${escapeHtml(descOf(card))}</p>`);
+          body.push(`<p class="pushup-text">${escapeHtml(descOf(card))}</p>`);
         }
-        panelBody.innerHTML = chunks.join('') || `<p class="pushup-text">${escapeHtml(descOf(card) || '')}</p>`;
+        if (body.length) parts.push(`<div class="reading-body">${body.join('')}</div>`);
+        panel.innerHTML = parts.join('');
       }
 
-      const setOpen = (open) => {
-        slot?.classList.toggle('is-reading-open', open);
-        if (toggle) {
-          toggle.setAttribute('aria-expanded', String(open));
-          const label = toggle.querySelector('span:not(.reading-toggle-arrow)');
-          if (label) label.textContent = open ? t('cardDayCloseReading') : t('cardDayOpenReading');
-          const arrow = toggle.querySelector('.reading-toggle-arrow');
-          if (arrow) arrow.textContent = open ? '↑' : '↓';
-          // On mobile, move toggle into panel when open (like free spread)
-          if (window.matchMedia('(max-width: 760px)').matches && panel) {
-            if (open) panel.appendChild(toggle);
-            else panel.before(toggle);
-          }
-        }
-      };
+      if (fallback) {
+        fallback.src = card.image;
+        fallback.alt = nameOf(card);
+        attachDecodedImage(fallback, card.image);
+      }
 
-      window.__toggleCardOfDayReading = () => {
-        const open = !slot?.classList.contains('is-reading-open');
-        setOpen(open);
-      };
-
+      // Reading toggle — exact copy of free 1-card behavior
       if (toggle && !toggle.dataset.bound) {
         toggle.dataset.bound = '1';
-        toggle.addEventListener('click', (e) => {
-          e.preventDefault();
-          window.__toggleCardOfDayReading?.();
-        });
-      }
-      if (imageBox && !imageBox.dataset.bound) {
-        imageBox.dataset.bound = '1';
-        const activate = () => {
-          // First click opens reading; later toggles
-          if (!slot?.classList.contains('is-reading-open')) setOpen(true);
-          else window.__toggleCardOfDayReading?.();
-        };
-        imageBox.addEventListener('click', activate);
-        imageBox.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            activate();
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(isOpen));
+          slot?.classList.toggle('is-reading-open', isOpen);
+          if (panel) {
+            if (isOpen) panel.appendChild(toggle);
+            else panel.before(toggle);
           }
+          panel?.classList.toggle('is-revealed', isOpen);
+          if (panel) panel.style.maxHeight = '';
+          const label = toggle.querySelector('span:not(.reading-toggle-arrow)');
+          if (label) {
+            label.textContent = isOpen
+              ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+              : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+          }
+          const arrow = toggle.querySelector('.reading-toggle-arrow');
+          if (arrow) arrow.textContent = isOpen ? '↑' : '↓';
+          scheduleCardDayRender();
         });
-        if (!reduced) {
-          imageBox.addEventListener('pointermove', (ev) => {
-            const rect = imageBox.getBoundingClientRect();
-            const px = ((ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-            const py = ((ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-            imageBox.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`);
-            imageBox.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`);
-          });
-          imageBox.addEventListener('pointerleave', () => {
-            imageBox.style.removeProperty('--rx');
-            imageBox.style.removeProperty('--ry');
-          });
-        }
       }
 
       // Refresh toggle labels on language change
-      if (toggle && slot) {
-        const open = slot.classList.contains('is-reading-open');
-        setOpen(open);
+      if (toggle) {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        const label = toggle.querySelector('span:not(.reading-toggle-arrow)');
+        if (label) {
+          label.textContent = isOpen
+            ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+            : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
+        }
       }
+
+      // WebGL 3D mesh — same as modal/spread cards
+      initCardDayMesh(card, box);
     }
+
+    let cardDayMeshEntry = null;
+    let cardDayRaf = 0;
+    let cardDayVisible = false;
+
+    function initCardDayMesh(card, boxEl) {
+      if (!boxEl || reduced) {
+        boxEl?.classList.add('no-webgl');
+        return;
+      }
+      // Wait until THREE + modal assets ready
+      const tryInit = () => {
+        if (typeof THREE === 'undefined') {
+          window.setTimeout(tryInit, 120);
+          return;
+        }
+        if (!ensureModalRenderer()) {
+          boxEl.classList.add('no-webgl');
+          return;
+        }
+        // Remove previous
+        if (cardDayMeshEntry?.mesh?.root && modalScene) {
+          modalScene.remove(cardDayMeshEntry.mesh.root);
+        }
+        const mesh = createModalCardMesh(card, 0);
+        // Face-up (createModalCardMesh starts face-down for spread flips)
+        if (mesh.cardGroup) mesh.cardGroup.rotation.y = 0;
+        cardDayMeshEntry = {
+          mesh,
+          el: boxEl,
+          card,
+          flipped: true,
+          targetRotY: 0,
+          currentRotY: 0,
+          _rx: 0
+        };
+        let dragging = false;
+        let lastX = 0, lastY = 0;
+        const onDown = (ev) => {
+          if (modalOpen) return;
+          dragging = true;
+          boxEl.classList.add('dragging');
+          lastX = ev.clientX;
+          lastY = ev.clientY;
+          try { boxEl.setPointerCapture(ev.pointerId); } catch {}
+          scheduleCardDayRender();
+        };
+        const onMove = (ev) => {
+          if (!dragging || !cardDayMeshEntry) return;
+          const dx = ev.clientX - lastX;
+          const dy = ev.clientY - lastY;
+          lastX = ev.clientX;
+          lastY = ev.clientY;
+          cardDayMeshEntry.targetRotY += dx * 0.012;
+          cardDayMeshEntry._rx = Math.max(-0.6, Math.min(0.6, (cardDayMeshEntry._rx || 0) + dy * 0.01));
+          scheduleCardDayRender();
+        };
+        const onUp = (ev) => {
+          if (!dragging) return;
+          dragging = false;
+          boxEl.classList.remove('dragging');
+          try { boxEl.releasePointerCapture(ev.pointerId); } catch {}
+          scheduleCardDayRender();
+        };
+        if (!boxEl.dataset.dragBound) {
+          boxEl.dataset.dragBound = '1';
+          boxEl.addEventListener('pointerdown', onDown);
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        }
+
+        if (!window.__cardDayObs) {
+          window.__cardDayObs = new IntersectionObserver((entries) => {
+            cardDayVisible = !!entries[0]?.isIntersecting;
+            if (cardDayVisible) scheduleCardDayRender();
+          }, { threshold: 0.05 });
+        }
+        window.__cardDayObs.disconnect();
+        window.__cardDayObs.observe(boxEl);
+        boxEl.classList.remove('no-webgl');
+        scheduleCardDayRender();
+      };
+      tryInit();
+    }
+
+    function scheduleCardDayRender() {
+      if (cardDayRaf || modalOpen || !cardDayMeshEntry || !modalRenderer) return;
+      const loop = () => {
+        cardDayRaf = 0;
+        if (modalOpen || !cardDayMeshEntry || !modalRenderer || !cardDayVisible) return;
+        const entry = cardDayMeshEntry;
+        const el = entry.el;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 2 || rect.height < 2) return;
+        const dpr = Math.min(devicePixelRatio || 1, 1.75);
+        const rw = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const rh = Math.max(1, Math.floor(window.innerHeight * dpr));
+        if (modalRenderer.domElement.width !== rw || modalRenderer.domElement.height !== rh) {
+          modalRenderer.setSize(window.innerWidth, window.innerHeight, false);
+        }
+        // Ease rotation toward target
+        entry.currentRotY += (entry.targetRotY - entry.currentRotY) * 0.12;
+        const rx = entry._rx || 0;
+        entry._rx = rx * 0.92;
+        const g = entry.mesh.cardGroup;
+        if (g) {
+          g.rotation.y = entry.currentRotY;
+          g.rotation.x = entry._rx;
+        }
+        // Scissor to box
+        const x = Math.floor(rect.left * dpr);
+        const y = Math.floor((window.innerHeight - rect.bottom) * dpr);
+        const w = Math.max(1, Math.floor(rect.width * dpr));
+        const h = Math.max(1, Math.floor(rect.height * dpr));
+        modalRenderer.setScissorTest(true);
+        modalRenderer.setViewport(x, y, w, h);
+        modalRenderer.setScissor(x, y, w, h);
+        // Camera framed for one card
+        const cam = modalCamera;
+        if (cam) {
+          const aspect = rect.width / Math.max(1, rect.height);
+          cam.aspect = aspect;
+          cam.position.set(0, 0, 2.35);
+          cam.lookAt(0, 0, 0);
+          cam.updateProjectionMatrix();
+        }
+        // Hide other modal meshes temporarily
+        const prev = [];
+        if (modalScene && modalSlots?.length) {
+          modalSlots.forEach((s) => {
+            if (s.mesh?.root) {
+              prev.push([s.mesh.root, s.mesh.root.visible]);
+              s.mesh.root.visible = false;
+            }
+          });
+        }
+        if (entry.mesh.root) entry.mesh.root.visible = true;
+        modalRenderer.render(modalScene, modalCamera);
+        prev.forEach(([obj, v]) => { obj.visible = v; });
+        modalRenderer.setScissorTest(false);
+        // Continue if still settling
+        if (Math.abs(entry.targetRotY - entry.currentRotY) > 0.001 || Math.abs(entry._rx || 0) > 0.002) {
+          cardDayRaf = requestAnimationFrame(loop);
+        }
+      };
+      cardDayRaf = requestAnimationFrame(loop);
+    }
+
 
 
     const FEEDBACK_KEY = 'arcana-feedback-v1';
