@@ -5671,6 +5671,107 @@ if (deckBoostyOption) {
     const meaningOf = (c) => val(c.meaning);
     const questionOf = (c) => val(c.question);
     const voiceOf = (c) => val(c.voice);
+    
+async function generatePaidReading(cardsList, target) {
+  if (!verifiedPaidOrder || !target || !target.isConnected) return;
+  if (target.dataset.loading === 'true') return;
+
+  target.dataset.loading = 'true';
+
+  target.innerHTML = `
+    <p class="pushup-text">
+      ${lang === 'ru'
+        ? 'Создаём ваше индивидуальное толкование…'
+        : 'Creating your personal interpretation…'}
+    </p>
+  `;
+
+  const payloadCards = cardsList.map((c) => {
+    const base = {
+      arcana: c.arcana,
+      name: nameOf(c),
+      question: questionOf(c)
+    };
+
+    if (c.arcana === 'major') {
+      return {
+        ...base,
+        manifesto: manifestoOf(c),
+        meaning: meaningOf(c),
+        voice: voiceOf(c)
+      };
+    }
+
+    return {
+      ...base,
+      description: descOf(c),
+      suit: c.suit,
+      rank: c.rank,
+      element: val(c.element),
+      direction: val(c.direction),
+      season: val(c.season),
+      voice: voiceOf(c),
+      isCourt: Boolean(c.isCourt)
+    };
+  });
+
+  try {
+    const response = await fetch(
+      `${PAYMENT_WORKER_URL}/generate-reading`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Order-Token': verifiedPaidOrder.accessToken
+        },
+        body: JSON.stringify({
+          orderId: verifiedPaidOrder.orderId,
+          userQuestion: verifiedPaidOrder.question || '',
+          language: verifiedPaidOrder.language || lang,
+          cards: payloadCards
+        })
+      }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || !result.ok || !result.reading) {
+      throw new Error('Reading generation failed');
+    }
+
+    if (!target.isConnected) return;
+
+    target.innerHTML = `
+      <p class="pushup-text">${escapeHtml(result.reading).replace(/\n/g, '<br>')}</p>
+    `;
+
+  } catch (error) {
+    console.error('Paid reading generation error:', error);
+
+    if (!target.isConnected) return;
+
+    target.innerHTML = `
+      <p class="pushup-text">
+        ${lang === 'ru'
+          ? 'Не удалось создать толкование. Попробуйте повторить запрос.'
+          : 'The interpretation could not be generated. Please try again.'}
+      </p>
+      <button class="reading-toggle" type="button" data-reading-retry>
+        <span>${lang === 'ru' ? 'Повторить запрос' : 'Try again'}</span>
+      </button>
+    `;
+
+    target.querySelector('[data-reading-retry]')?.addEventListener(
+      'click',
+      () => generatePaidReading(cardsList, target),
+      { once: true }
+    );
+
+  } finally {
+    target.dataset.loading = 'false';
+  }
+}
+
     // =========================================================================
     // Media cache — priority preload (critical first, then rest in parallel)
     // =========================================================================
@@ -6567,36 +6668,42 @@ document.addEventListener('click', (e) => {
       }
 
       function paidOneCardBodyHtml() {
-        const q = verifiedPaidOrder?.question
-          ? `<p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>`
-          : '';
-        const bodyRu = 'Эта карта приглашает вас внимательнее присмотреться к ситуации и увидеть то, что прежде оставалось за пределами внимания. Не торопитесь с выводами: сейчас важнее понять собственные мотивы и почувствовать, в каком направлении действительно хочется двигаться. Иногда ответ уже находится рядом, но привычка смотреть на происходящее с одной и той же стороны мешает его заметить. Попробуйте на время отказаться от готовых объяснений и прислушаться к тому, что происходит внутри вас. Возможно, ситуация требует не немедленного действия, а небольшой паузы, в которой постепенно проявится главное. Обратите внимание на повторяющиеся мысли, случайные встречи и собственные реакции. Именно в них могут скрываться подсказки, которые помогут увидеть более широкий смысл происходящего. Позвольте себе не знать всех ответов прямо сейчас. Ваша задача — не заставить события развиваться быстрее, а осознанно выбрать следующий шаг.';
-        const bodyEn = 'This card invites you to look more closely at your situation and notice what may have remained outside your attention. Do not rush to conclusions: what matters now is understanding your own motives and sensing the direction you truly want to take.';
-        return `
-              <div class="pushup-meta">${lang === 'ru' ? 'ИНДИВИДУАЛЬНОЕ ТОЛКОВАНИЕ' : 'PERSONAL INTERPRETATION'}</div>
-              <h3 class="pushup-title">${lang === 'ru' ? 'Смысл вашей карты' : 'The meaning of your card'}</h3>
-              ${q}
-              <div class="reading-body"><p class="pushup-text">${lang === 'ru' ? bodyRu : bodyEn}</p></div>
-            `;
-      }
+  const q = verifiedPaidOrder?.question
+    ? `<p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>`
+    : '';
 
+  const placeholder = lang === 'ru'
+    ? 'Подготавливаем индивидуальное толкование…'
+    : 'Preparing your personal interpretation…';
+
+  return `
+    <div class="pushup-meta">${lang === 'ru' ? 'ИНДИВИДУАЛЬНОЕ ТОЛКОВАНИЕ' : 'PERSONAL INTERPRETATION'}</div>
+    <h3 class="pushup-title">${lang === 'ru' ? 'Смысл вашей карты' : 'The meaning of your card'}</h3>
+    ${q}
+    <div class="reading-body" data-generated-reading>
+      <p class="pushup-text">${placeholder}</p>
+    </div>
+  `;
+}
       function multiReadingResultHtml() {
         if (isPaid) {
-          const q = verifiedPaidOrder?.question
-            ? `<p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>`
-            : '';
-          const placeholder = lang === 'ru'
-            ? 'Общее толкование расклада появится здесь после генерации персонального ответа.'
-            : 'A combined reading for this spread will appear here once the personal interpretation is ready.';
-          return `${q}<div class="paid-spread-result" data-paid-spread-result><div class="reading-body"><p class="pushup-text">${placeholder}</p></div></div>`;
-        }
-        // Free multi: stack each card's reading in the shared glass panel
-        return cardsList.map((c, i) => `
-          <div class="pushup-card is-revealed" style="opacity:1;transform:none;padding:0 0 ${i < cardsList.length - 1 ? '16px' : '0'};border-bottom:${i < cardsList.length - 1 ? '1px solid rgba(168,137,83,.18)' : '0'};margin:0;background:transparent;box-shadow:none;border-radius:0;">
-            ${freeCardBodyHtml(c)}
-          </div>
-        `).join('');
-      }
+  const q = verifiedPaidOrder?.question
+    ? `<p class="paid-user-question">${escapeHtml(verifiedPaidOrder.question)}</p>`
+    : '';
+
+  const placeholder = lang === 'ru'
+    ? 'Подготавливаем индивидуальное толкование расклада…'
+    : 'Preparing your personal spread interpretation…';
+
+  return `
+    ${q}
+    <div class="paid-spread-result" data-paid-spread-result>
+      <div class="reading-body" data-generated-reading>
+        <p class="pushup-text">${placeholder}</p>
+      </div>
+    </div>
+  `;
+}
 
       comp.innerHTML = `
   ${multiReading ? '<div class="paid-spread-cards">' : ''}
