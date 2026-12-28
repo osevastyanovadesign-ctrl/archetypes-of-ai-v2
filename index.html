@@ -199,8 +199,8 @@
     .draw-meter strong{color:var(--ink);font-weight:600}
 
     /* Curtain (Strictly preserved) */
-    .deck-curtain{position:absolute;inset:0;z-index:12;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:clamp(32px,7vw,100px);background:var(--paper);color:#302d29;opacity:1}
-    .curtain-copy{width:min(980px,100%);margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(10px)}
+    .deck-curtain{position:absolute;inset:0;z-index:12;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding:clamp(48px,10vh,120px) clamp(24px,6vw,80px) clamp(32px,6vw,80px);background:var(--paper);color:#302d29;opacity:1}
+    .curtain-copy{width:min(980px,100%);margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(6px);padding-top:clamp(8px,2vh,24px)}
     .curtain-copy>.eyebrow{font:500 12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;margin-bottom:30px;color:#49443d}
     .curtain-title{font:500 clamp(58px,8.2vw,112px)/1.06 var(--serif);letter-spacing:.07em;text-transform:uppercase;margin:0 0 32px;color:#c5a15b;background:linear-gradient(110deg,#8f672b 0%,#c2a15c 35%,#e4ce93 50%,#b18a43 65%,#8f672b 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
     .curtain-skip{display:inline-block;margin-top:28px;padding:0 0 6px;border:0;border-bottom:1px solid #b7ad9c;background:transparent;color:#746d62;font:500 10px var(--sans);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:color .25s,border-color .25s}
@@ -3421,21 +3421,24 @@ box-shadow:
     }
 
   
-    /* Card of the day — same 3D language as gallery / free 1-card */
+    /* Card of the day — inline 1-card reading (no modal) */
     .card-day-section{
-      padding: 72px 0 80px;
+      padding: 64px 0 80px;
       background: linear-gradient(180deg, #f7f3ed 0%, #f5f0e9 45%, #f3eee6 100%);
       border-top: 0;
     }
-    .card-day{
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 36px 48px;
-      align-items: center;
+    .card-day-head{
+      max-width: 640px;
+      margin: 0 auto 36px;
+      text-align: center;
     }
-    .card-day-title{ margin-top: 12px; }
+    .card-day-title{ margin-top: 10px; margin-bottom: 14px; }
+    .card-day-head .section-intro{
+      margin: 0 auto 14px;
+      max-width: 520px;
+    }
     .card-day-date{
-      margin: 18px 0 10px;
+      margin: 0 0 8px;
       font-size: 11px;
       letter-spacing: .14em;
       text-transform: uppercase;
@@ -3443,28 +3446,95 @@ box-shadow:
       font-weight: 600;
     }
     .card-day-note{
-      margin: 0 0 18px;
-      font: 500 17px/1.5 var(--serif);
+      margin: 0 0 16px;
+      font: 500 16px/1.5 var(--serif);
       color: #4a433a;
-      max-width: 36rem;
     }
     .card-day-actions{
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
-      margin-top: 4px;
+      justify-content: center;
+      margin-top: 8px;
     }
-    .card-day-visual{
-      border: 0;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      text-align: left;
-      justify-self: center;
-      width: min(100%, 420px);
+    /* Stage mirrors free 1-card reading layout */
+    .card-day-stage{
+      position: relative;
+      width: min(100%, 1100px);
+      margin: 0 auto;
+      min-height: 420px;
+    }
+    .card-day-slot{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: transform .75s cubic-bezier(.22,.8,.25,1);
+    }
+    @media (min-width: 761px) {
+      .card-day-slot{
+        display: block;
+        min-height: 520px;
+        transform: translateX(-12px);
+      }
+      .card-day-slot.is-reading-open{
+        transform: translateX(-48px);
+      }
+      .card-day-card-wrap{
+        position: relative;
+        width: min(420px, 42vw);
+        max-width: 420px;
+        margin: 0 auto;
+        transition: transform .75s cubic-bezier(.22,.8,.25,1), left .75s cubic-bezier(.22,.8,.25,1);
+        left: 0;
+      }
+      .card-day-slot.is-reading-open .card-day-card-wrap{
+        left: -180px;
+      }
+      .card-day-reading-toggle{
+        position: absolute;
+        left: calc(50% + min(230px, 22vw) + 12px);
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+      }
+      .card-day-slot.is-reading-open .card-day-reading-toggle{
+        top: calc(50% - 200px);
+        left: calc(50% + 8px);
+      }
+      .card-day-panel{
+        position: absolute;
+        left: calc(50% + 12px);
+        top: 50%;
+        width: min(480px, calc(50% - 24px));
+        transform: translate(20px, -50%);
+        opacity: 0;
+        pointer-events: none;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 18px;
+        transition: opacity .45s ease, transform .65s ease, padding .45s ease, max-height .45s ease;
+      }
+      .card-day-slot.is-reading-open .card-day-panel{
+        opacity: 1;
+        pointer-events: auto;
+        max-height: none;
+        overflow: visible;
+        transform: translate(0, -50%);
+        padding: 26px clamp(20px, 2.5vw, 34px);
+        border-color: rgba(255,255,255,.9);
+        background: linear-gradient(145deg, rgba(255,255,252,.92), rgba(248,244,235,.88));
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.95),
+          0 18px 48px rgba(58,49,37,.1);
+      }
+    }
+    .card-day-card-wrap{
+      width: min(100%, 280px);
       perspective: 950px;
-      outline: none;
     }
     .card-day-image{
       position: relative;
@@ -3473,94 +3543,149 @@ box-shadow:
       background: #e8e0d4;
       transform-style: preserve-3d;
       transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)) translateZ(var(--tz, 0px)) scale(var(--sc, 1));
-      box-shadow: 0 14px 28px rgba(47,37,22,.14), 0 4px 10px rgba(47,37,22,.08);
+      box-shadow: 0 16px 36px rgba(47,37,22,.16), 0 4px 12px rgba(47,37,22,.08);
       transition: transform .42s var(--ease-spring), box-shadow .42s var(--ease);
+      cursor: pointer;
     }
-    .card-day-visual:hover .card-day-image,
-    .card-day-visual:focus-visible .card-day-image{
+    .card-day-image:hover{
       --ty: -6px;
-      --tz: 12px;
-      box-shadow: 0 24px 44px rgba(47,37,22,.22), 0 8px 16px rgba(47,37,22,.1);
-    }
-    .card-day-visual.is-picking .card-day-image{
-      --ty: -14px;
-      --tz: 28px;
-      --ry: 16deg;
-      --rx: 4deg;
-      --sc: 1.04;
-      box-shadow: 0 32px 60px rgba(40,39,37,.28), 0 10px 22px rgba(40,39,37,.14);
+      --tz: 10px;
+      box-shadow: 0 24px 48px rgba(47,37,22,.2);
     }
     .card-day-edge-right{
-      position: absolute;
-      top: 2%; bottom: 2%; right: -4px; width: 5px;
-      background: #302d29;
-      transform-origin: left center;
-      transform: rotateY(86deg);
-      border-radius: 2px;
-      pointer-events: none;
-      opacity: .85;
+      position: absolute; top: 2%; bottom: 2%; right: -4px; width: 5px;
+      background: #302d29; transform-origin: left center; transform: rotateY(86deg);
+      border-radius: 2px; pointer-events: none; opacity: .85;
     }
     .card-day-edge-bottom{
-      position: absolute;
-      left: 3%; right: 3%; bottom: -4px; height: 5px;
-      background: #49443d;
-      transform-origin: center top;
-      transform: rotateX(-86deg);
-      border-radius: 2px;
-      pointer-events: none;
-      opacity: .75;
+      position: absolute; left: 3%; right: 3%; bottom: -4px; height: 5px;
+      background: #49443d; transform-origin: center top; transform: rotateX(-86deg);
+      border-radius: 2px; pointer-events: none; opacity: .75;
     }
     .card-day-face{
-      position: relative;
-      width: 100%; height: 100%;
-      border-radius: inherit;
-      overflow: hidden;
-      border: 1px solid rgba(168,137,83,.35);
-      background: #e8e0d4;
-      backface-visibility: hidden;
+      position: relative; width: 100%; height: 100%;
+      border-radius: inherit; overflow: hidden;
+      border: 1px solid rgba(168,137,83,.4); background: #e8e0d4;
     }
     .card-day-face img{
-      width: 100%; height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity .25s ease;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity .25s ease;
     }
     .card-day-face img.is-loaded{ opacity: 1; }
     .card-day-caption{
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.85);
-      background: linear-gradient(145deg, rgba(255,255,252,.78), rgba(248,244,235,.62));
-      backdrop-filter: blur(18px) saturate(130%);
-      -webkit-backdrop-filter: blur(18px) saturate(130%);
-      box-shadow: 0 10px 28px rgba(58,49,37,.07);
+      margin-top: 12px;
+      text-align: center;
     }
     .card-day-caption strong{
-      font: 600 20px/1.12 var(--serif);
+      display: block;
+      font: 600 20px/1.15 var(--serif);
       color: var(--ink);
     }
     .card-day-caption span{
+      display: block;
+      margin-top: 4px;
       font-size: 10px;
       letter-spacing: .08em;
       text-transform: uppercase;
       color: var(--gold);
     }
-    @media (max-width: 900px){
-      .card-day{
-        grid-template-columns: 1fr;
-        gap: 24px;
-        text-align: center;
-      }
-      .card-day .section-intro{ margin-inline: auto; }
-      .card-day-visual{ justify-self: center; width: min(100%, 220px); }
-      .card-day-caption{ align-items: center; text-align: center; }
-      .card-day-actions{ justify-content: center; }
-      .card-day-section{ padding: 56px 0 64px; }
+    .card-day-reading-toggle{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid rgba(168,137,83,.28);
+      border-radius: 4px;
+      background: transparent;
+      color: #9a8665;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .25s, border-color .25s, color .25s;
     }
+    .card-day-reading-toggle:hover{
+      background: rgba(250,246,237,.4);
+      border-color: rgba(168,137,83,.5);
+      color: #817052;
+    }
+    .card-day-panel .pushup-meta{
+      font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 6px;
+    }
+    .card-day-panel .pushup-title{
+      margin: 0 0 10px;
+      font: 500 clamp(22px, 2.4vw, 30px)/1.12 var(--serif);
+      color: var(--ink);
+    }
+    .card-day-panel .pushup-text,
+    .card-day-panel .pushup-question p{
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #54504a;
+    }
+    .card-day-panel .pushup-question{ margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(168,137,83,.2); }
+    .card-day-panel .pushup-question-label{
+      font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 4px;
+    }
+    @media (max-width: 760px) {
+      .card-day-section{ padding: 48px 0 56px; }
+      .card-day-head{ margin-bottom: 24px; text-align: center; }
+      .card-day-stage{ min-height: 0; }
+      .card-day-slot{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        transform: none !important;
+      }
+      .card-day-card-wrap{
+        width: min(220px, 58vw);
+        left: auto !important;
+      }
+      .card-day-reading-toggle{
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+      }
+      .card-day-panel{
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 16px;
+        transition: opacity .4s ease, transform .45s ease, padding .4s ease, max-height .4s ease;
+      }
+      .card-day-slot.is-reading-open .card-day-panel{
+        opacity: 1;
+        pointer-events: auto;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+        padding: 18px 16px;
+        border-color: rgba(255,255,255,.9);
+        background: linear-gradient(145deg, rgba(255,255,252,.94), rgba(248,244,235,.9));
+        box-shadow: 0 12px 32px rgba(58,49,37,.08);
+      }
+      .card-day-slot.is-reading-open .card-day-panel .card-day-reading-toggle{
+        margin-top: 12px;
+        align-self: flex-start;
+      }
+    }
+
 
 
 
@@ -3584,9 +3709,13 @@ box-shadow:
         padding: 36px 0 48px !important;
       }
       .deck-curtain {
-        /* same solid veil as desktop — transparent made text "fly away" on mobile */
         background: var(--paper);
-        padding: clamp(24px, 6vw, 48px);
+        padding: clamp(36px, 8vh, 64px) clamp(16px, 5vw, 32px) clamp(24px, 5vw, 40px);
+        align-items: flex-start;
+      }
+      .curtain-copy {
+        padding-top: 4px;
+        transform: translateY(0);
       }
       .curtain-title {
         font-size: clamp(36px, 11vw, 58px) !important;
@@ -3974,34 +4103,48 @@ box-shadow:
       </div>
     </section>
 
-    <!-- CARD OF THE DAY (after gallery) -->
-<!-- CARD OF THE DAY -->
+    <!-- CARD OF THE DAY (inline 1-card reading, no modal) -->
     <section class="card-day-section reveal-on-scroll" id="card-of-day">
-      <div class="wrap card-day">
-        <div class="card-day-copy">
+      <div class="wrap">
+        <div class="card-day-head">
           <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
-          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
+          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Одна карта на сегодня</h2>
           <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
           <div class="card-day-date" id="cardDayDate"></div>
           <p class="card-day-note" id="cardDayNote" hidden></p>
           <div class="card-day-actions">
-            <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
             <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
           </div>
         </div>
-        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
-          <div class="card-day-image">
-            <span class="card-day-edge-right" aria-hidden="true"></span>
-            <span class="card-day-edge-bottom" aria-hidden="true"></span>
-            <div class="card-day-face">
-              <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+
+        <div class="card-day-stage">
+          <div class="card-day-slot" id="cardDaySlot">
+            <div class="card-day-card-wrap" id="cardDayVisual">
+              <div class="card-day-image" id="cardDayImage" role="button" tabindex="0" aria-label="Карта дня">
+                <span class="card-day-edge-right" aria-hidden="true"></span>
+                <span class="card-day-edge-bottom" aria-hidden="true"></span>
+                <div class="card-day-face">
+                  <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+                </div>
+              </div>
+              <div class="card-day-caption">
+                <strong id="cardDayName"></strong>
+                <span id="cardDaySub"></span>
+              </div>
             </div>
+
+            <button class="card-day-reading-toggle" type="button" id="cardDayReadingToggle" aria-expanded="false">
+              <span data-i18n="cardDayOpenReading">Открыть толкование</span>
+              <span class="reading-toggle-arrow" aria-hidden="true">↓</span>
+            </button>
+
+            <article class="card-day-panel" id="cardDayPanel">
+              <div class="pushup-meta" id="cardDayPanelMeta"></div>
+              <h3 class="pushup-title" id="cardDayPanelTitle"></h3>
+              <div class="reading-body" id="cardDayPanelBody"></div>
+            </article>
           </div>
-          <div class="card-day-caption">
-            <strong id="cardDayName"></strong>
-            <span id="cardDaySub"></span>
-          </div>
-        </button>
+        </div>
       </div>
     </section>
 
@@ -4485,8 +4628,10 @@ box-shadow:
         feedbackThanks: 'Thank you — saved on this device and added to the live strip.',
 
         cardDayOpen: 'Open the card',
+        cardDayOpenReading: 'Open interpretation',
+        cardDayCloseReading: 'Close interpretation',
         cardDayIntro: 'A shared daily card for everyone who visits. It changes with the calendar date — come back tomorrow for a new message.',
-        cardDayTitle: 'One Arcana for today',
+        cardDayTitle: 'One card for today',
         cardDayEyebrow: 'Card of the day',
         videoPause: 'Pause',
         videoPlay: 'Play',
@@ -4685,8 +4830,10 @@ readingContinue: 'Continue',
         feedbackThanks: 'Спасибо — отзыв сохранён на этом устройстве и добавлен в ленту.',
 
         cardDayOpen: 'Открыть карту',
+        cardDayOpenReading: 'Открыть толкование',
+        cardDayCloseReading: 'Свернуть толкование',
         cardDayIntro: 'Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.',
-        cardDayTitle: 'Один Аркан на сегодня',
+        cardDayTitle: 'Одна карта на сегодня',
         cardDayEyebrow: 'Карта дня',
         videoPause: 'Пауза',
         videoPlay: 'Играть',
@@ -6633,8 +6780,13 @@ if (deckBoostyOption) {
       const subEl = $('#cardDaySub');
       const dateEl = $('#cardDayDate');
       const noteEl = $('#cardDayNote');
-      const openBtn = $('#cardDayOpen');
-      const visual = $('#cardDayVisual');
+      const slot = $('#cardDaySlot');
+      const toggle = $('#cardDayReadingToggle');
+      const panel = $('#cardDayPanel');
+      const panelMeta = $('#cardDayPanelMeta');
+      const panelTitle = $('#cardDayPanelTitle');
+      const panelBody = $('#cardDayPanelBody');
+      const imageBox = $('#cardDayImage');
 
       if (img) {
         img.src = card.image;
@@ -6663,38 +6815,90 @@ if (deckBoostyOption) {
         }
       }
 
-      // Same flow as free 1-card spread: 3D modal + glass interpretation panel
-      const open = () => {
-        if (!card) return;
-        if (reduced) {
-          openSpreadModal([card], { mode: 'spread', origin: visual || openBtn, autoFlip: true });
-          return;
+      // Fill interpretation panel (same content as free 1-card spread)
+      if (panelMeta) panelMeta.textContent = subtitleOf(card);
+      if (panelTitle) panelTitle.textContent = nameOf(card);
+      if (panelBody) {
+        const chunks = [];
+        if (voiceOf(card)) {
+          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div><p>${escapeHtml(voiceOf(card))}</p></div>`);
         }
-        visual?.classList.add('is-picking');
-        window.setTimeout(() => {
-          visual?.classList.remove('is-picking');
-          openSpreadModal([card], { mode: 'spread', origin: visual || openBtn, autoFlip: true });
-        }, 160);
-      };
-      openBtn?.addEventListener('click', open);
-      visual?.addEventListener('click', open);
+        if (manifestoOf(card)) {
+          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div><p>${escapeHtml(manifestoOf(card))}</p></div>`);
+        }
+        if (meaningOf(card)) {
+          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div><p>${escapeHtml(meaningOf(card))}</p></div>`);
+        }
+        if (questionOf(card)) {
+          chunks.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div><p>${escapeHtml(questionOf(card))}</p></div>`);
+        }
+        if (!manifestoOf(card) && !meaningOf(card) && descOf(card)) {
+          chunks.push(`<p class="pushup-text">${escapeHtml(descOf(card))}</p>`);
+        }
+        panelBody.innerHTML = chunks.join('') || `<p class="pushup-text">${escapeHtml(descOf(card) || '')}</p>`;
+      }
 
-      // 3D tilt on the preview card (same language as gallery)
-      if (visual && !reduced) {
-        const box = visual.querySelector('.card-day-image');
-        visual.addEventListener('pointermove', (ev) => {
-          if (!box) return;
-          const rect = visual.getBoundingClientRect();
-          const px = ((ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-          const py = ((ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-          box.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`);
-          box.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`);
+      const setOpen = (open) => {
+        slot?.classList.toggle('is-reading-open', open);
+        if (toggle) {
+          toggle.setAttribute('aria-expanded', String(open));
+          const label = toggle.querySelector('span:not(.reading-toggle-arrow)');
+          if (label) label.textContent = open ? t('cardDayCloseReading') : t('cardDayOpenReading');
+          const arrow = toggle.querySelector('.reading-toggle-arrow');
+          if (arrow) arrow.textContent = open ? '↑' : '↓';
+          // On mobile, move toggle into panel when open (like free spread)
+          if (window.matchMedia('(max-width: 760px)').matches && panel) {
+            if (open) panel.appendChild(toggle);
+            else panel.before(toggle);
+          }
+        }
+      };
+
+      window.__toggleCardOfDayReading = () => {
+        const open = !slot?.classList.contains('is-reading-open');
+        setOpen(open);
+      };
+
+      if (toggle && !toggle.dataset.bound) {
+        toggle.dataset.bound = '1';
+        toggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.__toggleCardOfDayReading?.();
         });
-        visual.addEventListener('pointerleave', () => {
-          if (!box) return;
-          box.style.removeProperty('--rx');
-          box.style.removeProperty('--ry');
+      }
+      if (imageBox && !imageBox.dataset.bound) {
+        imageBox.dataset.bound = '1';
+        const activate = () => {
+          // First click opens reading; later toggles
+          if (!slot?.classList.contains('is-reading-open')) setOpen(true);
+          else window.__toggleCardOfDayReading?.();
+        };
+        imageBox.addEventListener('click', activate);
+        imageBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
         });
+        if (!reduced) {
+          imageBox.addEventListener('pointermove', (ev) => {
+            const rect = imageBox.getBoundingClientRect();
+            const px = ((ev.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+            const py = ((ev.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+            imageBox.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`);
+            imageBox.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`);
+          });
+          imageBox.addEventListener('pointerleave', () => {
+            imageBox.style.removeProperty('--rx');
+            imageBox.style.removeProperty('--ry');
+          });
+        }
+      }
+
+      // Refresh toggle labels on language change
+      if (toggle && slot) {
+        const open = slot.classList.contains('is-reading-open');
+        setOpen(open);
       }
     }
 
@@ -7644,6 +7848,10 @@ openSpreadModal([...pickedCards], {
         syncModeButtons();
         updateDeckState();
       }
+      // Always wire these (setLanguage also refreshes them on lang switch)
+      setupCardOfDay();
+      setupSocialProof();
+      setupFeedback();
       setupScrollReveals();
 
       setInterval(expireDailyDraws, 30000);
