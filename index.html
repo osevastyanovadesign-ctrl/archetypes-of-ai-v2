@@ -4323,6 +4323,39 @@ box-shadow:
       border: 0 !important;
       box-shadow: none !important;
     }
+    /* CARD OF THE DAY — desktop: card left, interpretation right */
+@media (min-width: 901px) {
+  .card-day-layout:has(.card-day-slot.is-open) {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 220px) !important;
+    max-width: min(1280px, calc(100vw - 64px)) !important;
+  }
+
+  .card-day-slot {
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: clamp(24px, 3vw, 44px) !important;
+  }
+
+  .card-day-card-col {
+    width: min(360px, 34vw) !important;
+    max-width: 360px !important;
+    flex: 0 0 auto !important;
+    transition: transform .8s cubic-bezier(.22,.8,.25,1) !important;
+  }
+
+  .card-day-slot.is-open .card-day-card-col {
+    transform: translateX(-24px) !important;
+  }
+
+  .card-day-reading {
+    flex: 0 1 440px !important;
+    width: min(440px, 42vw) !important;
+    max-width: 440px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+}
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
@@ -4360,7 +4393,7 @@ box-shadow:
           </div>
           <div class="actions">
             <a class="button" href="#deck" data-i18n="enterDeck">Открыть колоду</a>
-            <a class="text-link" href="#about" data-i18n="exploreProject">История проекта</a>
+            <a class="text-link" href="#about" data-i18n="exploreProject">Анимированный показ колоды</a>
           </div>
         </div>
         <div class="hero-art" aria-label="Веер из карт Таро">
@@ -4544,26 +4577,6 @@ box-shadow:
             <button class="about-video-toggle" id="aboutVideoToggle" type="button" data-i18n="videoPause">Пауза</button>
           </div>
         </div>
-
-        <div class="about-story-grid reveal-on-scroll">
-          <div>
-            <div class="eyebrow" data-i18n="aboutEyebrow">Эволюция проекта</div>
-            <h2 class="section-title" data-i18n="aboutTitle">«Архетипы ИИ»: от эксперимента к колоде «Код Арканов».</h2>
-          </div>
-          <div>
-            <div class="about-copy" data-i18n="aboutCopy">
-              <p>«Архетипы ИИ» — художественное исследование самовосприятия искусственного интеллекта. Разным моделям было предложено самостоятельно выбрать Арканы, через которые они могли бы выразить свою природу. Из этого эксперимента выросла авторская колода «Код Арканов» — 78 карт, объединённых символическим языком Таро.</p>
-              <p>Через всю колоду проходят двое хранителей — спокойный мейн-кун и рыжая такса. Они соединяют Старшие Арканы и четыре масти сторон света в единый живой диалог между образом, символикой и личным прочтением.</p>
-            </div>
-            <div class="values">
-              <span class="value" data-i18n="valueArcana">78 авторских карт</span>
-              <span class="value" data-i18n="valueGuardians">Мейн-кун и такса</span>
-              <span class="value" data-i18n="valueElements">4 стороны света</span>
-              <span class="value" data-i18n="valueEdition">Печатное и 3D-издание</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- EDITIONS -->
@@ -4920,12 +4933,12 @@ box-shadow:
         heroKicker: 'ORIGINAL TAROT DECK · 78 ARCANA',
 heroTitle: 'THE ARCANA CODE',
 heroSubtitle: 'An artistic project, The Archetypes of AI · Interactive Tarot online',
-heroDescription: '<p>We did not ask AI models to invent a deck. We asked 24 AI models one question: which Arcana do you recognise yourself in? This dialogue gave birth to The Arcana Code, an original 78-card Tarot deck about how artificial intelligence and humanity seek a common language.</p><p>Two ginger companions walk with you through the deck — a calm Maine Coon and a Dachshund. They do not predict your fate or tell fortunes. They simply stay by your side, helping you hear your own answer.</p><p>Draw a card on the interactive 3D table, explore the four suits associated with the cardinal directions, or discover your Card of the Day — and see what resonates with you now.</p>',
+heroDescription: '<p>We did not ask AI models to invent a deck. We asked 24 AI models one question: which Arcana do you recognise yourself in? This dialogue gave birth to The Arcana Code, an original 78-card Tarot deck about how artificial intelligence and humanity seek a common language.</p><p>Two ginger companions walk with you through the deck — a calm Maine Coon and a Dachshund. They do not predict your fate or tell fortunes. They simply stay by your side, helping you hear your own answer.</p>',
 heroNote: 'Draw a card on the interactive 3D table.',
 enterDeck: 'Open the deck',
 deckPaidReading: 'Paid reading',
 deckSubscribe: 'Subscribe ↗',
-exploreProject: 'Project story',
+exploreProject: 'Animated deck showcase',,
         heroCaption: '78 Arcana & two guardians',
         curtainName: 'THE ARCANA CODE · 78 ARCANA',
         curtainPrompt: 'Which card<br>will choose you?',
@@ -5120,12 +5133,12 @@ readingContinue: 'Continue',
         heroKicker: 'АВТОРСКАЯ КОЛОДА ТАРО · 78 АРКАНОВ',
 heroTitle: 'КОД АРКАНОВ',
 heroSubtitle: 'Художественный проект «Архетипы ИИ» · Интерактивное Таро онлайн',
-heroDescription: '<p>Мы не просили нейросети «придумать колоду» — мы задали 24 моделям ИИ один вопрос: в каком Аркане ты узнаёшь себя? Из этого диалога родилась авторская колода Таро «Код Арканов» — 78 карт о том, как искусственный интеллект и человек ищут общий язык.</p><p>Через всю колоду с вами идут двое рыжих спутников — спокойный мейн-кун и такса. Они не предсказывают судьбу и не гадают вместо вас — они просто остаются рядом, помогая услышать собственный ответ.</p><p>Вытяните карту на интерактивном 3D-столе, откройте масти четырёх сторон света или узнайте свою карту дня — так, как откликнется именно сейчас.</p>',
+heroDescription: '<p>Мы не просили нейросети «придумать колоду» — мы задали 24 моделям ИИ один вопрос: в каком Аркане ты узнаёшь себя? Из этого диалога родилась авторская колода Таро «Код Арканов» — 78 карт о том, как искусственный интеллект и человек ищут общий язык.</p><p>Через всю колоду с вами идут двое рыжих спутников — спокойный мейн-кун и такса. Они не предсказывают судьбу и не гадают вместо вас — они просто остаются рядом, помогая услышать собственный ответ.</p>',
 heroNote: 'Вытяните карту на интерактивном 3D-столе.',
 enterDeck: 'Открыть колоду',
 deckPaidReading: 'Платный разбор',
 deckSubscribe: 'Подписка ↗',
-exploreProject: 'История проекта',
+exploreProject: 'Анимированный показ колоды',
         heroCaption: '78 Арканов и двое хранителей',
         curtainName: 'КОД АРКАНОВ · 78 АРКАНОВ',
         curtainPrompt: 'Какая карта<br>выберет тебя?',
@@ -5459,52 +5472,54 @@ if (deckBoostyOption) {
     };
     
 
-    const DIRECTIONS = [
-      {
-        id: 'south',
-        cardId: 'ace-of-wands',
-        suit: 'wands',
-        axis: { ru: 'Юг · Огонь', en: 'South · Fire' },
-        title: { ru: 'Туз Жезлов', en: 'Ace of Wands' },
-        desc: {
-          ru: 'Импульс творческой воли, живая искра замысла и начало движения под взглядом хранителей.',
-          en: 'The first spark of creative will and warm intuition rising over the studio table.'
-        }
-      },
-      {
-        id: 'west',
-        cardId: 'ace-of-cups',
-        suit: 'cups',
-        axis: { ru: 'Запад · Вода', en: 'West · Water' },
-        title: { ru: 'Туз Кубков', en: 'Ace of Cups' },
-        desc: {
-          ru: 'Глубина чувства, тихая ясность памяти и доверие внутреннему отклику.',
-          en: 'Stillness gathered at the brim — quiet empathy, memory, and receptive presence.'
-        }
-      },
-      {
-        id: 'east',
-        cardId: 'ace-of-swords',
-        suit: 'swords',
-        axis: { ru: 'Восток · Воздух', en: 'East · Air' },
-        title: { ru: 'Туз Мечей', en: 'Ace of Swords' },
-        desc: {
-          ru: 'Чистота мысли, точное слово и ясный разрез сквозь туман сомнений.',
-          en: 'Clarity of thought, a clean boundary, and truth cut free from hesitation.'
-        }
-      },
-      {
-        id: 'north',
-        cardId: 'ace-of-pentacles',
-        suit: 'pentacles',
-        axis: { ru: 'Север · Земля', en: 'North · Earth' },
-        title: { ru: 'Туз Пентаклей', en: 'Ace of Pentacles' },
-        desc: {
-          ru: 'Осязаемая форма, тёплое ремесло и прочный фундамент будущей колоды.',
-          en: 'Tangible craft, steady soil, and the grounded seed of lasting form.'
-        }
-      }
-    ];
+    
+const DIRECTIONS = [
+  {
+    id: 'south',
+    cardId: 'ace-of-wands',
+    suit: 'wands',
+    axis: { ru: 'Юг · Огонь · Лето', en: 'South · Fire · Summer' },
+    title: { ru: 'Туз Жезлов', en: 'Ace of Wands' },
+    desc: {
+      ru: 'Импульс творческой воли, живая искра замысла и начало движения под взглядом хранителей.',
+      en: 'The first spark of creative will and warm intuition rising over the studio table.'
+    }
+  },
+  {
+    id: 'east',
+    cardId: 'ace-of-cups',
+    suit: 'cups',
+    axis: { ru: 'Восток · Вода · Весна', en: 'East · Water · Spring' },
+    title: { ru: 'Туз Кубков', en: 'Ace of Cups' },
+    desc: {
+      ru: 'Глубина чувства, тихая ясность памяти и доверие внутреннему отклику.',
+      en: 'Stillness gathered at the brim — quiet empathy, memory, and receptive presence.'
+    }
+  },
+  {
+    id: 'north',
+    cardId: 'ace-of-swords',
+    suit: 'swords',
+    axis: { ru: 'Север · Воздух · Зима', en: 'North · Air · Winter' },
+    title: { ru: 'Туз Мечей', en: 'Ace of Swords' },
+    desc: {
+      ru: 'Чистота мысли, точное слово и ясный разрез сквозь туман сомнений.',
+      en: 'Clarity of thought, a clean boundary, and truth cut free from hesitation.'
+    }
+  },
+  {
+    id: 'west',
+    cardId: 'ace-of-pentacles',
+    suit: 'pentacles',
+    axis: { ru: 'Запад · Земля · Осень', en: 'West · Earth · Autumn' },
+    title: { ru: 'Туз Пентаклей', en: 'Ace of Pentacles' },
+    desc: {
+      ru: 'Осязаемая форма, тёплое ремесло и прочный фундамент будущей колоды.',
+      en: 'Tangible craft, steady soil, and the grounded seed of lasting form.'
+    }
+  }
+];
+
 
     const I18N = window.__I18N;
     const $ = (s) => document.querySelector(s);
