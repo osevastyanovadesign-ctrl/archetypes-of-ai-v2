@@ -3426,6 +3426,12 @@ box-shadow:
       box-shadow: 0 28px 56px rgba(40, 39, 37, 0.18);
       aspect-ratio: 9/16;
       background: #e8e0d4;
+      animation: floatCard 7s ease-in-out infinite;
+      --fy: 0px;
+      --fr: -1deg;
+    }
+    .card-day-visual:hover .card-day-frame {
+      box-shadow: 0 32px 64px rgba(40, 39, 37, 0.24);
     }
     .card-day-frame img{
       width: 100%;
@@ -3790,29 +3796,6 @@ box-shadow:
       </div>
     </section>
 
-    <!-- CARD OF THE DAY -->
-    <section class="card-day-section" id="card-of-day">
-      <div class="wrap card-day">
-        <div class="card-day-copy">
-          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
-          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
-          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
-          <div class="card-day-date" id="cardDayDate"></div>
-          <p class="card-day-note" id="cardDayNote" hidden></p>
-          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
-        </div>
-        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
-          <div class="card-day-frame">
-            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
-          </div>
-          <div class="card-day-caption">
-            <strong id="cardDayName"></strong>
-            <span id="cardDaySub"></span>
-          </div>
-        </button>
-      </div>
-    </section>
-
     <!-- GALLERY -->
     <section class="gallery-section" id="gallery">
       <div class="wrap">
@@ -3900,6 +3883,30 @@ box-shadow:
     </section>
 
     <!-- EDITIONS -->
+    <!-- CARD OF THE DAY -->
+    <section class="card-day-section reveal-on-scroll" id="card-of-day">
+      <div class="wrap card-day">
+        <div class="card-day-copy">
+          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
+          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
+          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
+          <div class="card-day-date" id="cardDayDate"></div>
+          <p class="card-day-note" id="cardDayNote" hidden></p>
+          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
+        </div>
+        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
+          <div class="card-day-frame">
+            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+          </div>
+          <div class="card-day-caption">
+            <strong id="cardDayName"></strong>
+            <span id="cardDaySub"></span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+
     <section class="editions" id="editions">
       <div class="wrap">
         <div class="eyebrow" data-i18n="editionsEyebrow">Издания и поддержка</div>
@@ -6402,20 +6409,20 @@ if (deckBoostyOption) {
 
     const SOCIAL_PROOF = {
       ru: [
-        { text: 'Вытянула Звезду — и весь день как будто выровнялся. Колода очень «про меня».', name: 'Марина', place: 'Москва' },
-        { text: '3D-стол затягивает. Смотрела рубашки минут десять, потом всё-таки выбрала карту.', name: 'Алекс', place: 'СПб' },
-        { text: 'Заказывала разбор на переходный период. Ответ пришёл глубокий, без воды.', name: 'Елена', place: 'Тбилиси' },
-        { text: 'Мейн-кун и такса на картах — любовь. Хочу печатную колоду.', name: 'Юля', place: 'Казань' },
-        { text: 'Бесплатный расклад на день стал утренним ритуалом. Коротко и точно.', name: 'Игорь', place: 'Новосибирск' },
-        { text: 'The Arcana Code feels like a conversation, not a lecture. Beautiful work.', name: 'Anna', place: 'Berlin' }
+        { text: 'Сначала просто крутила колоду в 3D — уже это как медитация. Потом вытянула Иерофанта и наконец поняла, о чём был спор на работе.', name: 'Марина', place: 'Москва' },
+        { text: 'Карта дня совпала с тем, что не решалась сказать вслух. Редко когда таро «попадает» без натяжки.', name: 'Даша', place: 'СПб' },
+        { text: 'Заказывала разбор на переезд. Текст без эзотерической каши — как умный разговор, только глубже.', name: 'Елена', place: 'Тбилиси' },
+        { text: 'Мейн-кун и такса на арканах — отдельная любовь. Хочу печатную колоду на стол, не только экран.', name: 'Юля', place: 'Казань' },
+        { text: 'Бесплатный расклад на одну карту стал утренним ритуалом вместо ленты новостей. Коротко и по делу.', name: 'Игорь', place: 'Новосибирск' },
+        { text: 'Не ждала, что ИИ-архетипы будут такими тёплыми. «Код Арканов» скорее про человека, чем про нейросеть.', name: 'Кира', place: 'Ереван' }
       ],
       en: [
-        { text: 'Pulled the Star this morning — the whole day settled. This deck feels personal.', name: 'Marina', place: 'Moscow' },
-        { text: 'The 3D table is addictive. I spent ten minutes with the backs before choosing.', name: 'Alex', place: 'Lisbon' },
-        { text: 'Ordered a reading for a transition. Deep, clear, no filler.', name: 'Elena', place: 'Tbilisi' },
-        { text: 'The maine coon and dachshund on the cards — pure love. Want the print deck.', name: 'Jules', place: 'London' },
-        { text: 'Daily free draw became a morning ritual. Short and exact.', name: 'Ian', place: 'Toronto' },
-        { text: 'The Arcana Code feels like a conversation, not a lecture. Beautiful work.', name: 'Anna', place: 'Berlin' }
+        { text: 'I spun the 3D deck for ages before drawing a card. The Hierophant named a work conflict I had been dodging.', name: 'Marina', place: 'Amsterdam' },
+        { text: 'Card of the Day said out loud what I would not. Rare when a deck hits without forcing it.', name: 'Dana', place: 'Lisbon' },
+        { text: 'Booked a reading before a move. No mystical mush — more like a sharp, kind conversation.', name: 'Elena', place: 'Tbilisi' },
+        { text: 'The maine coon and the dachshund on the arcana — pure love. I want the print deck on my table.', name: 'Jules', place: 'London' },
+        { text: 'The free one-card draw replaced my morning scroll. Short, clear, enough.', name: 'Ian', place: 'Toronto' },
+        { text: 'I did not expect AI archetypes to feel this warm. The Arcana Code is about people more than models.', name: 'Kira', place: 'Berlin' }
       ]
     };
 
@@ -6500,13 +6507,17 @@ if (deckBoostyOption) {
         }
       }
 
-      const open = () => openSpreadModal([card], { mode: 'browse', origin: visual, autoFlip: true });
+      const open = () => openSpreadModal([card], { mode: 'spread', origin: visual, autoFlip: true });
       openBtn?.addEventListener('click', open);
       visual?.addEventListener('click', open);
     }
 
 
     const FEEDBACK_KEY = 'arcana-feedback-v1';
+    // Formspree free plan: https://formspree.io — create form, paste endpoint below
+    // Example: 'https://formspree.io/f/xxxxxxxx'
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
 
     function loadFeedbackEntries() {
       try {
@@ -6556,14 +6567,34 @@ if (deckBoostyOption) {
           ts: Date.now()
         };
         saveFeedbackEntry(entry);
-        // inject into live strip immediately
         if (!window.SOCIAL_PROOF_USER) window.SOCIAL_PROOF_USER = { ru: [], en: [] };
         const bucket = entry.lang === 'en' ? 'en' : 'ru';
         window.SOCIAL_PROOF_USER[bucket].unshift({ text: entry.text, name: entry.name, place: entry.place });
         if (typeof window.__refreshSocialProof === 'function') window.__refreshSocialProof();
-        $('#feedbackForm')?.setAttribute('hidden', '');
-        $('#feedbackThanks')?.removeAttribute('hidden');
-        try { e.target.reset(); } catch {}
+
+        const finish = () => {
+          $('#feedbackForm')?.setAttribute('hidden', '');
+          $('#feedbackThanks')?.removeAttribute('hidden');
+          try { e.target.reset(); } catch {}
+        };
+
+        // Send to Formspree (free tier) so you receive email; local strip still updates
+        if (FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
+          fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              text: entry.text,
+              name: entry.name,
+              place: entry.place || '',
+              lang: entry.lang,
+              source: 'arcanacode.art',
+              _subject: 'Отзыв — Код Арканов'
+            })
+          }).catch(() => {}).finally(finish);
+        } else {
+          finish();
+        }
       });
     }
 
