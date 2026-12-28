@@ -309,8 +309,10 @@
     /* Directions 2x2 Grid (#directions) */
     .directions-section{
       padding:96px 0 108px;
+      border: 0;
       border-top: 0;
-      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 45%, #eee9e1 100%);
+      box-shadow: none;
+      background: linear-gradient(180deg, #eee9e1 0%, #f3eee6 40%, #f7f3ed 100%);
     }
     .directions-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:36px;align-items:end;margin-bottom:42px}
     .directions-head .section-title{margin-bottom:0}
@@ -3309,18 +3311,23 @@ box-shadow:
     }
 
   
-    /* Social proof — live-style rotating quotes */
+    /* Social proof — light cards, signature below, smooth band */
     .social-proof{
-      padding: 28px 0 36px;
-      border-top: 1px solid rgba(85, 77, 65, 0.08);
-      background: linear-gradient(180deg, #e8e2d8 0%, #e4ddd2 100%);
+      padding: 48px 0 56px;
+      border: 0;
+      border-top: 0;
+      border-bottom: 0;
+      box-shadow: none;
+      background: linear-gradient(180deg, #f3eee6 0%, #f0ebe3 50%, #eee9e1 100%);
+      overflow: hidden;
     }
     .social-proof-inner{
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 18px 28px;
-      align-items: center;
-      min-height: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: stretch;
+      max-width: 720px;
+      margin-inline: auto;
     }
     .social-proof-label{
       display: inline-flex;
@@ -3331,7 +3338,6 @@ box-shadow:
       text-transform: uppercase;
       color: #7a6b52;
       font-weight: 600;
-      white-space: nowrap;
     }
     .social-proof-dot{
       width: 8px;
@@ -3346,48 +3352,89 @@ box-shadow:
       70%{ box-shadow: 0 0 0 10px rgba(168,137,83,0); }
       100%{ box-shadow: 0 0 0 0 rgba(168,137,83,0); }
     }
-    .social-proof-track{ min-width: 0; position: relative; }
+    .social-proof-track{
+      position: relative;
+      width: 100%;
+      max-height: 280px;
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .social-proof-marquee{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .social-proof-marquee.is-scrolling{
+      animation: social-marquee-y linear infinite;
+    }
+    .social-proof-track:hover .social-proof-marquee.is-scrolling{
+      animation-play-state: paused;
+    }
+    @keyframes social-marquee-y{
+      from{ transform: translateY(0); }
+      to{ transform: translateY(-50%); }
+    }
     .social-proof-item{
       margin: 0;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity .55s ease, transform .55s ease;
-    }
-    .social-proof-item.is-active{
-      opacity: 1;
-      transform: none;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 16px 18px 14px;
+      border-radius: 16px;
+      border: 0;
+      background: linear-gradient(145deg, rgba(255,255,252,.95), rgba(250,247,241,.9));
+      box-shadow: 0 8px 24px rgba(58,49,37,.06);
     }
     .social-proof-text{
-      margin: 0 0 8px;
-      font: 500 clamp(16px, 2.2vw, 20px)/1.45 var(--serif);
+      margin: 0 0 12px;
+      font: 500 16px/1.5 var(--serif);
       color: var(--ink);
-      max-width: 52rem;
     }
     .social-proof-meta{
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
-      font-size: 11px;
-      letter-spacing: .06em;
+      gap: 6px 12px;
+      align-items: baseline;
+      font-size: 12px;
+      letter-spacing: .04em;
       color: #6e655a;
+      border-top: 1px solid rgba(168,137,83,.15);
+      padding-top: 10px;
     }
-    .social-proof-name{ font-weight: 600; color: #5a5248; }
+    .social-proof-name{
+      font-weight: 600;
+      color: #5a5248;
+    }
+    .social-proof-place{
+      color: #8a8074;
+    }
+    .social-proof-actions{
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 4px;
+    }
     @media (max-width: 760px){
-      .social-proof{ padding: 22px 0 28px; }
-      .social-proof-inner{ grid-template-columns: 1fr; gap: 10px; min-height: 0; }
-      .social-proof-text{ font-size: 16px; }
+      .social-proof{ padding: 36px 0 44px; }
+      .social-proof-inner{ max-width: none; }
+      .social-proof-track{ max-height: 240px; }
+      .social-proof-item{ padding: 14px 14px 12px; }
+      .social-proof-text{ font-size: 15px; }
     }
     @media (prefers-reduced-motion: reduce){
       .social-proof-dot{ animation: none; }
-      .social-proof-item{ transition: none; }
+      .social-proof-marquee.is-scrolling{ animation: none; }
+      .social-proof-track{ max-height: none; overflow: visible; mask-image: none; -webkit-mask-image: none; }
     }
 
-  
     /* Card of the day */
     .card-day-section{
-      padding: 88px 0;
-      background: linear-gradient(180deg, #eee9e1 0%, #f3eee6 45%, #f7f3ed 100%);
+      padding: 72px 0 64px;
+      background: linear-gradient(180deg, #f7f3ed 0%, #f5f0e9 50%, #f3eee6 100%);
+      border: 0;
       border-top: 0;
+      border-bottom: 0;
+      box-shadow: none;
     }
     .card-day{
       display: grid;
@@ -3831,6 +3878,45 @@ box-shadow:
       </div>
     </section>
 
+    <!-- CARD OF THE DAY -->
+    <section class="card-day-section reveal-on-scroll" id="card-of-day">
+      <div class="wrap card-day">
+        <div class="card-day-copy">
+          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
+          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Одна карта на сегодня</h2>
+          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
+          <div class="card-day-date" id="cardDayDate"></div>
+          <p class="card-day-note" id="cardDayNote" hidden></p>
+          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
+        </div>
+        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
+          <div class="card-day-frame">
+            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+          </div>
+          <div class="card-day-caption">
+            <strong id="cardDayName"></strong>
+            <span id="cardDaySub"></span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="social-proof" id="voices" aria-label="Отзывы">
+      <div class="wrap social-proof-inner">
+        <div class="social-proof-label">
+          <span class="social-proof-dot" aria-hidden="true"></span>
+          <span data-i18n="socialProofLive">Отзывы</span>
+        </div>
+        <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
+          <div class="social-proof-marquee" id="socialProofMarquee"></div>
+        </div>
+        <div class="social-proof-actions">
+          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
+        </div>
+      </div>
+    </section>
+
+
     <!-- FOUR DIRECTIONS (2x2 GRID ABOVE ABOUT) -->
     <section class="directions-section" id="directions">
       <div class="wrap">
@@ -3883,28 +3969,6 @@ box-shadow:
     </section>
 
     <!-- EDITIONS -->
-    <!-- CARD OF THE DAY -->
-    <section class="card-day-section reveal-on-scroll" id="card-of-day">
-      <div class="wrap card-day">
-        <div class="card-day-copy">
-          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
-          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Одна карта на сегодня</h2>
-          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
-          <div class="card-day-date" id="cardDayDate"></div>
-          <p class="card-day-note" id="cardDayNote" hidden></p>
-          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
-        </div>
-        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
-          <div class="card-day-frame">
-            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
-          </div>
-          <div class="card-day-caption">
-            <strong id="cardDayName"></strong>
-            <span id="cardDaySub"></span>
-          </div>
-        </button>
-      </div>
-    </section>
 
 
     <section class="editions" id="editions">
@@ -3959,23 +4023,7 @@ box-shadow:
       </div>
     </section>
 
-    <section class="social-proof" id="voices" aria-label="Отзывы">
-      <div class="wrap social-proof-inner">
-        <div class="social-proof-label">
-          <span class="social-proof-dot" aria-hidden="true"></span>
-          <span data-i18n="socialProofLive">Сейчас пишут</span>
-        </div>
-        <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
-          <blockquote class="social-proof-item is-active" id="socialProofItem">
-            <p class="social-proof-text"></p>
-            <footer class="social-proof-meta">
-              <span class="social-proof-name"></span>
-              <span class="social-proof-place"></span>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
+
   </main>
 
   <footer>
@@ -6603,17 +6651,11 @@ if (deckBoostyOption) {
     }
 
     function setupSocialProof() {
-      const item = $('#socialProofItem');
-      if (!item) return;
-      const textEl = item.querySelector('.social-proof-text');
-      const nameEl = item.querySelector('.social-proof-name');
-      const placeEl = item.querySelector('.social-proof-place');
-      let idx = 0;
-      let timer = 0;
-      const list = () => {
+      const marquee = $('#socialProofMarquee');
+      if (!marquee) return;
+
+      const buildList = () => {
         const base = SOCIAL_PROOF[lang] || SOCIAL_PROOF.ru || [];
-        const user = (window.SOCIAL_PROOF_USER && (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru)) || [];
-        // also hydrate from localStorage once
         if (!window.__feedbackHydrated) {
           window.__feedbackHydrated = true;
           window.SOCIAL_PROOF_USER = window.SOCIAL_PROOF_USER || { ru: [], en: [] };
@@ -6622,29 +6664,38 @@ if (deckBoostyOption) {
             window.SOCIAL_PROOF_USER[b].push({ text: e.text, name: e.name, place: e.place || '' });
           });
         }
-        const live = (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru || []);
+        const live = (window.SOCIAL_PROOF_USER && (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru)) || [];
         return [...live, ...base];
       };
-      const show = (i) => {
-        const entries = list();
-        if (!entries.length) return;
-        const e = entries[i % entries.length];
-        item.classList.remove('is-active');
-        window.setTimeout(() => {
-          if (textEl) textEl.textContent = e.text;
-          if (nameEl) nameEl.textContent = e.name;
-          if (placeEl) placeEl.textContent = e.place ? '· ' + e.place : '';
-          item.classList.add('is-active');
-        }, 280);
+
+      const render = () => {
+        const entries = buildList();
+        marquee.classList.remove('is-scrolling');
+        marquee.style.animationDuration = '';
+        if (!entries.length) {
+          marquee.innerHTML = '';
+          return;
+        }
+        const itemHtml = (e) => `
+          <blockquote class="social-proof-item">
+            <p class="social-proof-text">${escapeHtml(e.text)}</p>
+            <footer class="social-proof-meta">
+              <span class="social-proof-name">${escapeHtml(e.name || '')}</span>
+              <span class="social-proof-place">${e.place ? '· ' + escapeHtml(e.place) : ''}</span>
+            </footer>
+          </blockquote>`;
+        const shouldScroll = entries.length > 2 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const list = shouldScroll ? entries.concat(entries) : entries;
+        marquee.innerHTML = list.map(itemHtml).join('');
+        if (shouldScroll) {
+          const secs = Math.max(20, entries.length * 5);
+          marquee.style.animationDuration = secs + 's';
+          marquee.classList.add('is-scrolling');
+        }
       };
-      show(0);
-      const start = () => {
-        clearInterval(timer);
-        if (reduced) return;
-        timer = window.setInterval(() => { idx += 1; show(idx); }, 5200);
-      };
-      start();
-      window.__refreshSocialProof = () => { idx = 0; show(0); start(); };
+
+      window.__refreshSocialProof = render;
+      render();
     }
 
     function setupAboutShowcase() {
