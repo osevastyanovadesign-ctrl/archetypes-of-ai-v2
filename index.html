@@ -10,8 +10,8 @@
   <meta name="author" content="Архетипы ИИ / The Arcana Code">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="googlebot" content="index, follow">
-  <link rel="canonical" href="https://example.com/">
-  <!-- TODO: замените https://example.com/ на ваш реальный домен во всех SEO-URL -->
+  <link rel="canonical" href="https://arcanacode.art/">
+  <!-- SEO URLs: https://arcanacode.art/ -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -20,20 +20,20 @@
   <meta property="og:site_name" content="Код Арканов — The Arcana Code">
   <meta property="og:title" content="Код Арканов — авторская колода Таро | Архетипы ИИ">
   <meta property="og:description" content="78 Арканов, бесплатные расклады, 3D-стол и индивидуальные разборы. Художественный проект «Архетипы ИИ».">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://example.com/images/companions-artwork.jpg">
+  <meta property="og:url" content="https://arcanacode.art/">
+  <meta property="og:image" content="https://arcanacode.art/images/companions-artwork.jpg">
   <meta property="og:image:alt" content="Код Арканов — хранители колоды">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Код Арканов — The Arcana Code">
   <meta name="twitter:description" content="Авторская колода Таро 78 Арканов. Расклады онлайн, 3D-колода, индивидуальные разборы.">
-  <meta name="twitter:image" content="https://example.com/images/companions-artwork.jpg">
+  <meta name="twitter:image" content="https://arcanacode.art/images/companions-artwork.jpg">
 
   <title>Код Арканов — The Arcana Code | Таро онлайн · Архетипы ИИ</title>
-  <link rel="alternate" hreflang="ru" href="https://example.com/">
-  <link rel="alternate" hreflang="en" href="https://example.com/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://example.com/">
+  <link rel="alternate" hreflang="ru" href="https://arcanacode.art/">
+  <link rel="alternate" hreflang="en" href="https://arcanacode.art/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://arcanacode.art/">
 
   <script type="application/ld+json">
   {
@@ -43,12 +43,12 @@
         "@type": "WebSite",
         "name": "Код Арканов — The Arcana Code",
         "alternateName": ["Код Арканов", "The Arcana Code", "Архетипы ИИ"],
-        "url": "https://example.com/",
+        "url": "https://arcanacode.art/",
         "description": "Авторская колода Таро 78 Арканов. Бесплатные расклады онлайн и индивидуальные разборы.",
         "inLanguage": ["ru", "en"],
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://example.com/#gallery?q={search_term_string}",
+          "target": "https://arcanacode.art/#gallery?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       },
@@ -554,8 +554,8 @@
         max-height: clamp(380px, 52vw, 640px);
       }
       .footer-guardians{
-        min-height: clamp(380px, 46vw, 620px);
-        margin-bottom: -36px;
+        min-height: clamp(360px, 44vw, 580px);
+        margin-bottom: 0;
       }
     }
     footer::before{
@@ -678,10 +678,10 @@
       grid-template-columns: minmax(160px, 1.05fr) minmax(0, 0.9fr) minmax(160px, 1.05fr);
       align-items: end;
       gap: 8px 16px;
-      min-height: clamp(320px, 42vw, 560px);
+      min-height: clamp(300px, 40vw, 520px);
       margin: 12px -6vw 0;
-      margin-bottom: -28px;
-      padding: 8px 0 0;
+      margin-bottom: 0;
+      padding: 8px 0 8px;
       border-bottom: 0;
       overflow: visible;
       z-index: 2;
@@ -757,11 +757,24 @@
     }
     .footer-grid{
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, .7fr));
-      gap: 36px 28px;
-      padding: 36px 0 28px;
+      grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, .7fr));
+      gap: 36px 32px;
+      padding: 56px 0 32px;
+      margin-top: 12px;
       position: relative;
       z-index: 3;
+      border-top: 1px solid rgba(90, 78, 58, 0.12);
+      align-items: start;
+    }
+    .footer-grid > div {
+      min-width: 0;
+    }
+    .footer-col-list {
+      align-items: flex-start;
+    }
+    .footer-tech-btn {
+      opacity: 0.72;
+      font-size: 12px !important;
     }
     .footer-brand-block .footer-brand{
       display: inline-block;
@@ -3295,6 +3308,158 @@ box-shadow:
       }
     }
 
+  
+    /* Social proof — live-style rotating quotes */
+    .social-proof{
+      padding: 28px 0 36px;
+      border-top: 1px solid rgba(85, 77, 65, 0.08);
+      background: linear-gradient(180deg, #e8e2d8 0%, #e4ddd2 100%);
+    }
+    .social-proof-inner{
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 18px 28px;
+      align-items: center;
+      min-height: 72px;
+    }
+    .social-proof-label{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #7a6b52;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .social-proof-dot{
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a88953;
+      box-shadow: 0 0 0 0 rgba(168, 137, 83, 0.5);
+      animation: social-pulse 2.2s ease-out infinite;
+    }
+    @keyframes social-pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(168,137,83,.45); }
+      70%{ box-shadow: 0 0 0 10px rgba(168,137,83,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(168,137,83,0); }
+    }
+    .social-proof-track{ min-width: 0; position: relative; }
+    .social-proof-item{
+      margin: 0;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .social-proof-item.is-active{
+      opacity: 1;
+      transform: none;
+    }
+    .social-proof-text{
+      margin: 0 0 8px;
+      font: 500 clamp(16px, 2.2vw, 20px)/1.45 var(--serif);
+      color: var(--ink);
+      max-width: 52rem;
+    }
+    .social-proof-meta{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: #6e655a;
+    }
+    .social-proof-name{ font-weight: 600; color: #5a5248; }
+    @media (max-width: 760px){
+      .social-proof{ padding: 22px 0 28px; }
+      .social-proof-inner{ grid-template-columns: 1fr; gap: 10px; min-height: 0; }
+      .social-proof-text{ font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .social-proof-dot{ animation: none; }
+      .social-proof-item{ transition: none; }
+    }
+
+  
+    /* Card of the day */
+    .card-day-section{
+      padding: 88px 0;
+      background: linear-gradient(180deg, #eee9e1 0%, #f3eee6 45%, #f7f3ed 100%);
+      border-top: 0;
+    }
+    .card-day{
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px 56px;
+      align-items: center;
+    }
+    .card-day-title{ margin-top: 12px; }
+    .card-day-date{
+      margin: 18px 0 10px;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .card-day-note{
+      margin: 0 0 18px;
+      font: 500 17px/1.5 var(--serif);
+      color: #4a433a;
+      max-width: 36rem;
+    }
+    .card-day-visual{
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      justify-self: center;
+      width: min(100%, 320px);
+    }
+    .card-day-frame{
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(168, 137, 83, 0.45);
+      box-shadow: 0 28px 56px rgba(40, 39, 37, 0.18);
+      aspect-ratio: 9/16;
+      background: #e8e0d4;
+    }
+    .card-day-frame img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-day-caption{
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-day-caption strong{
+      font: 600 22px/1.1 var(--serif);
+      color: var(--ink);
+    }
+    .card-day-caption span{
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    @media (max-width: 900px){
+      .card-day{
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: center;
+      }
+      .card-day .section-intro{ margin-inline: auto; }
+      .card-day-visual{ justify-self: center; }
+      .card-day-caption{ align-items: center; }
+      .card-day-section{ padding: 64px 0; }
+    }
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -3401,6 +3566,29 @@ box-shadow:
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- CARD OF THE DAY -->
+    <section class="card-day-section" id="card-of-day">
+      <div class="wrap card-day">
+        <div class="card-day-copy">
+          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
+          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
+          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
+          <div class="card-day-date" id="cardDayDate"></div>
+          <p class="card-day-note" id="cardDayNote" hidden></p>
+          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
+        </div>
+        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
+          <div class="card-day-frame">
+            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+          </div>
+          <div class="card-day-caption">
+            <strong id="cardDayName"></strong>
+            <span id="cardDaySub"></span>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -3542,6 +3730,24 @@ box-shadow:
         <button class="button" type="button" data-reading-open data-i18n="personalLink">Заказать индивидуальный разбор ↗</button>
       </div>
     </section>
+
+    <section class="social-proof" id="voices" aria-label="Отзывы">
+      <div class="wrap social-proof-inner">
+        <div class="social-proof-label">
+          <span class="social-proof-dot" aria-hidden="true"></span>
+          <span data-i18n="socialProofLive">Сейчас пишут</span>
+        </div>
+        <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
+          <blockquote class="social-proof-item is-active" id="socialProofItem">
+            <p class="social-proof-text"></p>
+            <footer class="social-proof-meta">
+              <span class="social-proof-name"></span>
+              <span class="social-proof-place"></span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -3632,6 +3838,7 @@ box-shadow:
           <div class="footer-col-title" data-i18n="footerColExplore">Исследовать</div>
           <ul class="footer-col-list">
             <li><a href="#deck" data-i18n="navDeck">Колода</a></li>
+            <li><a href="#card-of-day" data-i18n="cardDayEyebrow">Карта дня</a></li>
             <li><a href="#gallery" data-i18n="navGallery">Галерея</a></li>
             <li><a href="#directions" data-i18n="navDirections">Стороны света</a></li>
             <li><a href="#about" data-i18n="navAbout">О проекте</a></li>
@@ -3864,6 +4071,11 @@ box-shadow:
         dirOpenSuit: 'Show suit in gallery →',
         dirOpenCard: 'Open in 3D →',
         aboutVideoLabel: 'Animated Deck Showcase · The Arcana Code',
+        socialProofLive: 'Live notes',
+        cardDayOpen: 'Open the card',
+        cardDayIntro: 'A shared daily card for everyone who visits. It changes with the calendar date — come back tomorrow for a new message.',
+        cardDayTitle: 'One Arcana for today',
+        cardDayEyebrow: 'Card of the day',
         videoPause: 'Pause',
         videoPlay: 'Play',
         aboutEyebrow: 'Project Evolution',
@@ -4047,6 +4259,11 @@ readingContinue: 'Continue',
         dirOpenSuit: 'Показать масть в галерее →',
         dirOpenCard: 'Открыть в 3D →',
         aboutVideoLabel: 'Анимированный показ колоды · «Код Арканов»',
+        socialProofLive: 'Сейчас пишут',
+        cardDayOpen: 'Открыть карту',
+        cardDayIntro: 'Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.',
+        cardDayTitle: 'Один Аркан на сегодня',
+        cardDayEyebrow: 'Карта дня',
         videoPause: 'Пауза',
         videoPlay: 'Играть',
         aboutEyebrow: 'Эволюция проекта',
@@ -5775,6 +5992,8 @@ if (deckBoostyOption) {
       renderGallery();
       renderDirections();
       setupAboutShowcase();
+      setupSocialProof();
+      setupCardOfDay();
       syncModeButtons();
       updateDeckState();
     }
@@ -5908,6 +6127,143 @@ if (deckBoostyOption) {
           if (card) openSpreadModal([card], { mode: 'browse', origin: cardEl, autoFlip: true });
         });
       });
+    }
+
+
+    const SOCIAL_PROOF = {
+      ru: [
+        { text: 'Вытянула Звезду — и весь день как будто выровнялся. Колода очень «про меня».', name: 'Марина', place: 'Москва' },
+        { text: '3D-стол затягивает. Смотрела рубашки минут десять, потом всё-таки выбрала карту.', name: 'Алекс', place: 'СПб' },
+        { text: 'Заказывала разбор на переходный период. Ответ пришёл глубокий, без воды.', name: 'Елена', place: 'Тбилиси' },
+        { text: 'Мейн-кун и такса на картах — любовь. Хочу печатную колоду.', name: 'Юля', place: 'Казань' },
+        { text: 'Бесплатный расклад на день стал утренним ритуалом. Коротко и точно.', name: 'Игорь', place: 'Новосибирск' },
+        { text: 'The Arcana Code feels like a conversation, not a lecture. Beautiful work.', name: 'Anna', place: 'Berlin' }
+      ],
+      en: [
+        { text: 'Pulled the Star this morning — the whole day settled. This deck feels personal.', name: 'Marina', place: 'Moscow' },
+        { text: 'The 3D table is addictive. I spent ten minutes with the backs before choosing.', name: 'Alex', place: 'Lisbon' },
+        { text: 'Ordered a reading for a transition. Deep, clear, no filler.', name: 'Elena', place: 'Tbilisi' },
+        { text: 'The maine coon and dachshund on the cards — pure love. Want the print deck.', name: 'Jules', place: 'London' },
+        { text: 'Daily free draw became a morning ritual. Short and exact.', name: 'Ian', place: 'Toronto' },
+        { text: 'The Arcana Code feels like a conversation, not a lecture. Beautiful work.', name: 'Anna', place: 'Berlin' }
+      ]
+    };
+
+
+    // =========================================================================
+    // Card of the Day — deterministic by calendar date + optional overrides
+    // =========================================================================
+    // Special dates: 'YYYY-MM-DD' → { id: 'card-id', note: { ru: '...', en: '...' } }
+    // Leave empty for fully automatic rotation from the full deck.
+    const CARD_OF_DAY_OVERRIDES = {
+      // Example for New Year — uncomment and edit:
+      // '2026-01-01': {
+      //   id: '00-the-fool',
+      //   note: {
+      //     ru: 'Новый путь. Сегодня можно шагнуть без старой карты маршрута.',
+      //     en: 'A new path. Today you can step forward without the old map.'
+      //   }
+      // }
+    };
+
+    function calendarDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function hashDateToIndex(dateKey, modulo) {
+      let h = 2166136261;
+      for (let i = 0; i < dateKey.length; i++) {
+        h ^= dateKey.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h) % Math.max(1, modulo);
+    }
+
+    function getCardOfDay() {
+      if (!cards.length) return null;
+      const key = calendarDateKey();
+      const override = CARD_OF_DAY_OVERRIDES[key];
+      if (override?.id) {
+        const found = cards.find((c) => c.id === override.id);
+        if (found) return { card: found, note: override.note || null, key };
+      }
+      const idx = hashDateToIndex(key, cards.length);
+      return { card: cards[idx], note: null, key };
+    }
+
+    function setupCardOfDay() {
+      const data = getCardOfDay();
+      if (!data?.card) return;
+      const { card, note, key } = data;
+      const img = $('#cardDayImg');
+      const nameEl = $('#cardDayName');
+      const subEl = $('#cardDaySub');
+      const dateEl = $('#cardDayDate');
+      const noteEl = $('#cardDayNote');
+      const openBtn = $('#cardDayOpen');
+      const visual = $('#cardDayVisual');
+
+      if (img) {
+        img.src = card.image;
+        img.alt = nameOf(card);
+        attachDecodedImage(img, card.image);
+      }
+      if (nameEl) nameEl.textContent = nameOf(card);
+      if (subEl) subEl.textContent = subtitleOf(card);
+      if (dateEl) {
+        try {
+          dateEl.textContent = new Date(key + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'ru-RU', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+          });
+        } catch {
+          dateEl.textContent = key;
+        }
+      }
+      if (noteEl) {
+        const n = note ? (note[lang] || note.ru || note.en) : '';
+        if (n) {
+          noteEl.hidden = false;
+          noteEl.textContent = n;
+        } else {
+          noteEl.hidden = true;
+          noteEl.textContent = '';
+        }
+      }
+
+      const open = () => openSpreadModal([card], { mode: 'browse', origin: visual, autoFlip: true });
+      openBtn?.addEventListener('click', open);
+      visual?.addEventListener('click', open);
+    }
+
+    function setupSocialProof() {
+      const item = $('#socialProofItem');
+      if (!item) return;
+      const textEl = item.querySelector('.social-proof-text');
+      const nameEl = item.querySelector('.social-proof-name');
+      const placeEl = item.querySelector('.social-proof-place');
+      let idx = 0;
+      let timer = 0;
+      const list = () => SOCIAL_PROOF[lang] || SOCIAL_PROOF.ru;
+      const show = (i) => {
+        const entries = list();
+        if (!entries.length) return;
+        const e = entries[i % entries.length];
+        item.classList.remove('is-active');
+        window.setTimeout(() => {
+          if (textEl) textEl.textContent = e.text;
+          if (nameEl) nameEl.textContent = e.name;
+          if (placeEl) placeEl.textContent = e.place ? '· ' + e.place : '';
+          item.classList.add('is-active');
+        }, 280);
+      };
+      show(0);
+      const start = () => {
+        clearInterval(timer);
+        if (reduced) return;
+        timer = window.setInterval(() => { idx += 1; show(idx); }, 5200);
+      };
+      start();
+      window.__refreshSocialProof = () => { idx = 0; show(0); start(); };
     }
 
     function setupAboutShowcase() {
