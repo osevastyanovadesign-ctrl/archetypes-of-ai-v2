@@ -672,6 +672,15 @@
       line-height: 1.5;
       color: #625a50;
     }
+    .talisman-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  border: 1px solid rgba(168, 137, 83, 0.22);
+}
 
     /* Guardians — large cutouts, reach toward footer bottom edge */
     .footer-guardians{
@@ -4357,6 +4366,172 @@ box-shadow:
     margin: 0 !important;
   }
 }
+    
+/* CARD OF THE DAY — match single-card reading layout */
+
+/* Give the open reading the full available width */
+@media (min-width: 901px) {
+  .card-day-layout:has(.card-day-slot.is-open) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: min(1280px, calc(100vw - 64px)) !important;
+    gap: 24px !important;
+  }
+
+  .card-day-layout:has(.card-day-slot.is-open) .card-day-stage {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .card-day-slot.is-open {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: clamp(24px, 4vw, 56px) !important;
+    width: 100% !important;
+  }
+
+  .card-day-slot.is-open .card-day-card-col {
+    width: 100% !important;
+    max-width: 360px !important;
+    transform: translateX(-12px) !important;
+  }
+
+  .card-day-slot.is-open .card-day-reading {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .card-day-layout:has(.card-day-slot.is-open) .card-day-reviews {
+    grid-column: 1 !important;
+    margin-top: 12px !important;
+  }
+}
+
+/* Open button — slightly higher beside the card */
+.card-day-toggle {
+  align-self: flex-start !important;
+  margin-top: 58px !important;
+  transform: translateY(-18px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  min-height: 44px !important;
+  padding: 0 18px !important;
+  border: 1px solid rgba(168,137,83,.24) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: #9a8665 !important;
+  box-shadow: none !important;
+  font: 500 12px/1.2 'Manrope', Arial, sans-serif !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+
+/* Close button — same appearance inside the reading panel */
+.card-day-reading .card-day-toggle {
+  align-self: flex-start !important;
+  margin: 18px 0 0 !important;
+  transform: none !important;
+  order: 10 !important;
+}
+
+.card-day-toggle:hover {
+  background: rgba(250,246,237,.35) !important;
+  border-color: rgba(168,137,83,.48) !important;
+  color: #817052 !important;
+}
+
+/* Typography — match the paid single-card reading */
+.card-day-reading .pushup-meta {
+  font: 600 9px/1.4 'Manrope', Arial, sans-serif !important;
+  letter-spacing: .14em !important;
+}
+
+.card-day-reading .pushup-title {
+  margin: 0 0 16px !important;
+  font: 500 clamp(26px, 3vw, 34px)/1.12 var(--serif) !important;
+  color: var(--ink) !important;
+}
+
+.card-day-reading .pushup-question {
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+}
+
+.card-day-reading .pushup-question-label {
+  font: 600 9px/1.4 'Manrope', Arial, sans-serif !important;
+  letter-spacing: .12em !important;
+}
+
+.card-day-reading .pushup-question p,
+.card-day-reading .pushup-text {
+  margin: 4px 0 0 !important;
+  font: 400 15px/1.75 'Manrope', Arial, sans-serif !important;
+  color: #54504a !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Reading panel — natural height, no inner scrollbar */
+.card-day-reading {
+  box-sizing: border-box !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 28px clamp(22px, 3vw, 38px) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,252,.72),
+    rgba(248,244,235,.62)
+  ) !important;
+  backdrop-filter: blur(24px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(135%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(220,207,187,.18),
+    0 18px 48px rgba(58,49,37,.09),
+    0 3px 10px rgba(58,49,37,.035) !important;
+}
+
+.card-day-reading[hidden] {
+  display: none !important;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .card-day-layout:has(.card-day-slot.is-open) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 100% !important;
+  }
+
+  .card-day-slot.is-open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+
+  .card-day-slot.is-open .card-day-card-col {
+    transform: none !important;
+  }
+
+  .card-day-toggle {
+    align-self: center !important;
+    margin: 0 !important;
+    transform: translateY(-8px) !important;
+  }
+
+  .card-day-reading {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px 20px !important;
+  }
+}
+
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
@@ -4655,31 +4830,36 @@ box-shadow:
       </div>
 
       <div class="footer-talismans" aria-label="Талисманы сторон света">
-        <article class="talisman">
-          <div class="talisman-seal" aria-hidden="true">Ю</div>
-          <div class="talisman-axis" data-i18n="talismanSouthAxis">Юг · Огонь</div>
-          <h3 class="talisman-name" data-i18n="talismanSouthName">Жезлы</h3>
-          <p class="talisman-hint" data-i18n="talismanSouthHint">Искра воли и начало движения</p>
-        </article>
-        <article class="talisman">
-          <div class="talisman-seal" aria-hidden="true">З</div>
-          <div class="talisman-axis" data-i18n="talismanWestAxis">Запад · Вода</div>
-          <h3 class="talisman-name" data-i18n="talismanWestName">Кубки</h3>
-          <p class="talisman-hint" data-i18n="talismanWestHint">Чувство, память и тихий отклик</p>
-        </article>
-        <article class="talisman">
-          <div class="talisman-seal" aria-hidden="true">В</div>
-          <div class="talisman-axis" data-i18n="talismanEastAxis">Восток · Воздух</div>
-          <h3 class="talisman-name" data-i18n="talismanEastName">Мечи</h3>
-          <p class="talisman-hint" data-i18n="talismanEastHint">Ясность мысли и точное слово</p>
-        </article>
-        <article class="talisman">
-          <div class="talisman-seal" aria-hidden="true">С</div>
-          <div class="talisman-axis" data-i18n="talismanNorthAxis">Север · Земля</div>
-          <h3 class="talisman-name" data-i18n="talismanNorthName">Пентакли</h3>
-          <p class="talisman-hint" data-i18n="talismanNorthHint">Форма, ремесло и опора</p>
-        </article>
-      </div>
+
+  <article class="talisman">
+    <img class="talisman-img" src="images/south-wands.jpg" alt="Юг — Жезлы" loading="lazy">
+    <div class="talisman-axis" data-i18n="talismanSouthAxis">Юг · Огонь</div>
+    <h3 class="talisman-name" data-i18n="talismanSouthName">Жезлы</h3>
+    <p class="talisman-hint" data-i18n="talismanSouthHint">Искра воли и начало движения</p>
+  </article>
+
+  <article class="talisman">
+    <img class="talisman-img" src="images/west-pentacles.jpg" alt="Запад — Пентакли" loading="lazy">
+    <div class="talisman-axis" data-i18n="talismanWestAxis">Запад · Земля</div>
+    <h3 class="talisman-name" data-i18n="talismanWestName">Пентакли</h3>
+    <p class="talisman-hint" data-i18n="talismanWestHint">Форма, ремесло и опора</p>
+  </article>
+
+  <article class="talisman">
+    <img class="talisman-img" src="images/east-cups.jpg" alt="Восток — Кубки" loading="lazy">
+    <div class="talisman-axis" data-i18n="talismanEastAxis">Восток · Вода</div>
+    <h3 class="talisman-name" data-i18n="talismanEastName">Кубки</h3>
+    <p class="talisman-hint" data-i18n="talismanEastHint">Чувство, память и тихий отклик</p>
+  </article>
+
+  <article class="talisman">
+    <img class="talisman-img" src="images/north-swords.jpg" alt="Север — Мечи" loading="lazy">
+    <div class="talisman-axis" data-i18n="talismanNorthAxis">Север · Воздух</div>
+    <h3 class="talisman-name" data-i18n="talismanNorthName">Мечи</h3>
+    <p class="talisman-hint" data-i18n="talismanNorthHint">Ясность мысли и точное слово</p>
+  </article>
+
+</div>
 
       <div class="footer-guardians" aria-label="Хранители колоды">
         <div class="guardian guardian-left">
