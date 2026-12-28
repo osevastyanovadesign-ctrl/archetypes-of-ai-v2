@@ -3795,6 +3795,79 @@ box-shadow:
     }
 
 
+
+    /* Card of day — local WebGL canvas (not the modal canvas) */
+    .card-day-card{
+      position: relative;
+      width: min(420px, 52vw);
+      max-width: 420px;
+      aspect-ratio: 9/16;
+      border-radius: 16px;
+      overflow: hidden;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      cursor: grab;
+      touch-action: none;
+      flex: 0 0 auto;
+    }
+    .card-day-card:active{ cursor: grabbing; }
+    .card-day-canvas{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 16px;
+      pointer-events: auto;
+    }
+    .card-day-fallback{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      opacity: 1;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card-day-card.is-webgl .card-day-fallback{ opacity: 0; }
+    .card-day-card.is-webgl .card-day-canvas{ z-index: 1; }
+
+    /* Reviews — compact */
+    .social-proof{
+      padding: 28px 0 32px !important;
+    }
+    .social-proof-inner{
+      max-width: 520px !important;
+      gap: 10px !important;
+    }
+    .social-proof-track{
+      max-height: 150px !important;
+    }
+    .social-proof-item{
+      padding: 12px 14px 10px !important;
+      border-radius: 12px !important;
+    }
+    .social-proof-text{
+      margin: 0 0 8px !important;
+      font-size: 14px !important;
+      line-height: 1.45 !important;
+    }
+    .social-proof-meta{
+      font-size: 11px !important;
+    }
+    .social-proof-marquee{ gap: 8px !important; }
+    @media (max-width: 760px){
+      .social-proof{ padding: 22px 0 26px !important; }
+      .social-proof-track{ max-height: 140px !important; }
+      .card-day-card{
+        width: min(260px, 70vw) !important;
+        max-width: 260px !important;
+      }
+    }
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -3956,7 +4029,8 @@ box-shadow:
         <div class="card-day-stage" id="cardDayStage">
           <div class="card-day-slot" id="cardDaySlot">
             <div class="card-day-card" id="cardDayCard" role="button" tabindex="0" aria-label="Карта дня">
-              <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+              <canvas id="cardDayCanvas" class="card-day-canvas" aria-hidden="true"></canvas>
+              <img id="cardDayImg" class="card-day-fallback" alt="" width="300" height="533" decoding="async">
             </div>
             <div class="card-day-caption">
               <strong id="cardDayName"></strong>
@@ -6603,6 +6677,7 @@ if (deckBoostyOption) {
       const toggle = $('#cardDayToggle');
       const reading = $('#cardDayReading');
       const cardEl = $('#cardDayCard');
+      const canvas = $('#cardDayCanvas');
 
       if (img) {
         img.src = card.image;
@@ -6624,7 +6699,6 @@ if (deckBoostyOption) {
         else { noteEl.hidden = true; noteEl.textContent = ''; }
       }
 
-      // Interpretation panel content (on page, not modal)
       if (reading) {
         const parts = [];
         parts.push(`<div class="pushup-meta">${escapeHtml(subtitleOf(card))}</div>`);
@@ -6653,53 +6727,227 @@ if (deckBoostyOption) {
           }
           const arrow = toggle.querySelector('.card-day-toggle-arrow');
           if (arrow) arrow.textContent = open ? '↑' : '↓';
-          // move toggle into reading panel when open (like free spread)
           if (open && reading) reading.appendChild(toggle);
-          else if (!open && reading) reading.before(toggle);
+          else if (!open && reading && toggle.parentElement === reading) reading.before(toggle);
         }
       };
 
       if (toggle && !toggle.dataset.bound) {
         toggle.dataset.bound = '1';
-        toggle.addEventListener('click', () => {
-          const open = toggle.getAttribute('aria-expanded') !== 'true';
-          setOpen(open);
+        toggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
         });
-      }
-      if (cardEl && !cardEl.dataset.bound) {
-        cardEl.dataset.bound = '1';
-        cardEl.addEventListener('click', () => {
-          const open = toggle?.getAttribute('aria-expanded') !== 'true';
-          setOpen(open);
-        });
-        // light tilt on hover
-        if (!reduced) {
-          cardEl.addEventListener('pointermove', (ev) => {
-            const r = cardEl.getBoundingClientRect();
-            const px = ((ev.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
-            const py = ((ev.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
-            const face = cardEl.querySelector('img');
-            if (face) {
-              face.style.setProperty('--rx', `${(-py * 8).toFixed(1)}deg`);
-              face.style.setProperty('--ry', `${(px * 10).toFixed(1)}deg`);
-            }
-          });
-          cardEl.addEventListener('pointerleave', () => {
-            const face = cardEl.querySelector('img');
-            if (face) {
-              face.style.setProperty('--rx', '0deg');
-              face.style.setProperty('--ry', '0deg');
-            }
-          });
-        }
       }
 
-      // refresh labels on lang change
+      // Local WebGL 3D — same mesh language as modal, but canvas is ONLY inside the card box
+      initCardDayLocal3D(card, cardEl, canvas);
+
+      // Single click on empty area still toggles reading (not during drag)
+      if (cardEl && !cardEl.dataset.clickBound) {
+        cardEl.dataset.clickBound = '1';
+        let dragMoved = false;
+        cardEl.addEventListener('pointerdown', () => { dragMoved = false; });
+        cardEl.addEventListener('pointermove', (ev) => {
+          if (ev.buttons) dragMoved = true;
+        });
+        cardEl.addEventListener('click', () => {
+          if (dragMoved) return;
+          // optional: don't auto-open on every click — only toggle if user expects it
+          // Keep toggle button as primary; click on card flips via 3D dblclick instead
+        });
+      }
+
       if (toggle) {
         const open = toggle.getAttribute('aria-expanded') === 'true';
         setOpen(open);
       }
     }
+
+    let cardDayLocal = null; // { renderer, scene, camera, cardGroup, raf, targetX, targetY }
+
+    function initCardDayLocal3D(card, cardEl, canvas) {
+      if (!cardEl || !canvas || reduced) return;
+      if (typeof THREE === 'undefined') {
+        window.setTimeout(() => initCardDayLocal3D(card, cardEl, canvas), 150);
+        return;
+      }
+      // Dispose previous
+      if (cardDayLocal?.raf) cancelAnimationFrame(cardDayLocal.raf);
+      if (cardDayLocal?.renderer) {
+        try { cardDayLocal.renderer.dispose(); } catch {}
+      }
+      cardDayLocal = null;
+
+      let renderer, scene, camera, cardGroup, root;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(28, 9/16, 0.1, 50);
+        camera.position.set(0, 0, 5.1);
+        camera.lookAt(0, 0, 0);
+        scene.add(new THREE.HemisphereLight(0xfff7e9, 0x776b5a, 1.45));
+        const key = new THREE.DirectionalLight(0xfff3de, 2.1);
+        key.position.set(-2.5, 4, 6);
+        scene.add(key);
+        const fill = new THREE.DirectionalLight(0xdac6a2, 0.9);
+        fill.position.set(3, -1, 4);
+        scene.add(fill);
+
+        // Reuse modal mesh factory if available (same geometry/materials)
+        if (typeof createModalCardMesh === 'function' && typeof ensureModalRenderer === 'function') {
+          // ensure assets without relying on modal canvas visibility
+          try { getModalAssets(); } catch {}
+        }
+        const a = (typeof getModalAssets === 'function') ? getModalAssets() : null;
+        if (!a) {
+          // Fallback simple plane
+          const geo = new THREE.PlaneGeometry(CARD.width || 1.05, CARD.height || 1.8667);
+          const mat = new THREE.MeshStandardMaterial({ color: 0xf8f5ef, roughness: 0.5 });
+          cardGroup = new THREE.Mesh(geo, mat);
+          scene.add(cardGroup);
+          getSharedTexture(card.image).then((tx) => {
+            if (tx) {
+              cardGroup.material = new THREE.MeshBasicMaterial({ map: tx });
+              scheduleCardDayLocalRender();
+            }
+          });
+        } else {
+          root = new THREE.Group();
+          const shadowPlane = new THREE.Mesh(a.planeGeo, a.shadowMat);
+          shadowPlane.position.set(0, 0, -0.45);
+          root.add(shadowPlane);
+          cardGroup = new THREE.Group();
+          const body = new THREE.Mesh(a.bodyGeo, a.edgeMat);
+          const frontBase = new THREE.Mesh(a.faceGeo, a.edgeMat);
+          const backBase = new THREE.Mesh(a.faceGeo, a.edgeMat);
+          const front = new THREE.Mesh(a.faceGeo, a.blankMat);
+          const back = new THREE.Mesh(a.faceGeo, a.backMat);
+          frontBase.position.z = CARD.depth / 2 + 0.012;
+          backBase.position.z = -CARD.depth / 2 - 0.012;
+          backBase.rotation.y = Math.PI;
+          front.position.z = CARD.depth / 2 + 0.014;
+          back.position.z = -CARD.depth / 2 - 0.014;
+          back.rotation.y = Math.PI;
+          [body, frontBase, backBase, front, back].forEach((m) => cardGroup.add(m));
+          root.add(cardGroup);
+          scene.add(root);
+          cardGroup.rotation.y = 0; // face up
+          getSharedTexture(card.image).then((tx) => {
+            if (!tx || !cardGroup.parent) return;
+            front.material = new THREE.MeshBasicMaterial({ map: tx, side: THREE.FrontSide });
+            scheduleCardDayLocalRender();
+          });
+        }
+      } catch (err) {
+        console.warn('Card of day 3D unavailable', err);
+        return;
+      }
+
+      cardDayLocal = {
+        renderer, scene, camera, cardGroup, root,
+        targetRotY: 0, targetRotX: 0,
+        isBack: false, raf: 0, dragging: false,
+        lastX: 0, lastY: 0
+      };
+
+      const resize = () => {
+        const w = Math.max(1, cardEl.clientWidth);
+        const h = Math.max(1, cardEl.clientHeight);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        scheduleCardDayLocalRender();
+      };
+      resize();
+      if (!cardEl.dataset.ro) {
+        cardEl.dataset.ro = '1';
+        if (window.ResizeObserver) {
+          new ResizeObserver(resize).observe(cardEl);
+        }
+      }
+
+      // Drag — same feel as modal
+      if (!canvas.dataset.dragBound) {
+        canvas.dataset.dragBound = '1';
+        canvas.addEventListener('pointerdown', (ev) => {
+          if (!cardDayLocal) return;
+          cardDayLocal.dragging = true;
+          cardDayLocal.lastX = ev.clientX;
+          cardDayLocal.lastY = ev.clientY;
+          try { canvas.setPointerCapture(ev.pointerId); } catch {}
+          scheduleCardDayLocalRender();
+        });
+        window.addEventListener('pointermove', (ev) => {
+          if (!cardDayLocal?.dragging) return;
+          const dx = ev.clientX - cardDayLocal.lastX;
+          const dy = ev.clientY - cardDayLocal.lastY;
+          cardDayLocal.lastX = ev.clientX;
+          cardDayLocal.lastY = ev.clientY;
+          cardDayLocal.targetRotY += dx * 0.012;
+          cardDayLocal.targetRotX = Math.max(-0.85, Math.min(0.85, cardDayLocal.targetRotX + dy * 0.01));
+          scheduleCardDayLocalRender();
+        });
+        const endDrag = (ev) => {
+          if (!cardDayLocal?.dragging) return;
+          cardDayLocal.dragging = false;
+          cardDayLocal.targetRotX *= 0.35;
+          try { canvas.releasePointerCapture(ev.pointerId); } catch {}
+          scheduleCardDayLocalRender();
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+        canvas.addEventListener('dblclick', () => {
+          if (!cardDayLocal) return;
+          cardDayLocal.isBack = !cardDayLocal.isBack;
+          const base = Math.round(cardDayLocal.targetRotY / (Math.PI * 2)) * Math.PI * 2;
+          cardDayLocal.targetRotY = cardDayLocal.isBack ? base + Math.PI : base;
+          scheduleCardDayLocalRender();
+        });
+      }
+
+      cardEl.classList.add('is-webgl');
+      scheduleCardDayLocalRender();
+
+      // Render when in view
+      if (!window.__cardDayLocalObs) {
+        window.__cardDayLocalObs = new IntersectionObserver((entries) => {
+          if (entries[0]?.isIntersecting) scheduleCardDayLocalRender();
+        }, { threshold: 0.05 });
+      }
+      window.__cardDayLocalObs.disconnect();
+      window.__cardDayLocalObs.observe(cardEl);
+    }
+
+    function scheduleCardDayLocalRender() {
+      if (!cardDayLocal || cardDayLocal.raf) return;
+      const loop = () => {
+        cardDayLocal.raf = 0;
+        const L = cardDayLocal;
+        if (!L?.renderer || !L.cardGroup) return;
+        const g = L.cardGroup;
+        const diffY = L.targetRotY - g.rotation.y;
+        const diffX = L.targetRotX - g.rotation.x;
+        if (reduced) {
+          g.rotation.y = L.targetRotY;
+          g.rotation.x = L.targetRotX;
+        } else {
+          g.rotation.y += diffY * 0.14;
+          g.rotation.x += diffX * 0.14;
+          g.position.z = Math.abs(Math.sin(diffY * 0.5)) * 0.45;
+        }
+        L.renderer.render(L.scene, L.camera);
+        if (Math.abs(diffY) > 0.002 || Math.abs(diffX) > 0.002 || L.dragging) {
+          L.raf = requestAnimationFrame(loop);
+        }
+      };
+      cardDayLocal.raf = requestAnimationFrame(loop);
+    }
+
 
 
     const FEEDBACK_KEY = 'arcana-feedback-v1';
