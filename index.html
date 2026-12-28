@@ -273,13 +273,13 @@
     .about-video-stage{
       position: relative;
       width: 100%;
-      min-height: clamp(300px, 48vw, 460px);
+      min-height: clamp(320px, 50vw, 480px);
       border-radius: 0;
       overflow: visible;
       border: 0;
       background: transparent;
       box-shadow: none;
-      margin-bottom: 40px;
+      margin-bottom: clamp(56px, 8vw, 96px);
       display: grid;
       place-items: center;
     }
@@ -326,12 +326,12 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: clamp(16px, 3.5vw, 40px);
+      gap: clamp(22px, 5vw, 56px);
       padding: 8px 12px 4px;
-      min-height: clamp(260px, 42vw, 400px);
+      min-height: clamp(280px, 46vw, 440px);
     }
     .about-motion-card{
-      width: clamp(132px, 20vw, 230px);
+      width: clamp(148px, 22vw, 255px);
       aspect-ratio: 9/16;
       border-radius: 14px;
       overflow: hidden;
@@ -344,15 +344,10 @@
       transition: opacity 0.55s ease, transform 0.55s ease, filter 0.55s ease;
       will-change: transform, opacity;
     }
-    .about-motion-card.is-leaving{
+    .about-motion-card.is-fading{
       opacity: 0;
-      transform: translateY(14px) scale(0.96);
-      filter: blur(2px);
-    }
-    .about-motion-card.is-entering{
-      opacity: 0;
-      transform: translateY(-10px) scale(0.97);
-      filter: blur(2px);
+      transform: translateY(6px) scale(0.985);
+      filter: blur(1px);
     }
     .about-motion-card:nth-child(1){ animation-delay: 0s; }
     .about-motion-card:nth-child(2){ animation-delay: -2s; }
@@ -415,7 +410,14 @@
       color: #faf8f5;
     }
 
-    .about-story-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+    .about-story-grid{
+      display:grid;
+      grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+      gap:48px;
+      align-items:start;
+      padding-top: clamp(12px, 2vw, 28px);
+      margin-top: 8px;
+    }
     .about-story-grid .section-title{margin-top:12px}
     .about-copy{font:400 18px/1.62 var(--serif);color:#555149}
     .about-copy p{margin:0 0 18px}
@@ -1775,7 +1777,7 @@ box-shadow:
       .pushup-title{font-size:clamp(21px,5.5vw,25px)}
       .pushup-text{font-size:12.5px;line-height:1.5;margin:0 0 4px}
       .about-video-stage{aspect-ratio:4/3}
-      .about-motion-card{width:clamp(110px,28vw,160px)}
+      .about-motion-card{width:clamp(120px,30vw,168px)}
     }
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -3509,6 +3511,8 @@ box-shadow:
         heroDescription: '<p>AI models were invited to choose the Arcana through which they might speak about themselves. From those choices grew The Arcana Code — an original 78-card Tarot deck about machine and meaning meeting.</p><p>Two guardians walk the whole deck with you: a calm Maine Coon and a red Dachshund.</p>',
         heroNote: 'Draw a card on the 3D table, open the four directions, or simply browse the deck — follow what draws you.',
         enterDeck: 'Enter the deck',
+        deckPaidReading: 'Paid reading',
+        deckSubscribe: 'Subscribe ↗',
         exploreProject: 'Deck history',
         heroCaption: '78 Arcana & two guardians',
         curtainName: 'THE ARCANA CODE · 78 ARCANA',
@@ -3690,6 +3694,8 @@ readingContinue: 'Continue',
         heroDescription: '<p>Моделям ИИ предложили выбрать Арканы, через которые они могли бы рассказать о себе. Из этих выборов выросла авторская колода Таро «Код Арканов» — 78 карт о встрече машины и смысла.</p><p>Через всю колоду с вами идут двое хранителей: спокойный мейн-кун и рыжая такса.</p>',
         heroNote: 'Вытяните карту на 3D-столе, откройте масти сторон света или просто листайте колоду — как вам откликнется.',
         enterDeck: 'Войти в колоду',
+        deckPaidReading: 'Платный разбор',
+        deckSubscribe: 'Подписка ↗',
         exploreProject: 'История колоды',
         heroCaption: '78 Арканов и двое хранителей',
         curtainName: 'КОД АРКАНОВ · 78 АРКАНОВ',
@@ -5605,62 +5611,71 @@ if (deckBoostyOption) {
       const bgImg = stage?.querySelector('.about-video-bg');
 
       if (cardsHost && cards.length) {
-        let lastIds = new Set();
-        const pickThree = () => {
-          const pool = cards.slice();
-          for (let i = pool.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [pool[i], pool[j]] = [pool[j], pool[i]];
-          }
-          // Prefer cards not shown in the previous set
-          const fresh = pool.filter((c) => !lastIds.has(c.id));
-          const chosen = (fresh.length >= 3 ? fresh : pool).slice(0, 3);
-          lastIds = new Set(chosen.map((c) => c.id));
-          return chosen;
+        const shownIds = [null, null, null];
+
+        const pickOne = (avoid) => {
+          const avoidSet = new Set(avoid.filter(Boolean));
+          const pool = cards.filter((c) => !avoidSet.has(c.id));
+          const src = pool.length ? pool : cards;
+          return src[Math.floor(Math.random() * src.length)];
         };
 
-        const mountCards = (chosen, { animate } = {}) => {
-          const html = chosen.map((c) =>
-            `<div class="about-motion-card${animate ? ' is-entering' : ''}"><img src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}" loading="lazy" decoding="async"></div>`
+        const mountInitial = () => {
+          const chosen = [];
+          for (let i = 0; i < 3; i++) {
+            const c = pickOne(chosen.map((x) => x.id));
+            chosen.push(c);
+            shownIds[i] = c.id;
+          }
+          cardsHost.innerHTML = chosen.map((c) =>
+            `<div class="about-motion-card"><img src="${escapeHtml(c.image)}" alt="${escapeHtml(nameOf(c))}" loading="lazy" decoding="async"></div>`
           ).join('');
-          if (!animate) {
-            cardsHost.innerHTML = html;
-            return;
-          }
-          const current = [...cardsHost.querySelectorAll('.about-motion-card')];
-          current.forEach((el) => el.classList.add('is-leaving'));
-          window.setTimeout(() => {
-            cardsHost.innerHTML = html;
-            requestAnimationFrame(() => {
-              cardsHost.querySelectorAll('.about-motion-card').forEach((el) => {
-                el.classList.remove('is-entering');
-              });
-            });
-          }, 480);
         };
 
-        mountCards(pickThree(), { animate: false });
+        const swapSlot = (slotIndex) => {
+          const nodes = cardsHost.querySelectorAll('.about-motion-card');
+          const el = nodes[slotIndex];
+          if (!el) return;
+          const next = pickOne(shownIds);
+          shownIds[slotIndex] = next.id;
+          const img = el.querySelector('img');
+          el.classList.add('is-fading');
+          window.setTimeout(() => {
+            if (img) {
+              img.src = next.image;
+              img.alt = nameOf(next);
+            }
+            // force reflow then fade in
+            void el.offsetWidth;
+            el.classList.remove('is-fading');
+          }, 420);
+        };
+
+        mountInitial();
 
         if (!stage.dataset.rotateBound) {
           stage.dataset.rotateBound = '1';
-          const ROTATE_MS = 3800;
+          // Sequence feels like a continuous cut: right → left → mid → left → right → mid …
+          const sequence = [2, 0, 1, 0, 2, 1];
+          let seqIdx = 0;
           let rotateTimer = 0;
+          const TICK_MS = 2400;
           const tick = () => {
             if (reduced) return;
             if (!stage.classList.contains('is-playing')) return;
             if (stage.classList.contains('has-video')) return;
-            if (!stage.classList.contains('is-in-view') && stage.dataset.ioBound) return;
-            mountCards(pickThree(), { animate: true });
+            if (stage.dataset.ioBound && !stage.classList.contains('is-in-view')) return;
+            const slot = sequence[seqIdx % sequence.length];
+            seqIdx += 1;
+            swapSlot(slot);
           };
           const startRotate = () => {
             clearInterval(rotateTimer);
-            rotateTimer = window.setInterval(tick, ROTATE_MS);
+            rotateTimer = window.setInterval(tick, TICK_MS);
           };
           const stopRotate = () => clearInterval(rotateTimer);
           startRotate();
-          // Pause with the showcase toggle
-          const toggleBtn = $('#aboutVideoToggle');
-          toggleBtn?.addEventListener('click', () => {
+          $('#aboutVideoToggle')?.addEventListener('click', () => {
             if (stage.classList.contains('is-playing')) startRotate();
             else stopRotate();
           });
