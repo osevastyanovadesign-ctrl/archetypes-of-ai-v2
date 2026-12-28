@@ -188,7 +188,7 @@
     .stage-message{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:2;text-align:center;width:min(90%,420px);pointer-events:none;color:var(--muted);font-size:12px}
     .stage-message.hidden{display:none}
     .stage-loading{font:italic 20px var(--serif)}
-    .deck-bottom{width:min(1200px,calc(100% - 56px));margin:14px auto 0;border-top:1px solid #d9d1c5;padding-top:14px}
+    .deck-bottom{width:min(1200px,calc(100% - 56px));margin:14px auto 0;border-top:0;padding-top:14px}
     .deck-bottom-line{display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:28px}
     .deck-count{color:#7d7569;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
     .status-line{color:var(--muted);font-size:12px;text-align:right}
@@ -622,7 +622,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
       padding: 42px 0 48px;
-      border-bottom: 1px solid rgba(90, 78, 58, 0.12);
+      border-bottom: 0;
     }
     .talisman{
       display: flex;
@@ -765,7 +765,7 @@
       margin-top: 12px;
       position: relative;
       z-index: 3;
-      border-top: 1px solid rgba(90, 78, 58, 0.12);
+      border-top: 0; border-bottom: 0;
       align-items: start;
     }
     .footer-grid > div {
@@ -4058,111 +4058,8 @@ box-shadow:
     }
 
 
-    /* Continuous soft backgrounds — no hard seams between sections */
-    .hero{
-      background: linear-gradient(180deg, var(--paper) 0%, #faf8f5 70%, #f7f3ed 100%) !important;
-    }
-    .deck-section{
-      background-color: #eee9e1 !important;
-      background-image:
-        radial-gradient(ellipse at 48% 48%, #f7f3ed 0%, #eee9e1 68%, #e8e1d7 100%),
-        linear-gradient(180deg, #f7f3ed 0%, transparent 12%, transparent 88%, #f3eee6 100%) !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    .gallery-section{
-      background: linear-gradient(180deg, #f3eee6 0%, #f7f3ed 35%, #f7f3ed 100%) !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    .card-day-section{
-      background: linear-gradient(180deg, #f7f3ed 0%, #f5f0e9 45%, #f3eee6 100%) !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    .directions-section{
-      background: linear-gradient(180deg, #f3eee6 0%, #f5f0e9 40%, #f7f3ed 100%) !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    .about-section{
-      background: linear-gradient(180deg, #f7f3ed 0%, #faf8f5 50%, var(--paper) 100%) !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    .editions,
-    .editions-section,
-    section.editions{
-      background: linear-gradient(180deg, var(--paper) 0%, #f7f3ed 100%) !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    .personal,
-    section.personal,
-    .personal-section{
-      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 50%, #eee9e1 100%) !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    .social-proof,
-    .card-day-reviews{
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    footer,
-    .site-footer,
-    .footer-inner{
-      border-top: 0 !important;
-      box-shadow: none !important;
-    }
-    footer{
-      background: linear-gradient(180deg, #eee9e1 0%, #e8e1d7 40%, #e4ddd2 100%) !important;
-    }
 
 
-    /* Card of day — final alignment: centered card, name flush under, reviews mid-card */
-    .card-day-wrap{
-      max-width: 1100px;
-    }
-    .card-day-layout{
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) minmax(180px, 220px) !important;
-      gap: 12px 18px !important;
-      align-items: start !important;
-      justify-content: center !important;
-      max-width: 860px !important;
-      margin: 0 auto !important;
-    }
-    .card-day-stage{
-      width: 100% !important;
-      max-width: none !important;
-      margin: 0 !important;
-      display: flex !important;
-      justify-content: center !important;
-    }
-    .card-day-slot{
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 14px 18px !important;
-      width: 100% !important;
-    }
-    .card-day-card-col{
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: flex-start !important;
-      gap: 0 !important;
-      margin: 0 auto !important;
-      width: min(420px, 52vw) !important;
-      max-width: 420px !important;
-    }
-    .card-day-card{
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0 auto !important;
-    }
     /* Name dead-center under the card, minimal gap */
     .card-day-caption{
       display: block !important;
@@ -4211,6 +4108,171 @@ box-shadow:
       }
       .card-day-card-col{
         width: min(260px, 70vw) !important;
+      }
+    }
+
+
+    /* ===== Continuous page background (no hard seams) ===== */
+    body {
+      background: #f5f0e9 !important;
+    }
+    .hero {
+      background: linear-gradient(180deg, #faf8f5 0%, #f7f3ed 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .deck-section {
+      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 45%, #f0ebe3 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .gallery-section {
+      background: linear-gradient(180deg, #f0ebe3 0%, #f3eee6 40%, #f5f0e9 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .card-day-section {
+      background: linear-gradient(180deg, #f5f0e9 0%, #f3eee6 50%, #f0ebe3 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .directions-section {
+      background: linear-gradient(180deg, #f0ebe3 0%, #f3eee6 50%, #f5f0e9 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .about-section {
+      background: linear-gradient(180deg, #f5f0e9 0%, #f7f3ed 55%, #faf8f5 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .editions {
+      background: linear-gradient(180deg, #faf8f5 0%, #f7f3ed 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    .personal {
+      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 60%, #f0ebe3 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    footer {
+      background: linear-gradient(180deg, #f0ebe3 0%, #ebe4d8 50%, #e6dfd4 100%) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    footer, .footer-inner, .footer-talismans, .footer-guardians, .footer-grid, .footer-bottom {
+      border-top: 0 !important;
+      border-bottom: 0 !important;
+      box-shadow: none !important;
+    }
+    .deck-bottom, .deck-modes-shell, .deck-head-shell {
+      border-top: 0 !important;
+      border-bottom: 0 !important;
+    }
+
+    /* ===== Card of day: original scheme restored =====
+       [ card + name under it ]  [ toggle / reading ]   |  reviews
+       Name centered under card. Toggle beside card, not under.
+    */
+    .card-day-layout {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.2fr) minmax(180px, 220px) !important;
+      gap: 14px 22px !important;
+      align-items: start !important;
+      max-width: 920px !important;
+      margin: 0 auto !important;
+    }
+    .card-day-stage {
+      margin: 0 !important;
+      max-width: none !important;
+    }
+    .card-day-slot {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 16px 22px !important;
+    }
+    .card-day-slot.is-open {
+      transform: none !important; /* keep stable; reading opens beside */
+    }
+    .card-day-card-col {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 0 !important;
+      width: min(380px, 48vw) !important;
+      max-width: 380px !important;
+      flex: 0 0 auto !important;
+    }
+    .card-day-card {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .card-day-caption {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 3px 0 0 !important;
+      padding: 0 !important;
+      text-align: center !important;
+      flex: 0 0 auto !important;
+      order: unset !important;
+    }
+    .card-day-caption strong,
+    .card-day-caption span {
+      display: block !important;
+      width: 100% !important;
+      text-align: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .card-day-caption span { margin-top: 2px !important; }
+
+    /* Toggle stays BESIDE the card (not under name) */
+    .card-day-toggle {
+      order: 0 !important;
+      flex: 0 0 auto !important;
+      align-self: center !important;
+      margin: 0 !important;
+    }
+    .card-day-reading {
+      order: 0 !important;
+      flex: 1 1 280px !important;
+      max-width: 400px !important;
+      margin: 0 !important;
+    }
+    .card-day-reviews {
+      margin-top: calc(min(380px, 48vw) * 0.18) !important;
+      align-self: start !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      background: rgba(255,252,247,0.65) !important;
+    }
+
+    @media (max-width: 900px) {
+      .card-day-layout {
+        grid-template-columns: 1fr !important;
+        max-width: 100% !important;
+      }
+      .card-day-slot {
+        flex-direction: column !important;
+      }
+      .card-day-card-col {
+        width: min(260px, 70vw) !important;
+      }
+      .card-day-toggle {
+        order: 2 !important;
+      }
+      .card-day-reading {
+        order: 3 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .card-day-reviews {
+        margin-top: 12px !important;
       }
     }
 
