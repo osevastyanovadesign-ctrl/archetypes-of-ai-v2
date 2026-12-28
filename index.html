@@ -905,7 +905,7 @@
     
 .spread-modal {
   position: relative;
-  z-index: 2;
+  z-index: 1130;
   width: min(1440px, 100%);
   max-height: 92vh;
   overflow-y: auto;
@@ -1041,7 +1041,7 @@
 }
     .spread-modal {
   position: relative;
-  z-index: 2;
+  z-index: 1130;
   width: min(1440px, 100%);
   max-height: 92vh;
   overflow-y: auto;
@@ -3309,18 +3309,21 @@ box-shadow:
     }
 
   
-    /* Social proof — live-style rotating quotes */
+    /* Social proof — vertical feed (лента) */
     .social-proof{
-      padding: 28px 0 36px;
-      border-top: 1px solid rgba(85, 77, 65, 0.08);
-      background: linear-gradient(180deg, #e8e2d8 0%, #e4ddd2 100%);
+      padding: 48px 0 56px;
+      border-top: 0;
+      background: linear-gradient(180deg, #ebe4d8 0%, #e8e1d6 40%, #e4ddd2 100%);
+      overflow: hidden;
     }
     .social-proof-inner{
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 18px 28px;
-      align-items: center;
-      min-height: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: stretch;
+      min-height: 0;
+      max-width: 720px;
+      margin-inline: auto;
     }
     .social-proof-label{
       display: inline-flex;
@@ -3332,6 +3335,7 @@ box-shadow:
       color: #7a6b52;
       font-weight: 600;
       white-space: nowrap;
+      padding-inline: 2px;
     }
     .social-proof-dot{
       width: 8px;
@@ -3346,22 +3350,47 @@ box-shadow:
       70%{ box-shadow: 0 0 0 10px rgba(168,137,83,0); }
       100%{ box-shadow: 0 0 0 0 rgba(168,137,83,0); }
     }
-    .social-proof-track{ min-width: 0; position: relative; }
+    .social-proof-track{
+      position: relative;
+      width: 100%;
+      max-height: min(420px, 52vh);
+      overflow: hidden;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .social-proof-marquee{
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      will-change: transform;
+    }
+    .social-proof-marquee.is-scrolling{
+      animation: social-marquee-y linear infinite;
+    }
+    .social-proof-track:hover .social-proof-marquee.is-scrolling{
+      animation-play-state: paused;
+    }
+    @keyframes social-marquee-y{
+      from{ transform: translateY(0); }
+      to{ transform: translateY(-50%); }
+    }
     .social-proof-item{
       margin: 0;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity .55s ease, transform .55s ease;
-    }
-    .social-proof-item.is-active{
-      opacity: 1;
-      transform: none;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 0;
+      background: linear-gradient(145deg, rgba(255,255,252,.78), rgba(248,244,235,.58));
+      backdrop-filter: blur(12px) saturate(120%);
+      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      box-shadow: 0 10px 28px rgba(58,49,37,.06);
     }
     .social-proof-text{
-      margin: 0 0 8px;
-      font: 500 clamp(16px, 2.2vw, 20px)/1.45 var(--serif);
+      margin: 0 0 10px;
+      font: 500 clamp(16px, 2.1vw, 19px)/1.5 var(--serif);
       color: var(--ink);
-      max-width: 52rem;
     }
     .social-proof-meta{
       display: flex;
@@ -3372,22 +3401,53 @@ box-shadow:
       color: #6e655a;
     }
     .social-proof-name{ font-weight: 600; color: #5a5248; }
+    .social-proof-actions{
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 4px;
+    }
     @media (max-width: 760px){
-      .social-proof{ padding: 22px 0 28px; }
-      .social-proof-inner{ grid-template-columns: 1fr; gap: 10px; min-height: 0; }
+      .social-proof{ padding: 36px 0 44px; }
+      .social-proof-inner{ max-width: none; }
+      .social-proof-track{ max-height: min(360px, 48vh); }
+      .social-proof-item{ padding: 16px 16px; }
       .social-proof-text{ font-size: 16px; }
     }
     @media (prefers-reduced-motion: reduce){
       .social-proof-dot{ animation: none; }
-      .social-proof-item{ transition: none; }
+      .social-proof-marquee.is-scrolling{ animation: none; }
+      .social-proof-track{ max-height: none; overflow: visible; mask-image: none; -webkit-mask-image: none; }
     }
 
   
     /* Card of the day */
     .card-day-section{
       padding: 88px 0;
-      background: linear-gradient(180deg, #eee9e1 0%, #f3eee6 45%, #f7f3ed 100%);
+      background: linear-gradient(180deg, #f7f3ed 0%, #f3eee6 40%, #eee9e1 100%);
       border-top: 0;
+    }
+    .card-day-frame{
+      position: relative;
+      transform-style: preserve-3d;
+      perspective: 900px;
+    }
+    .card-day-frame::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+      pointer-events: none;
+    }
+    .card-day-glass{
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.85);
+      background: linear-gradient(145deg, rgba(255,255,252,.78), rgba(248,244,235,.62));
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      box-shadow: 0 12px 32px rgba(58,49,37,.08);
     }
     .card-day{
       display: grid;
@@ -3468,6 +3528,21 @@ box-shadow:
 
   
 
+    
+    /* Ensure interpretation panels paint above fixed WebGL canvas siblings */
+    .spread-modal .pushup-card,
+    .spread-modal .paid-spread-panel,
+    .spread-modal .paid-spread-reading,
+    .spread-modal .reading-toggle,
+    .spread-modal .spread-modal-actions,
+    .spread-modal .spread-modal-head {
+      position: relative;
+      z-index: 5;
+    }
+    .spread-modal .slot-3d-box {
+      z-index: 4;
+    }
+
     /* =====================================================================
        MOBILE FIX PASS — spreads, hero gap, no clipping, feedback
        ===================================================================== */
@@ -3488,8 +3563,28 @@ box-shadow:
         padding: 36px 0 48px !important;
       }
       .deck-curtain {
-        /* avoid full-screen dark residual on mobile */
-        background: transparent;
+        /* same solid veil as desktop — transparent made text "fly away" on mobile */
+        background: var(--paper);
+        padding: clamp(24px, 6vw, 48px);
+      }
+      .curtain-title {
+        font-size: clamp(36px, 11vw, 58px) !important;
+        letter-spacing: .04em !important;
+        margin-bottom: 20px !important;
+      }
+      .curtain-copy > .eyebrow {
+        margin-bottom: 18px !important;
+        font-size: 11px !important;
+      }
+      /* Keep curtain timing identical to desktop (5s sequence) */
+      .deck-section.curtain-playing .curtain-copy {
+        animation: curtain-text-seq 5s ease-in-out forwards !important;
+      }
+      .deck-section.curtain-playing .curtain-title {
+        animation: title-gold-shimmer 3s ease-in-out .2s both !important;
+      }
+      .deck-section.curtain-playing .deck-curtain {
+        animation: curtain-veil-seq 5s ease-in-out forwards !important;
       }
       .deck-head .section-title {
         margin-bottom: 8px;
@@ -3498,8 +3593,31 @@ box-shadow:
         margin-bottom: 12px;
       }
       .canvas-scroll {
-        min-height: 280px;
-        max-height: 58vh;
+        min-height: 240px;
+        max-height: none;
+        overflow: visible !important;
+      }
+      .deck-stage-shell {
+        overflow: visible;
+      }
+      .deck-bottom {
+        position: relative;
+        z-index: 2;
+        margin-top: 10px;
+        background: transparent;
+      }
+      .deck-head-shell {
+        position: relative;
+        z-index: 2;
+      }
+      /* Deck metrics: keep whole table readable, controls always after cards */
+      .deck-workspace {
+        display: flex;
+        flex-direction: column;
+      }
+      .deck-main {
+        display: flex;
+        flex-direction: column;
       }
 
       /* Spreads: never clip; reading always under cards */
@@ -3788,6 +3906,7 @@ box-shadow:
                 <div class="deck-controls-right">
                   <button class="button secondary" type="button" data-reading-open data-i18n="deckPaidReading">Платный разбор</button>
                   <button class="button secondary" type="button" data-boosty-open="subscribe" data-i18n="deckSubscribe">Подписка ↗</button>
+                  <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
                 </div>
               </div>
             </div>
@@ -3828,8 +3947,37 @@ box-shadow:
 
         <p class="gallery-count" id="galleryCount" aria-live="polite"></p>
         <div class="gallery" id="galleryGrid"></div>
+        <div style="display:flex;justify-content:center;margin-top:28px">
+          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
+        </div>
       </div>
     </section>
+
+    <!-- CARD OF THE DAY (after gallery) -->
+<!-- CARD OF THE DAY -->
+    <section class="card-day-section reveal-on-scroll" id="card-of-day">
+      <div class="wrap card-day">
+        <div class="card-day-copy">
+          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
+          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
+          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
+          <div class="card-day-date" id="cardDayDate"></div>
+          <p class="card-day-note" id="cardDayNote" hidden></p>
+          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
+          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab" style="margin-top:12px">Написать отзыв</button>
+        </div>
+        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
+          <div class="card-day-frame">
+            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
+          </div>
+          <div class="card-day-caption card-day-glass">
+            <strong id="cardDayName"></strong>
+            <span id="cardDaySub"></span>
+          </div>
+        </button>
+      </div>
+    </section>
+
 
     <!-- FOUR DIRECTIONS (2x2 GRID ABOVE ABOUT) -->
     <section class="directions-section" id="directions">
@@ -3882,32 +4030,7 @@ box-shadow:
       </div>
     </section>
 
-    <!-- EDITIONS -->
-    <!-- CARD OF THE DAY -->
-    <section class="card-day-section reveal-on-scroll" id="card-of-day">
-      <div class="wrap card-day">
-        <div class="card-day-copy">
-          <div class="eyebrow" data-i18n="cardDayEyebrow">Карта дня</div>
-          <h2 class="section-title card-day-title" data-i18n="cardDayTitle">Один Аркан на сегодня</h2>
-          <p class="section-intro" data-i18n="cardDayIntro">Общая карта дня для всех, кто заходит на сайт. Меняется с календарной датой — можно вернуться завтра за новым посланием.</p>
-          <div class="card-day-date" id="cardDayDate"></div>
-          <p class="card-day-note" id="cardDayNote" hidden></p>
-          <button class="button" type="button" id="cardDayOpen" data-i18n="cardDayOpen">Открыть карту</button>
-        </div>
-        <button class="card-day-visual" type="button" id="cardDayVisual" aria-label="Карта дня">
-          <div class="card-day-frame">
-            <img id="cardDayImg" alt="" width="300" height="533" decoding="async">
-          </div>
-          <div class="card-day-caption">
-            <strong id="cardDayName"></strong>
-            <span id="cardDaySub"></span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-
-    <section class="editions" id="editions">
+    <!-- EDITIONS --><section class="editions" id="editions">
       <div class="wrap">
         <div class="eyebrow" data-i18n="editionsEyebrow">Издания и поддержка</div>
         <h2 class="section-title" data-i18n="editionsTitle">Колода «Код Арканов».</h2>
@@ -3963,16 +4086,13 @@ box-shadow:
       <div class="wrap social-proof-inner">
         <div class="social-proof-label">
           <span class="social-proof-dot" aria-hidden="true"></span>
-          <span data-i18n="socialProofLive">Сейчас пишут</span>
+          <span data-i18n="socialProofLive">Отзывы</span>
         </div>
         <div class="social-proof-track" id="socialProofTrack" aria-live="polite">
-          <blockquote class="social-proof-item is-active" id="socialProofItem">
-            <p class="social-proof-text"></p>
-            <footer class="social-proof-meta">
-              <span class="social-proof-name"></span>
-              <span class="social-proof-place"></span>
-            </footer>
-          </blockquote>
+          <div class="social-proof-marquee" id="socialProofMarquee"></div>
+        </div>
+        <div class="social-proof-actions">
+          <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
         </div>
       </div>
     </section>
@@ -4112,7 +4232,7 @@ box-shadow:
       <div class="dialog-actions spread-modal-actions" id="spreadModalActions" hidden>
         <button class="button secondary" id="spreadShareBtn" type="button" data-i18n="shareSpread">Поделиться раскладом</button>
   <button class="button" id="spreadOrderReadingBtn" type="button" data-reading-open data-i18n="orderReading">Индивидуальный разбор</button>
-  <button class="button secondary" id="spreadFeedbackBtn" type="button" data-i18n="feedbackFab">Отзыв</button>
+  <button class="button secondary" id="spreadFeedbackBtn" type="button" data-i18n="feedbackFab">Написать отзыв</button>
   <button class="button secondary" id="spreadOrderDeckBtn" type="button" data-i18n="getDeck">Приобрести колоду</button>
   <button class="button secondary" id="spreadCloseBtn" type="button" data-i18n="closeBtn">Закрыть</button>
 </div>
@@ -4129,6 +4249,7 @@ box-shadow:
       <div class="dialog-actions">
         <button class="button" id="thresholdOrderBtn" type="button" data-reading-open data-i18n="orderReading">Индивидуальный разбор</button>
         <button class="button secondary" id="thresholdDeckBtn" type="button" data-boosty-open="print" data-i18n="getDeck">Приобрести колоду</button>
+        <button class="button secondary" type="button" data-feedback-open data-i18n="feedbackFab">Написать отзыв</button>
       </div>
     </div>
   </div>
@@ -4213,7 +4334,7 @@ box-shadow:
     </div>
   </div>
 
-  <button type="button" class="feedback-fab" id="feedbackFab" data-i18n="feedbackFab">Отзыв</button>
+  <button type="button" class="feedback-fab" id="feedbackFab" data-i18n="feedbackFab">Написать отзыв</button>
   <div class="modal-overlay" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
     <div class="feedback-form-card">
       <button class="modal-close-btn" id="feedbackClose" type="button" aria-label="Close">×</button>
@@ -4323,8 +4444,8 @@ box-shadow:
         dirOpenSuit: 'Show suit in gallery →',
         dirOpenCard: 'Open in 3D →',
         aboutVideoLabel: 'Animated Deck Showcase · The Arcana Code',
-        socialProofLive: 'Live notes',
-        feedbackFab: 'Feedback',
+        socialProofLive: 'Reviews',
+        feedbackFab: 'Write a review',
         feedbackTitle: 'Leave a note',
         feedbackLead: 'A short line about the deck or a spread — it may appear in the live notes strip.',
         feedbackTextLabel: 'Your note',
@@ -4523,8 +4644,8 @@ readingContinue: 'Continue',
         dirOpenSuit: 'Показать масть в галерее →',
         dirOpenCard: 'Открыть в 3D →',
         aboutVideoLabel: 'Анимированный показ колоды · «Код Арканов»',
-        socialProofLive: 'Сейчас пишут',
-        feedbackFab: 'Отзыв',
+        socialProofLive: 'Отзывы',
+        feedbackFab: 'Написать отзыв',
         feedbackTitle: 'Оставить отзыв',
         feedbackLead: 'Короткая фраза о колоде или раскладе — она может появиться в ленте «Сейчас пишут».',
         feedbackTextLabel: 'Ваш отзыв',
@@ -4674,13 +4795,16 @@ closeBtn: 'Закрыть',
       const CARD_W = 1.05, CARD_H = 1.8667;
 
       window.__computeDeckMetrics = function (count, availableWidth, mobile) {
-        const cols = mobile ? 6 : (availableWidth >= 1100 ? 13 : 10);
-        const stepX = mobile ? 1.08 : 1.18;
-        const stepZ = mobile ? 1.04 : 1.14;
-        const padTop = 1.9;
-        const padBottom = 1.05;
+        // Mobile: more columns + tighter spacing so the full deck fits without overlapping controls
+        const cols = mobile ? 7 : (availableWidth >= 1100 ? 13 : 10);
+        const stepX = mobile ? 0.98 : 1.18;
+        const stepZ = mobile ? 0.92 : 1.14;
+        const padTop = mobile ? 1.35 : 1.9;
+        const padBottom = mobile ? 0.7 : 1.05;
         const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.12 + 0.1;
-        const pixelScale = mobile ? Math.min(72, availableWidth / (gridWidth + 0.7)) : Math.min(86, availableWidth / (gridWidth + 0.9));
+        const pixelScale = mobile
+          ? Math.min(58, availableWidth / (gridWidth + 0.45))
+          : Math.min(86, availableWidth / (gridWidth + 0.9));
         const rows = Math.max(1, Math.ceil(count / cols));
         const worldHeight = (rows - 1) * stepZ + CARD_H + padTop + padBottom;
         const height = Math.ceil(worldHeight * pixelScale);
@@ -4774,10 +4898,15 @@ if (deckBoostyOption) {
         if (finished || !visited || !ready || started) return;
         started = true;
         deckSection.classList.add('curtain-playing');
-        curtain.addEventListener('animationend', (e) => {
-          if (e.target === curtain && e.animationName === 'curtain-veil-seq') cleanup();
-        }, { once: true });
-        setTimeout(cleanup, 7400);
+        // Listen on both curtain and copy — mobile Safari can miss animationend on the veil
+        const onAnimEnd = (e) => {
+          const name = e.animationName || '';
+          if (name === 'curtain-veil-seq' || name === 'curtain-text-seq') cleanup();
+        };
+        curtain.addEventListener('animationend', onAnimEnd);
+        curtain.querySelector('.curtain-copy')?.addEventListener('animationend', onAnimEnd);
+        // Match CSS duration (5s) + small buffer; identical on mobile and desktop
+        setTimeout(cleanup, 5200);
       };
       window.archetypesDeckReady = () => { ready = true; begin(); };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) cleanup();
@@ -5062,35 +5191,35 @@ if (deckBoostyOption) {
     function scheduleBackgroundPreload() {
       const back = 'images/card-back.svg';
       const companion = 'images/companions-artwork.jpg';
-      const heroIds = new Set((window.__heroSelection || []).map((c) => c.id));
       const heroUrls = (window.__heroSelection || []).map((c) => c.image).filter(Boolean);
       const rest = cards.map((c) => c.image).filter((u) => u && !heroUrls.includes(u));
+      const isMobile = window.innerWidth < 760;
 
-      // 1) Critical — start immediately, high priority
+      // 1) Critical — backs + hero only at high priority (mobile: avoid saturating network)
       const critical = [back, ...heroUrls].filter(Boolean);
       critical.forEach((u) => preloadDecodedImage(u, { priority: 'high' }));
 
-      // 2) First gallery row (up to 10) — near-immediate parallel
-      const firstRow = rest.slice(0, 10);
-      firstRow.forEach((u) => preloadDecodedImage(u, { priority: 'high' }));
+      // 2) First visible gallery row
+      const firstRow = rest.slice(0, isMobile ? 6 : 10);
+      firstRow.forEach((u) => preloadDecodedImage(u, { priority: isMobile ? 'auto' : 'high' }));
 
-      // 3) Remaining — larger parallel batches, no long idle gaps
-      const queue = rest.slice(10);
+      // 3) Remaining — smaller batches on mobile so first paint / 3D init stay responsive
+      const queue = rest.slice(firstRow.length);
       if (companion) queue.push(companion);
       let idx = 0;
-      const BATCH = window.innerWidth < 760 ? 4 : 10;
+      const BATCH = isMobile ? 3 : 10;
+      const GAP = isMobile ? 80 : 16;
       const pump = () => {
         const end = Math.min(queue.length, idx + BATCH);
         for (; idx < end; idx++) preloadDecodedImage(queue[idx]);
         if (idx < queue.length) {
-          // Short delay keeps network saturated without blocking main thread
-          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 120 });
-          else setTimeout(pump, 16);
+          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: isMobile ? 400 : 120 });
+          else setTimeout(pump, GAP);
         }
       };
       if (queue.length) {
-        if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 80 });
-        else setTimeout(pump, 0);
+        if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: isMobile ? 200 : 80 });
+        else setTimeout(pump, isMobile ? 100 : 0);
       }
     }
 
@@ -6507,7 +6636,7 @@ if (deckBoostyOption) {
         }
       }
 
-      const open = () => openSpreadModal([card], { mode: 'spread', origin: visual, autoFlip: true });
+      const open = () => openSpreadModal([card], { mode: 'browse', origin: visual, autoFlip: true });
       openBtn?.addEventListener('click', open);
       visual?.addEventListener('click', open);
     }
@@ -6546,6 +6675,12 @@ if (deckBoostyOption) {
     }
 
     function setupFeedback() {
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-feedback-open], #feedbackFab, #spreadFeedbackBtn')) {
+          e.preventDefault();
+          openFeedbackModal();
+        }
+      });
       $('#feedbackFab')?.addEventListener('click', openFeedbackModal);
       $('#spreadFeedbackBtn')?.addEventListener('click', openFeedbackModal);
       $('#feedbackClose')?.addEventListener('click', closeFeedbackModal);
@@ -6599,17 +6734,12 @@ if (deckBoostyOption) {
     }
 
     function setupSocialProof() {
-      const item = $('#socialProofItem');
-      if (!item) return;
-      const textEl = item.querySelector('.social-proof-text');
-      const nameEl = item.querySelector('.social-proof-name');
-      const placeEl = item.querySelector('.social-proof-place');
-      let idx = 0;
-      let timer = 0;
-      const list = () => {
+      const marquee = $('#socialProofMarquee');
+      const track = $('#socialProofTrack');
+      if (!marquee) return;
+
+      const buildList = () => {
         const base = SOCIAL_PROOF[lang] || SOCIAL_PROOF.ru || [];
-        const user = (window.SOCIAL_PROOF_USER && (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru)) || [];
-        // also hydrate from localStorage once
         if (!window.__feedbackHydrated) {
           window.__feedbackHydrated = true;
           window.SOCIAL_PROOF_USER = window.SOCIAL_PROOF_USER || { ru: [], en: [] };
@@ -6618,29 +6748,44 @@ if (deckBoostyOption) {
             window.SOCIAL_PROOF_USER[b].push({ text: e.text, name: e.name, place: e.place || '' });
           });
         }
-        const live = (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru || []);
+        const live = (window.SOCIAL_PROOF_USER && (window.SOCIAL_PROOF_USER[lang] || window.SOCIAL_PROOF_USER.ru)) || [];
         return [...live, ...base];
       };
-      const show = (i) => {
-        const entries = list();
-        if (!entries.length) return;
-        const e = entries[i % entries.length];
-        item.classList.remove('is-active');
-        window.setTimeout(() => {
-          if (textEl) textEl.textContent = e.text;
-          if (nameEl) nameEl.textContent = e.name;
-          if (placeEl) placeEl.textContent = e.place ? '· ' + e.place : '';
-          item.classList.add('is-active');
-        }, 280);
+
+      const render = () => {
+        const entries = buildList();
+        marquee.classList.remove('is-scrolling');
+        marquee.style.animationDuration = '';
+        if (!entries.length) {
+          marquee.innerHTML = '';
+          return;
+        }
+
+        const itemHtml = (e) => `
+          <blockquote class="social-proof-item">
+            <p class="social-proof-text">${escapeHtml(e.text)}</p>
+            <footer class="social-proof-meta">
+              <span class="social-proof-name">${escapeHtml(e.name || '')}</span>
+              <span class="social-proof-place">${e.place ? '· ' + escapeHtml(e.place) : ''}</span>
+            </footer>
+          </blockquote>
+        `;
+
+        // Vertical feed: full-width cards. If many — seamless upward scroll like a лента
+        const shouldScroll = entries.length > 3 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const list = shouldScroll ? entries.concat(entries) : entries;
+        marquee.innerHTML = list.map(itemHtml).join('');
+
+        if (shouldScroll) {
+          // ~5s per review, loop over half the duplicated list
+          const secs = Math.max(24, entries.length * 5);
+          marquee.style.animationDuration = secs + 's';
+          marquee.classList.add('is-scrolling');
+        }
       };
-      show(0);
-      const start = () => {
-        clearInterval(timer);
-        if (reduced) return;
-        timer = window.setInterval(() => { idx += 1; show(idx); }, 5200);
-      };
-      start();
-      window.__refreshSocialProof = () => { idx = 0; show(0); start(); };
+
+      render();
+      window.__refreshSocialProof = () => render();
     }
 
     function setupAboutShowcase() {
