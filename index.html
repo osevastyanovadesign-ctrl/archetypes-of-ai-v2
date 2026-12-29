@@ -4649,6 +4649,200 @@ box-shadow:
     padding: 20px 18px !important;
   }
 }
+    /* FREE MULTI-CARD SPREAD — independent layout */
+
+/* Desktop: cards first, interpretation below */
+.spread-composition[data-mode="spread"][data-count="2"],
+.spread-composition[data-mode="spread"][data-count="3"] {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-auto-flow: row;
+  align-content: start;
+  align-items: start;
+  justify-content: center;
+  gap: 22px;
+  padding: 0;
+  overflow: visible;
+}
+
+.spread-composition[data-mode="spread"] .paid-spread-cards {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  transform: none;
+}
+
+.spread-composition[data-mode="spread"][data-count="2"] .paid-spread-cards {
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  max-width: 740px;
+}
+
+.spread-composition[data-mode="spread"] .paid-spread-cards .spread-slot {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  transform: none;
+}
+
+.spread-composition[data-mode="spread"] .paid-spread-cards .slot-3d-box {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  flex-shrink: 0;
+}
+
+.spread-composition[data-mode="spread"] .paid-spread-cards .pushup-card {
+  display: none !important;
+}
+
+/* Interpretation button and panel stay below the cards */
+.spread-composition[data-mode="spread"] .paid-spread-reading {
+  position: relative;
+  display: flex;
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+
+.spread-composition[data-mode="spread"] .paid-spread-panel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  overflow: visible;
+  padding: 28px clamp(22px, 3vw, 38px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 252, 0.72),
+    rgba(248, 244, 235, 0.62)
+  );
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(220, 207, 187, 0.18),
+    0 18px 48px rgba(58, 49, 37, 0.09),
+    0 3px 10px rgba(58, 49, 37, 0.035);
+  color: var(--ink);
+  gap: 16px;
+}
+
+.spread-composition[data-mode="spread"] .paid-spread-panel[hidden] {
+  display: none !important;
+}
+
+.spread-composition[data-mode="spread"] .paid-spread-toggle {
+  position: relative;
+  align-self: center;
+  margin: 0;
+}
+
+/* Mobile: three cards visible in one compact row */
+@media (max-width: 760px) {
+  .spread-composition[data-mode="spread"][data-count="2"],
+  .spread-composition[data-mode="spread"][data-count="3"] {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-auto-flow: row;
+    gap: 16px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .spread-composition[data-mode="spread"] .paid-spread-cards {
+    display: grid;
+    width: 100%;
+    grid-column: 1;
+    grid-row: 1;
+    grid-auto-flow: unset;
+    grid-auto-columns: unset;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: center;
+    align-items: start;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    transform: none !important;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="2"] .paid-spread-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .spread-composition[data-mode="spread"] .paid-spread-cards .spread-slot {
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: unset;
+  }
+
+  .spread-composition[data-mode="spread"] .paid-spread-cards .slot-3d-box {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .spread-composition[data-mode="spread"] .paid-spread-reading {
+    position: relative;
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    transform: none;
+  }
+
+  .spread-composition[data-mode="spread"] .paid-spread-panel {
+    width: 100%;
+    max-height: none;
+    padding: 20px 16px;
+    overflow: visible;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -6942,7 +7136,9 @@ document.addEventListener('click', (e) => {
       const comp = $('#spreadComposition');
       // Composition uses paid-reading layout for both free and paid spreads
       comp.dataset.count = String(count);
-      comp.dataset.mode = isReadingLayout ? 'paid-reading' : mode;
+      comp.dataset.mode = isReadingLayout
+  ? (isPaid || count === 1 ? 'paid-reading' : 'spread')
+  : mode;
       comp.classList.remove('is-paid-spread-open');
 
       const modalCard = $('#spreadModalCard');
