@@ -2207,14 +2207,69 @@ box-shadow:
     align-items: stretch;
   }
 }
-    /* Three-card spread — keep cards in normal flow above the reading */
+    /* Three-card spread — prevent interpretation plate from covering cards.
+   Cause: free modal z-index 1130 sits ABOVE the WebGL canvas (1125), so any
+   opaque plate that shares vertical space with card slots paints over the 3D
+   cards. Keep cards at natural height, plate clamped below with a safe gap. */
 @media (min-width: 761px) {
+  .spread-composition[data-mode="paid-reading"][data-count="3"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    gap: 32px !important;
+    align-content: start !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
-    margin-top: 0;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    margin: 0 auto !important;
+    padding-bottom: 20px !important;
+    width: 100% !important;
+    max-width: 1260px !important;
+    justify-content: center !important;
+    align-items: end !important;
+    transform: none !important;
+  }
+
+  /* Same size as paid 3-card spread */
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box {
+    width: 100% !important;
+    max-width: 420px !important;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards {
+    padding-bottom: 28px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-panel {
+    max-height: min(32vh, 300px) !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
   }
 }
-    /* Premium interpretation panel — three cards only */
 
+/* Premium interpretation panel — three cards only */
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
   width: 100%;
   align-items: center;
@@ -2223,8 +2278,6 @@ box-shadow:
 
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel {
   width: min(100%, 1250px);
-  max-height: none;
-  overflow-y: visible;
   box-sizing: border-box;
   padding: 34px clamp(24px, 4vw, 46px);
 
@@ -2252,8 +2305,8 @@ box-shadow:
 @media (max-width: 760px) {
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel {
     width: 100%;
-    max-height: none;
-    overflow-y: visible;
+    max-height: min(45vh, 320px);
+    overflow-y: auto;
     padding: 24px 20px;
     border-radius: 16px;
   }
@@ -2270,17 +2323,17 @@ box-shadow:
 .spread-modal[data-mode="spread"] {
   display: flex;
   flex-direction: column;
+  max-height: 92vh;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
-.spread-modal[data-mode="spread"] .spread-modal-head { order: 0; }
-.spread-modal[data-mode="spread"] .spread-modal-actions { order: 1; }
-.spread-modal[data-mode="spread"] .spread-composition { order: 2; }
-.spread-modal[data-mode="spread"] .modal-close-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  float: none;
+.spread-modal[data-mode="spread"] .spread-modal-head {
+  order: 0;
+  flex-shrink: 0;
 }
 .spread-modal[data-mode="spread"] .spread-modal-actions {
+  order: 1;
+  flex-shrink: 0;
   position: relative;
   z-index: 10;
   display: flex;
@@ -2289,6 +2342,18 @@ box-shadow:
   justify-content: center;
   flex-wrap: wrap;
   margin: 0 auto 18px;
+}
+.spread-modal[data-mode="spread"] .spread-composition {
+  order: 2;
+  flex: 0 0 auto;
+  min-height: 0;
+}
+.spread-modal[data-mode="spread"] .modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  float: none;
+  z-index: 12;
 }
 .spread-modal[data-mode="spread"] .spread-modal-actions[hidden] {
   display: none !important;
@@ -2983,7 +3048,7 @@ box-shadow:
 
       /* Three cards */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
-        margin-top: 0px;
+        margin-top: -16px;
         grid-template-columns: repeat(3, minmax(0, 200px));
         justify-content: center;
         gap: 12px;
