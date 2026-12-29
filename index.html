@@ -7017,13 +7017,16 @@ document.addEventListener('click', (e) => {
           `;
         }
 
-        // Free multi: stack each card's reading in the shared glass panel
-        return cardsList.map((c, i) => `
-          <div class="pushup-card is-revealed" style="opacity:1;transform:none;padding:0 0 ${i < cardsList.length - 1 ? '16px' : '0'};border-bottom:${i < cardsList.length - 1 ? '1px solid rgba(168,137,83,.18)' : '0'};margin:0;background:transparent;box-shadow:none;border-radius:0;">
-            ${freeCardBodyHtml(c)}
-          </div>
-        `).join('');
-      }
+        // Free multi: use the same outer content wrapper as paid readings
+return `
+  <div class="paid-spread-result">
+    ${cardsList.map((c, i) => `
+      <div class="pushup-card is-revealed" style="opacity:1;transform:none;padding:0 0 ${i < cardsList.length - 1 ? '16px' : '0'};border-bottom:${i < cardsList.length - 1 ? '1px solid rgba(168,137,83,.18)' : '0'};margin:0;background:transparent;box-shadow:none;border-radius:0;">
+        ${freeCardBodyHtml(c)}
+      </div>
+    `).join('')}
+  </div>
+`;
 
       comp.innerHTML = `
   ${multiReading ? '<div class="paid-spread-cards">' : ''}
