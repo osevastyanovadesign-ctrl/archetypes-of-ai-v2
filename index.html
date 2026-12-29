@@ -2293,7 +2293,20 @@ box-shadow:
 .spread-modal[data-mode="spread"] .spread-modal-actions[hidden] {
   display: none !important;
 }
+/* Free 3-card spread — add space before interpretation */
+.spread-modal[data-mode="spread"]
+.spread-composition[data-count="3"]
+.paid-spread-reading {
+  margin-top: 48px;
+}
 
+@media (max-width: 760px) {
+  .spread-modal[data-mode="spread"]
+  .spread-composition[data-count="3"]
+  .paid-spread-reading {
+    margin-top: 16px;
+  }
+}
 /* =====================================================================
        MOBILE / TABLET — unified reading layout (free + paid)
        Theme colors preserved; stacking & card sizes fixed for phones
