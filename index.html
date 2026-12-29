@@ -5003,6 +5003,256 @@ box-shadow:
     padding: 20px 18px !important;
   }
 }
+
+/* =====================================================================
+   UNIFIED SPREAD MODAL SYSTEM
+   Single source of truth for free + paid, desktop + mobile.
+   Overrides earlier layered rules; does not touch 3D JS.
+   ===================================================================== */
+
+.spread-modal {
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.spread-modal::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+.spread-modal-head { order: 0; flex-shrink: 0; }
+.spread-modal .modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 12;
+}
+
+/* Free: desktop actions ABOVE cards */
+.spread-modal[data-mode="spread"] .spread-modal-actions {
+  order: 1;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto 18px;
+}
+.spread-modal[data-mode="spread"] .spread-composition {
+  order: 2;
+  flex: 0 0 auto;
+  min-height: 0;
+}
+.spread-modal[data-mode="spread"] .spread-modal-actions[hidden] {
+  display: none !important;
+}
+
+/* Composition: cards row 1, panel row 2 */
+.spread-composition[data-mode="paid-reading"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 18px;
+  width: 100%;
+  align-items: start;
+  justify-items: stretch;
+}
+.spread-composition[data-mode="paid-reading"] .paid-spread-cards {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  width: 100%;
+  overflow: visible;
+}
+.spread-composition[data-mode="paid-reading"] .paid-spread-reading {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.spread-composition[data-mode="paid-reading"] .paid-spread-panel {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Desktop sizes + 3-card panel clamp */
+@media (min-width: 761px) {
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box {
+    width: min(28vw, 420px);
+    max-width: 420px;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-panel {
+    max-height: min(32vh, 300px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel::-webkit-scrollbar {
+    display: none;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .slot-3d-box {
+    width: min(32vw, 380px);
+    max-width: 380px;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+    width: min(36vw, 420px);
+    max-width: 420px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .spread-modal {
+    max-height: 94vh !important;
+    padding: 12px 10px 24px !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-composition { order: 1 !important; }
+  .spread-modal[data-mode="spread"] .spread-modal-actions {
+    order: 2 !important;
+    margin: 14px auto 0 !important;
+  }
+
+  .spread-composition[data-mode="paid-reading"],
+  .spread-composition[data-mode="paid-reading"][data-count="1"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+  }
+  .spread-composition[data-mode="paid-reading"] .paid-spread-cards { order: 1 !important; width: 100% !important; }
+  .spread-composition[data-mode="paid-reading"] .paid-spread-reading {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+  .spread-composition[data-mode="paid-reading"] .paid-spread-panel,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-panel {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    padding: 18px 16px !important;
+  }
+  .reading-body.is-clamped { max-height: none !important; overflow: visible !important; }
+  .reading-body.is-clamped::after,
+  .reading-expand { display: none !important; }
+
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+    width: min(72vw, 280px) !important;
+    max-width: 280px !important;
+  }
+
+  /* 2-card hero pair */
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards {
+    display: block !important;
+    position: relative !important;
+    height: min(58vw, 340px) !important;
+    min-height: 280px !important;
+    overflow: visible !important;
+    gap: 0 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    flex: none !important;
+    pointer-events: none !important;
+    background: transparent !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot[data-slot="0"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="0"] {
+    transform: translate(calc(-50% - 22vw), -50%) rotate(-9deg) !important;
+    z-index: 2 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot[data-slot="1"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="1"] {
+    transform: translate(calc(-50% + 22vw), -50%) rotate(9deg) !important;
+    z-index: 2 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(44vw, 168px) !important;
+    max-width: 168px !important;
+    pointer-events: auto !important;
+  }
+
+  /* 3-card hero fan */
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+    display: block !important;
+    position: relative !important;
+    height: min(62vw, 360px) !important;
+    min-height: 300px !important;
+    overflow: visible !important;
+    gap: 0 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    flex: none !important;
+    pointer-events: none !important;
+    background: transparent !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] {
+    transform: translate(calc(-50% - 30vw), -46%) rotate(-12deg) !important;
+    z-index: 1 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] {
+    transform: translate(-50%, -52%) rotate(1deg) scale(1.06) !important;
+    z-index: 3 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] {
+    transform: translate(calc(-50% + 30vw), -46%) rotate(12deg) !important;
+    z-index: 2 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] .slot-3d-box {
+    width: min(36vw, 136px) !important;
+    max-width: 136px !important;
+    pointer-events: auto !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] .slot-3d-box {
+    width: min(46vw, 172px) !important;
+    max-width: 172px !important;
+    pointer-events: auto !important;
+  }
+
+  .spread-modal-actions .button,
+  .mode-button { min-height: 44px !important; }
+}
+/* ===== end UNIFIED SPREAD MODAL SYSTEM ===== */
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
