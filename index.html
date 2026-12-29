@@ -2293,18 +2293,20 @@ box-shadow:
 .spread-modal[data-mode="spread"] .spread-modal-actions[hidden] {
   display: none !important;
 }
-/* Free 3-card spread — add space before interpretation */
+/* Free 3-card spread — move interpretation below the cards */
 .spread-modal[data-mode="spread"]
 .spread-composition[data-count="3"]
 .paid-spread-reading {
-  margin-top: 140px;
+  position: relative;
+  top: 140px;
+  margin-top: 0;
 }
 
 @media (max-width: 760px) {
   .spread-modal[data-mode="spread"]
   .spread-composition[data-count="3"]
   .paid-spread-reading {
-    margin-top: 16px;
+    top: 16px;
   }
 }
 /* =====================================================================
