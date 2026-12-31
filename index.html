@@ -5013,9 +5013,8 @@ box-shadow:
   }
 }
   
-/* === MOBILE SPREAD CLUSTER: 2 & 3 cards tight, full card visible, reading below === */
+/* === MOBILE SPREAD CLUSTER: 2 & 3 side-by-side, no overlap clip === */
 @media (max-width: 760px) {
-  /* Modal + composition must not clip 3D cards */
   .spread-modal[data-mode="spread"],
   .spread-modal[data-mode="paid-reading"],
   .spread-composition,
@@ -5027,94 +5026,108 @@ box-shadow:
     overflow: visible !important;
   }
 
-  /* Card host: tall enough for 9:16 cards + rotation; no opaque fill (WebGL is under modal) */
+  /*
+    Critical: do NOT absolute-stack + CSS-rotate slots on mobile.
+    WebGL is scissored to each .slot-3d-box; overlapping DOM boxes
+    of the "upper" card cut off the lower card's pixels.
+    Keep a simple flex row — full card visible, reading below.
+  */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards,
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards,
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards,
   .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards {
-    display: block !important;
-    position: relative !important;
-    width: min(100%, 360px) !important;
-    max-width: 360px !important;
-    /* width 148 → height ~263; rotation needs extra room */
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
     height: auto !important;
-    min-height: min(72vw, 340px) !important;
+    min-height: 0 !important;
     margin: 0 auto !important;
-    padding: 12px 0 28px !important;
+    padding: 8px 4px 16px !important;
+    position: relative !important;
     overflow: visible !important;
     background: transparent !important;
     transform: none !important;
+    grid-template-columns: none !important;
     grid-auto-flow: unset !important;
     grid-auto-columns: unset !important;
-    grid-template-columns: none !important;
-    gap: 0 !important;
     scroll-snap-type: none !important;
   }
 
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot,
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot,
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot {
-    position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
-    margin: 0 !important;
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards .spread-slot {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
     width: auto !important;
-    display: block !important;
-    pointer-events: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    pointer-events: auto !important;
     overflow: visible !important;
     background: transparent !important;
+    z-index: auto !important;
   }
 
-  /* 2 cards — close pair */
+  /* neutralize per-slot absolute angles from older mobile rules */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot[data-slot="0"],
-  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="0"] {
-    transform: translate(calc(-50% - 15vw), -50%) rotate(-7deg) !important;
-    z-index: 2 !important;
-  }
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot[data-slot="1"],
-  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="1"] {
-    transform: translate(calc(-50% + 15vw), -50%) rotate(7deg) !important;
-    z-index: 2 !important;
-  }
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box {
-    width: min(40vw, 148px) !important;
-    max-width: 148px !important;
-    margin: 0 !important;
-    pointer-events: auto !important;
-    position: relative !important;
-    overflow: visible !important;
-  }
-
-  /* 3 cards — tight fan; taller host */
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards,
-  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards {
-    width: min(100%, 380px) !important;
-    max-width: 380px !important;
-    min-height: min(74vw, 360px) !important;
-    padding: 14px 0 32px !important;
-  }
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] {
-    transform: translate(calc(-50% - 20vw), -50%) rotate(-10deg) !important;
-    z-index: 1 !important;
-  }
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] {
-    transform: translate(-50%, -50%) rotate(0deg) !important;
-    z-index: 3 !important;
-  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="0"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="1"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"],
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] {
-    transform: translate(calc(-50% + 20vw), -50%) rotate(10deg) !important;
-    z-index: 1 !important;
-  }
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .slot-3d-box {
-    width: min(32vw, 128px) !important;
-    max-width: 128px !important;
-    margin: 0 !important;
-    pointer-events: auto !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
     position: relative !important;
-    overflow: visible !important;
+    z-index: auto !important;
   }
 
-  /* Reading always under the cluster — never over card rects */
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(42vw, 150px) !important;
+    max-width: 150px !important;
+    margin: 0 !important;
+    position: relative !important;
+    overflow: visible !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(30vw, 118px) !important;
+    max-width: 118px !important;
+    margin: 0 !important;
+    position: relative !important;
+    overflow: visible !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+  }
+
+  /* also kill nested rules that set sizes on [data-slot] .slot-3d-box */
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] .slot-3d-box {
+    width: min(30vw, 118px) !important;
+    max-width: 118px !important;
+    transform: none !important;
+  }
+
+  /* Reading under cards */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading,
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading,
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading,
@@ -5126,13 +5139,12 @@ box-shadow:
     width: 100% !important;
     max-width: 100% !important;
     transform: none !important;
-    margin: 4px 0 0 !important;
+    margin: 8px 0 0 !important;
     padding: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     background: transparent !important;
-    z-index: 1 !important;
   }
 
   .spread-composition[data-mode="paid-reading"] .paid-spread-panel[hidden] {
@@ -5146,10 +5158,9 @@ box-shadow:
     max-height: none !important;
     left: auto !important;
     top: auto !important;
-    margin-top: 8px !important;
   }
 
-  /* 1 card: no desktop side-shift; full card visible */
+  /* 1 card stack */
   .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot,
   .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open {
     transform: none !important;
@@ -5172,14 +5183,11 @@ box-shadow:
     top: auto !important;
     transform: none !important;
   }
-  .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card {
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
     position: relative !important;
     left: auto !important;
     top: auto !important;
     width: 100% !important;
-    max-width: 100% !important;
-  }
-  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
     opacity: 1 !important;
     pointer-events: auto !important;
     padding: 18px 16px !important;
