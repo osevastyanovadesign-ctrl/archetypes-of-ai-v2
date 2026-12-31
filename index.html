@@ -5195,6 +5195,64 @@ box-shadow:
   }
 }
 
+
+/* --- Compact curtain (mobile): short stage, then full deck after open --- */
+@media (max-width: 760px) {
+  /* While curtain is in DOM / playing — section is a compact stage, not full deck height */
+  .deck-section:has(#deckCurtain),
+  .deck-section.curtain-playing {
+    max-height: min(70dvh, 520px) !important;
+    min-height: min(70dvh, 520px) !important;
+    overflow: hidden !important;
+  }
+  .deck-section:has(#deckCurtain) .deck-workspace,
+  .deck-section.curtain-playing .deck-workspace {
+    /* hide layout bulk under the veil without changing final deck metrics */
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .deck-curtain {
+    position: absolute !important;
+    inset: 0 !important;
+    padding: 28px 20px !important;
+    justify-content: center !important;
+  }
+  .curtain-copy > .eyebrow {
+    margin-bottom: 14px !important;
+    font-size: 11px !important;
+  }
+  .curtain-title {
+    font-size: clamp(34px, 9.5vw, 52px) !important;
+    line-height: 1.08 !important;
+    margin: 0 0 18px !important;
+    letter-spacing: 0.04em !important;
+  }
+  .curtain-skip {
+    margin-top: 18px !important;
+  }
+}
+
+/* Modal open: do not scroll the page behind; only modal content scrolls */
+.modal-overlay.open {
+  overscroll-behavior: none;
+  touch-action: none;
+}
+.modal-overlay.open .spread-modal,
+.modal-overlay.open .dialog-card,
+.modal-overlay.open .reading-dialog {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+html.modal-scroll-lock,
+html.modal-scroll-lock body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -6412,6 +6470,30 @@ const DIRECTIONS = [
     let fanOrder = [...cards];
     let modalReturnFocus = null;
     let modalOpen = false;
+    function lockModalScroll() {
+      if (document.documentElement.classList.contains('modal-scroll-lock')) return;
+      const y = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add('modal-scroll-lock');
+      document.body.dataset.modalScrollY = String(y);
+      document.body.style.top = `-${y}px`;
+      document.body.style.position = 'fixed';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    }
+    function unlockModalScroll() {
+      if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
+      const y = Number(document.body.dataset.modalScrollY || 0);
+      document.documentElement.classList.remove('modal-scroll-lock');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      delete document.body.dataset.modalScrollY;
+      window.scrollTo(0, y);
+    }
+
     let modalMode = 'browse';
 
     let renderer, scene, camera, raycaster, deckGroup, backMaterial, dimBackMaterial, edgeMaterial, blankFrontMaterial, cardGeometry, faceGeometry, cardShape;
@@ -7506,6 +7588,7 @@ document.addEventListener('click', (e) => {
       modalReturnFocus = origin || document.activeElement;
       modalMode = mode;
       modalOpen = true;
+      lockModalScroll();
 
       if (modalScene) {
         modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
@@ -7861,6 +7944,7 @@ if (paidSpreadToggle) {
       modalTimers.forEach((id) => clearTimeout(id));
       modalTimers = [];
       modalOpen = false;
+      unlockModalScroll();
       if (modalRaf) {
         cancelAnimationFrame(modalRaf);
         modalRaf = 0;
