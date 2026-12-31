@@ -5335,6 +5335,35 @@ box-shadow:
     transform: none !important;
   }
 }
+    /* MOBILE CURTAIN — COMPACT SIZE */
+@media (max-width: 760px) {
+  .deck-curtain {
+    inset: 0 0 auto 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 28px 16px 30px !important;
+    align-items: center !important;
+  }
+
+  .curtain-copy {
+    width: 100% !important;
+  }
+
+  .curtain-copy > .eyebrow {
+    font-size: 9px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .curtain-title {
+    font-size: clamp(32px, 9vw, 44px) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .curtain-skip {
+    margin-top: 10px !important;
+  }
+}
 
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
