@@ -4317,7 +4317,7 @@ box-shadow:
         padding: clamp(24px, 6vh, 48px) 20px;
         z-index: 20 !important;
       }
-      /* While curtain plays — hide deck so it cannot peek out */
+      /* While curtain plays — hide deck/controls so nothing peeks out */
       .deck-section.curtain-playing .canvas-scroll,
       .deck-section.curtain-playing .deck-stage-shell,
       .deck-section.curtain-playing .deck-bottom,
@@ -4326,7 +4326,7 @@ box-shadow:
         visibility: hidden !important;
         pointer-events: none !important;
       }
-      /* During curtain: clip section; after open: full deck, buttons below */
+      /* Clip only while curtain is up; after cleanup class is removed → full deck */
       .deck-section{
         overflow: hidden !important;
         padding-bottom: 28px !important;
@@ -4336,12 +4336,12 @@ box-shadow:
       }
       .deck-section.curtain-playing .deck-stage-shell,
       .deck-section.curtain-playing .stage-shell,
-      .deck-section.curtain-playing .canvas-scroll{
+      .deck-section.curtain-playing .canvas-scroll {
         overflow: hidden !important;
       }
       .deck-section:not(.curtain-playing) .deck-stage-shell,
       .deck-section:not(.curtain-playing) .stage-shell,
-      .deck-section:not(.curtain-playing) .canvas-scroll{
+      .deck-section:not(.curtain-playing) .canvas-scroll {
         overflow: visible !important;
         max-height: none !important;
       }
@@ -4351,7 +4351,6 @@ box-shadow:
       }
       .canvas-scroll canvas{
         max-height: none !important;
-        /* width/height set by Three.js layoutFan — do not override */
       }
       .spread-modal-actions .button,
       .deck-controls .button,
@@ -6016,7 +6015,7 @@ closeBtn: 'Закрыть',
           }
           return best;
         };
-        // 78 cards: more cols on phones → fewer rows, full fan fits without crop
+        // 78 cards: more cols on phones → fewer rows, full fan visible without crop
         const preferred = mobile ? 8 : (availableWidth >= 1100 ? 13 : 10);
         const cols = pickCols(preferred, Math.max(1, count));
         const stepX = mobile ? 0.90 : 1.18;
@@ -6112,6 +6111,7 @@ if (deckBoostyOption) {
       const cleanup = () => {
         if (finished) return;
         finished = true;
+        deckSection.classList.remove('curtain-playing');
         curtain.remove();
         window.archetypesDeckReady = null;
       };
