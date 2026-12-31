@@ -5098,8 +5098,8 @@ box-shadow:
 
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
-    width: min(42vw, 150px) !important;
-    max-width: 150px !important;
+    width: min(46vw, 176px) !important;
+    max-width: 176px !important;
     margin: 0 !important;
     position: relative !important;
     overflow: visible !important;
@@ -5109,8 +5109,8 @@ box-shadow:
 
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .slot-3d-box,
   .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
-    width: min(30vw, 118px) !important;
-    max-width: 118px !important;
+    width: min(30.5vw, 124px) !important;
+    max-width: 124px !important;
     margin: 0 !important;
     position: relative !important;
     overflow: visible !important;
@@ -5122,8 +5122,8 @@ box-shadow:
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] .slot-3d-box,
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] .slot-3d-box,
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] .slot-3d-box {
-    width: min(30vw, 118px) !important;
-    max-width: 118px !important;
+    width: min(30.5vw, 124px) !important;
+    max-width: 124px !important;
     transform: none !important;
   }
 
@@ -5250,86 +5250,136 @@ html.modal-scroll-lock,
 html.modal-scroll-lock body {
   overflow: hidden !important;
   overscroll-behavior: none !important;
-  touch-action: none !important;
   height: 100% !important;
 }
 html.modal-scroll-lock body {
   position: fixed !important;
   width: 100% !important;
+  /* do NOT set touch-action:none here — it blocks scrolling inside the modal on iOS */
+}
+.modal-overlay.open {
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+.modal-overlay.open .spread-modal,
+.modal-overlay.open #spreadModalCard,
+.modal-overlay.open .paid-spread-panel,
+.modal-overlay.open .pushup-card.is-revealed,
+.modal-overlay.open .dialog-card {
+  touch-action: pan-y !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.modal-overlay.open .spread-modal {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  max-height: min(92dvh, 92vh) !important;
 }
 
 
-/* Interpretation collapse control — bottom of text block, not top */
+/* Collapse control under interpretation text — layout only, original button look */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
-  display: flex !important;
-  flex-direction: column !important;
+  display: flex;
+  flex-direction: column;
 }
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card .reading-toggle {
-  order: 999 !important;
-  align-self: center !important;
-  margin: 16px 0 0 !important;
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  transform: none !important;
-}
-.spread-composition[data-mode="paid-reading"] .paid-spread-panel {
-  display: flex !important;
-  flex-direction: column !important;
+  order: 999;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  transform: none;
+  margin-top: 14px;
 }
 .spread-composition[data-mode="paid-reading"] .paid-spread-panel .reading-toggle,
 .spread-composition[data-mode="paid-reading"] .paid-spread-panel .paid-spread-toggle {
-  order: 999 !important;
-  align-self: center !important;
-  margin: 16px 0 0 !important;
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  transform: none !important;
+  order: 999;
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  margin-top: 14px;
 }
 
 
-/* Mobile only: tap card to zoom (3D stays); double-tap flips. Desktop unchanged. */
+/* Mobile only: tap = zoom, second tap = restore; other cards fully hidden. Desktop unchanged. */
 @media (max-width: 760px) {
+  /* Max size in row for 2 cards */
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(46vw, 176px) !important;
+    max-width: 176px !important;
+  }
+  /* Max size in row for 3 cards */
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(30.5vw, 124px) !important;
+    max-width: 124px !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+    gap: 8px !important;
+  }
+
+  /* Zoom focus: only the tapped card visible, large */
   .spread-composition.has-card-zoom .spread-slot:not(.is-card-zoom) {
-    opacity: 0.38;
-    transition: opacity 0.35s ease;
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
   }
-  .spread-composition .spread-slot.is-card-zoom {
-    position: relative;
-    z-index: 20;
-  }
-  .spread-composition .spread-slot.is-card-zoom .slot-3d-box {
-    width: min(78vw, 300px) !important;
-    max-width: 300px !important;
-    transform: scale(1.02);
-    transition: width 0.35s cubic-bezier(0.22, 0.8, 0.25, 1), max-width 0.35s cubic-bezier(0.22, 0.8, 0.25, 1), transform 0.35s ease;
-    filter: drop-shadow(0 18px 36px rgba(40, 39, 37, 0.28));
-  }
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .spread-slot.is-card-zoom .slot-3d-box,
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .spread-slot.is-card-zoom .slot-3d-box {
-    width: min(78vw, 300px) !important;
-    max-width: 300px !important;
-  }
-  /* When zoomed, stack focused card above the row */
   .spread-composition.has-card-zoom .paid-spread-cards {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    min-height: min(88vw, 420px) !important;
-  }
-  .spread-composition.has-card-zoom .spread-slot:not(.is-card-zoom) {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    overflow: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+    justify-content: center !important;
+    min-height: min(90vw, 440px) !important;
   }
   .spread-composition.has-card-zoom .spread-slot.is-card-zoom {
     position: relative !important;
     margin: 0 auto !important;
+    z-index: 20 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .spread-composition.has-card-zoom .spread-slot.is-card-zoom .slot-3d-box {
+    width: min(82vw, 320px) !important;
+    max-width: 320px !important;
+    transition: width 0.35s cubic-bezier(0.22, 0.8, 0.25, 1), max-width 0.35s ease;
+    filter: drop-shadow(0 18px 36px rgba(40, 39, 37, 0.28));
+  }
+}
+
+
+/* Smooth deck appearance after curtain */
+@media (max-width: 760px) {
+  .deck-section .deck-workspace,
+  .deck-section .deck-stage-shell,
+  .deck-section .canvas-scroll,
+  .deck-section .deck-bottom,
+  .deck-section .deck-modes-shell {
+    transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+  .deck-section.curtain-playing .deck-workspace,
+  .deck-section.curtain-playing .deck-stage-shell,
+  .deck-section.curtain-playing .canvas-scroll,
+  .deck-section.curtain-playing .deck-bottom,
+  .deck-section:has(#deckCurtain) .deck-workspace {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-workspace,
+  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-stage-shell,
+  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .canvas-scroll,
+  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-bottom,
+  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-modes-shell {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -6562,16 +6612,19 @@ const DIRECTIONS = [
       document.body.style.width = '100%';
       document.body.style.overflow = 'hidden';
       document.documentElement.style.overflow = 'hidden';
+      // Block page scroll only; allow pan inside modal panels (interpretation / cards area)
       if (!window.__modalScrollGuards) {
-        const allow = (t) => t && t.closest && t.closest('.spread-modal, .dialog-card, .reading-dialog, .modal-overlay .feedback-form-card');
+        const scrollRoot = (t) => t && t.closest && t.closest(
+          '.spread-modal, .dialog-card, .reading-dialog, #spreadModalCard, .paid-spread-panel, .pushup-card, .modal-overlay.open'
+        );
         window.__modalTouchGuard = (e) => {
           if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
-          if (allow(e.target)) return;
+          if (scrollRoot(e.target)) return; // let modal / reading scroll
           e.preventDefault();
         };
         window.__modalWheelGuard = (e) => {
           if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
-          if (allow(e.target)) return;
+          if (scrollRoot(e.target)) return;
           e.preventDefault();
         };
         document.addEventListener('touchmove', window.__modalTouchGuard, { passive: false });
