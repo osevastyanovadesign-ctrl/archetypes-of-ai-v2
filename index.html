@@ -3669,10 +3669,10 @@ box-shadow:
       }
       .canvas-scroll{
         min-height: 240px;
-        max-height: none;
+        max-height: 52vh;
       }
       .canvas-scroll canvas{
-        max-height: none;
+        max-height: 52vh;
       }
 
       /* Spreads: never clip; reading always under cards */
@@ -4317,39 +4317,29 @@ box-shadow:
         padding: clamp(24px, 6vh, 48px) 20px;
         z-index: 20 !important;
       }
-      /* While curtain plays — hide deck/controls so nothing peeks out */
+      /* While curtain plays — hide deck so it cannot peek out */
       .deck-section.curtain-playing .canvas-scroll,
-      .deck-section.curtain-playing .deck-stage-shell,
-      .deck-section.curtain-playing .deck-bottom,
-      .deck-section.curtain-playing .deck-controls {
+      .deck-section.curtain-playing .deck-stage-shell {
         opacity: 0 !important;
         visibility: hidden !important;
         pointer-events: none !important;
       }
+      /* Deck not cropped; controls AFTER the fan */
       .deck-section{
-        overflow: hidden !important;
+        overflow: hidden !important; /* clip any overflow under curtain */
         padding-bottom: 28px !important;
       }
       .deck-section:not(.curtain-playing) {
         overflow: visible !important;
       }
-      .deck-section.curtain-playing .deck-stage-shell,
-      .deck-section.curtain-playing .stage-shell,
-      .deck-section.curtain-playing .canvas-scroll {
+      .deck-stage-shell,
+.stage-shell,
+.canvas-scroll{
         overflow: hidden !important;
       }
-      .deck-section:not(.curtain-playing) .deck-stage-shell,
-      .deck-section:not(.curtain-playing) .stage-shell,
-      .deck-section:not(.curtain-playing) .canvas-scroll {
-        overflow: visible !important;
-        max-height: none !important;
-      }
       .canvas-scroll{
-        margin-bottom: 12px;
-        max-height: none !important;
-      }
-      .canvas-scroll canvas{
-        max-height: none !important;
+        margin-bottom: 8px;
+        max-height: 52vh !important;
       }
       .spread-modal-actions .button,
       .deck-controls .button,
@@ -6014,18 +6004,17 @@ closeBtn: 'Закрыть',
           }
           return best;
         };
-        // Compact layered fan: overlapping rows, brick stagger, no orphans
-        const preferred = mobile ? 8 : (availableWidth >= 1100 ? 13 : 11);
+        // 78 cards: 6×13 is tall on phones; prefer 7–8 cols for a shorter fan
+        const preferred = mobile ? 7 : (availableWidth >= 1100 ? 13 : 10);
         const cols = pickCols(preferred, Math.max(1, count));
-        // stepX < card width → gentle horizontal tuck; stepZ << card height → stacked rows
-        const stepX = mobile ? 0.78 : 1.02;
-        const stepZ = mobile ? 0.54 : 0.72;
-        const padTop = mobile ? 0.95 : 1.45;
-        const padBottom = mobile ? 1.05 : 1.15;
-        const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.35 + 0.08;
+        const stepX = mobile ? 0.92 : 1.18;
+        const stepZ = mobile ? 0.88 : 1.14;
+        const padTop = mobile ? 1.25 : 1.9;
+        const padBottom = mobile ? 1.1 : 1.05;
+        const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.12 + 0.1;
         const pixelScale = mobile
-          ? Math.min(62, availableWidth / (gridWidth + 0.4))
-          : Math.min(92, availableWidth / (gridWidth + 0.7));
+          ? Math.min(58, availableWidth / (gridWidth + 0.65))
+          : Math.min(86, availableWidth / (gridWidth + 0.9));
         const rows = Math.max(1, Math.ceil(count / cols));
         const worldHeight = (rows - 1) * stepZ + CARD_H + padTop + padBottom;
         const height = Math.ceil(worldHeight * pixelScale + (mobile ? 12 : 0));
@@ -6111,7 +6100,6 @@ if (deckBoostyOption) {
       const cleanup = () => {
         if (finished) return;
         finished = true;
-        deckSection.classList.remove('curtain-playing');
         curtain.remove();
         window.archetypesDeckReady = null;
       };
@@ -9022,7 +9010,7 @@ openSpreadModal([...pickedCards], {
             ? new THREE.Quaternion().setFromAxisAngle(flipAxis, Math.PI).multiply(homeQuaternion)
             : homeQuaternion;
 
-          let targetX = d.home.x, targetZ = d.home.z, targetLift = d.picked ? 0.95 : (d.hover ? 0.3 : 0), targetScale = d.picked ? 1.28 : (d.hover ? 1.06 : 1 - 0.02 * (1 - ease));
+          let targetX = d.home.x, targetZ = d.home.z, targetLift = d.picked ? 0.68 : (d.hover ? 0.22 : 0), targetScale = d.picked ? 1.1 : (d.hover ? 1.028 : 1 - 0.025 * (1 - ease));
           if (isBrowseFocus) {
             const focusScale = 2.45;
             const estLift = CARD.height * Math.max(0.85, focusScale * 0.42);
@@ -9167,17 +9155,14 @@ openSpreadModal([...pickedCards], {
         const inRow = index - row * cols;
         const count = Math.min(cols, order.length - row * cols);
         const seed = [...card.id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
-        const noiseX = ((seed % 997) / 996 - 0.5) * (mobile ? 0.014 : 0.022);
-        const noiseZ = (((seed >>> 8) % 991) / 990 - 0.5) * (mobile ? 0.016 : 0.02);
-        const angle = (((seed >>> 16) % 997) / 996 - 0.5) * (mobile ? 0.04 : 0.05);
-        // Brick stagger: every other row shifts half a step for a woven table look
-        const brick = (row % 2 ? stepX * 0.42 : 0);
-        const x = (inRow - (count - 1) / 2) * stepX + brick + noiseX;
+        const noiseX = ((seed % 997) / 996 - 0.5) * (mobile ? 0.025 : 0.04);
+        const noiseZ = (((seed >>> 8) % 991) / 990 - 0.5) * 0.03;
+        const angle = (((seed >>> 16) % 997) / 996 - 0.5) * (mobile ? 0.06 : 0.07);
+        const x = (inRow - (count - 1) / 2) * stepX + (row % 2 ? stepX * 0.12 : 0) + noiseX;
         const z = (row - (rows - 1) / 2) * stepZ + zCenterOffset + noiseZ;
         const d = mesh.userData;
         d.card = card;
-        // Slight depth stack per row so overlaps read as layers, not flat collision
-        d.home = { x, y: 0.03 + row * 0.028, z };
+        d.home = { x, y: 0.04 + row * 0.085, z };
         d.homeRot = angle;
         d.hover = false;
         d.picked = false;
