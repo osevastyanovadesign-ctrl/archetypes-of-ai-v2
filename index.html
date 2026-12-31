@@ -3669,10 +3669,10 @@ box-shadow:
       }
       .canvas-scroll{
         min-height: 240px;
-        max-height: 52vh;
+        max-height: none;
       }
       .canvas-scroll canvas{
-        max-height: 52vh;
+        max-height: none;
       }
 
       /* Spreads: never clip; reading always under cards */
@@ -4319,27 +4319,39 @@ box-shadow:
       }
       /* While curtain plays — hide deck so it cannot peek out */
       .deck-section.curtain-playing .canvas-scroll,
-      .deck-section.curtain-playing .deck-stage-shell {
+      .deck-section.curtain-playing .deck-stage-shell,
+      .deck-section.curtain-playing .deck-bottom,
+      .deck-section.curtain-playing .deck-controls {
         opacity: 0 !important;
         visibility: hidden !important;
         pointer-events: none !important;
       }
-      /* Deck not cropped; controls AFTER the fan */
+      /* During curtain: clip section; after open: full deck, buttons below */
       .deck-section{
-        overflow: hidden !important; /* clip any overflow under curtain */
+        overflow: hidden !important;
         padding-bottom: 28px !important;
       }
       .deck-section:not(.curtain-playing) {
         overflow: visible !important;
       }
-      .deck-stage-shell,
-.stage-shell,
-.canvas-scroll{
+      .deck-section.curtain-playing .deck-stage-shell,
+      .deck-section.curtain-playing .stage-shell,
+      .deck-section.curtain-playing .canvas-scroll{
         overflow: hidden !important;
       }
+      .deck-section:not(.curtain-playing) .deck-stage-shell,
+      .deck-section:not(.curtain-playing) .stage-shell,
+      .deck-section:not(.curtain-playing) .canvas-scroll{
+        overflow: visible !important;
+        max-height: none !important;
+      }
       .canvas-scroll{
-        margin-bottom: 8px;
-        max-height: 52vh !important;
+        margin-bottom: 12px;
+        max-height: none !important;
+      }
+      .canvas-scroll canvas{
+        max-height: none !important;
+        /* width/height set by Three.js layoutFan — do not override */
       }
       .spread-modal-actions .button,
       .deck-controls .button,
@@ -6004,16 +6016,16 @@ closeBtn: 'Закрыть',
           }
           return best;
         };
-        // 78 cards: 6×13 is tall on phones; prefer 7–8 cols for a shorter fan
-        const preferred = mobile ? 7 : (availableWidth >= 1100 ? 13 : 10);
+        // 78 cards: more cols on phones → fewer rows, full fan fits without crop
+        const preferred = mobile ? 8 : (availableWidth >= 1100 ? 13 : 10);
         const cols = pickCols(preferred, Math.max(1, count));
-        const stepX = mobile ? 0.92 : 1.18;
-        const stepZ = mobile ? 0.88 : 1.14;
-        const padTop = mobile ? 1.25 : 1.9;
-        const padBottom = mobile ? 1.1 : 1.05;
+        const stepX = mobile ? 0.90 : 1.18;
+        const stepZ = mobile ? 0.82 : 1.14;
+        const padTop = mobile ? 1.15 : 1.9;
+        const padBottom = mobile ? 1.35 : 1.05;
         const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.12 + 0.1;
         const pixelScale = mobile
-          ? Math.min(58, availableWidth / (gridWidth + 0.65))
+          ? Math.min(54, availableWidth / (gridWidth + 0.55))
           : Math.min(86, availableWidth / (gridWidth + 0.9));
         const rows = Math.max(1, Math.ceil(count / cols));
         const worldHeight = (rows - 1) * stepZ + CARD_H + padTop + padBottom;
@@ -6100,7 +6112,6 @@ if (deckBoostyOption) {
       const cleanup = () => {
         if (finished) return;
         finished = true;
-        deckSection.classList.remove('curtain-playing');
         curtain.remove();
         window.archetypesDeckReady = null;
       };
