@@ -6100,6 +6100,7 @@ if (deckBoostyOption) {
       const cleanup = () => {
         if (finished) return;
         finished = true;
+        deckSection.classList.remove('curtain-playing');
         curtain.remove();
         window.archetypesDeckReady = null;
       };
