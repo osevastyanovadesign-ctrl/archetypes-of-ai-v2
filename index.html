@@ -3838,23 +3838,24 @@ box-shadow:
   pointer-events: auto !important;
   box-sizing: border-box !important;
 }
-      /* MOBILE — clear space above the three-card spread */
+/* MOBILE — unified space and close button for all spreads */
+.spread-modal .modal-close-btn{
+  position:absolute !important;
+  float:none !important;
+  top:10px !important;
+  right:12px !important;
+  z-index:20 !important;
+}
+
+.spread-modal .spread-composition{
+  padding-top:140px !important;
+  box-sizing:border-box !important;
+}
+
 .spread-modal[data-mode="spread"] .spread-modal-head{
-  display: none !important;
+  display:none !important;
 }
-
-.spread-modal[data-mode="spread"] .spread-composition[data-count="3"]{
-  padding-top: 90px !important;
-  box-sizing: border-box !important;
-}
-
-.spread-modal[data-mode="spread"] .modal-close-btn{
-  top: 10px !important;
-  right: 12px !important;
-  z-index: 20 !important;
-}
-
-      /* Modal 3D canvas: don't leave black corner */
+    /* Modal 3D canvas: don't leave black corner */
       .spread-modal-canvas{
         background: transparent !important;
       }
@@ -7576,13 +7577,14 @@ if (readingToggle) {
   });
 }
 
-/* Shared interpretation for 2- and 3-card paid readings */
+
+/* Shared interpretation for 2- and 3-card readings */
 const paidSpreadToggle = comp.querySelector('[data-paid-spread-toggle]');
 
 if (paidSpreadToggle) {
   const paidSpreadPanel = comp.querySelector('[data-paid-spread-panel]');
   const originalParent = paidSpreadToggle.parentElement;
-  const keepToggleBelowCards = comp.dataset.count === '3';
+  let toggleInPanel = false;
 
   paidSpreadToggle.addEventListener('click', () => {
     const isOpen = paidSpreadToggle.getAttribute('aria-expanded') !== 'true';
@@ -7592,13 +7594,12 @@ if (paidSpreadToggle) {
 
     if (isOpen) {
       paidSpreadPanel.hidden = false;
-
-      if (!keepToggleBelowCards) {
-        paidSpreadPanel.appendChild(paidSpreadToggle);
-      }
+      paidSpreadPanel.appendChild(paidSpreadToggle);
+      toggleInPanel = true;
     } else {
-      if (!keepToggleBelowCards) {
+      if (toggleInPanel) {
         originalParent.insertBefore(paidSpreadToggle, paidSpreadPanel);
+        toggleInPanel = false;
       }
 
       paidSpreadPanel.hidden = true;
@@ -7614,6 +7615,7 @@ if (paidSpreadToggle) {
     scheduleModalRender();
   });
 }
+
       const hasWebGL = Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
         const boxEl = comp.querySelector(`[data-slot-idx="${i}"]`);
