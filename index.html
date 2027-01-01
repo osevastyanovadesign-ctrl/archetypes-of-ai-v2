@@ -3838,6 +3838,21 @@ box-shadow:
   pointer-events: auto !important;
   box-sizing: border-box !important;
 }
+      /* MOBILE — clear space above the three-card spread */
+.spread-modal[data-mode="spread"] .spread-modal-head{
+  display: none !important;
+}
+
+.spread-modal[data-mode="spread"] .spread-composition[data-count="3"]{
+  padding-top: 54px !important;
+  box-sizing: border-box !important;
+}
+
+.spread-modal[data-mode="spread"] .modal-close-btn{
+  top: 10px !important;
+  right: 12px !important;
+  z-index: 20 !important;
+}
 
       /* Modal 3D canvas: don't leave black corner */
       .spread-modal-canvas{
