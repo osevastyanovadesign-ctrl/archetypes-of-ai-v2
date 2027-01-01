@@ -3668,12 +3668,12 @@ box-shadow:
         margin-bottom: 12px;
       }
       .canvas-scroll{
-        min-height: 240px;
-        max-height: 52vh;
-      }
-      .canvas-scroll canvas{
-        max-height: 52vh;
-      }
+  min-height: 240px;
+  max-height: none !important;
+}
+.canvas-scroll canvas{
+  max-height: none !important;
+}
 
       /* Spreads: never clip; reading always under cards */
       .spread-modal{
@@ -7712,7 +7712,7 @@ if (paidSpreadToggle) {
       }
       modalSlots = [];
       resetCurrentSpread({ keepMode: false });
-      modalReturnFocus?.focus?.();
+      modalReturnFocus?.focus?.({ preventScroll: true });
       modalReturnFocus = null;
     }
 function openDeckOrderModal() {
