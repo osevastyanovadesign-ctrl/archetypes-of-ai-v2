@@ -4298,49 +4298,54 @@ box-shadow:
     }
 
     @media (max-width: 760px) {
-      /* Curtain stays until text finishes — slower than desktop */
-      .deck-section.curtain-playing .curtain-copy{
-        animation-duration: 7.2s !important;
-      }
-      .deck-section.curtain-playing .deck-curtain{
-        animation-duration: 7.2s !important;
-      }
-      @keyframes curtain-veil-seq-mobile{
-        0%, 72%{ opacity:1; filter:blur(0); visibility:visible; }
-        100%{ opacity:0; filter:blur(14px); visibility:hidden; pointer-events:none; }
-      }
-      .deck-section.curtain-playing .deck-curtain{
-        animation-name: curtain-veil-seq-mobile !important;
-      }
-      .deck-curtain{
-        display: flex !important; /* never hard-hide on mobile */
-        padding: clamp(24px, 6vh, 48px) 20px;
-        z-index: 20 !important;
-      }
-      /* While curtain plays — hide deck so it cannot peek out */
-      .deck-section.curtain-playing .canvas-scroll,
-      .deck-section.curtain-playing .deck-stage-shell {
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-      }
-      /* Deck not cropped; controls AFTER the fan */
-      .deck-section{
-        overflow: hidden !important; /* clip any overflow under curtain */
-        padding-bottom: 28px !important;
-      }
-      .deck-section:not(.curtain-playing) {
-        overflow: visible !important;
-      }
-      .deck-stage-shell,
-.stage-shell,
-.canvas-scroll{
-        overflow: hidden !important;
-      }
-      .canvas-scroll{
-        margin-bottom: 8px;
-        max-height: 52vh !important;
-      }
+      /* MOBILE: curtain title lives above the deck */
+.deck-curtain {
+  display: none !important;
+}
+
+.deck-wrap > .curtain-copy {
+  display: flex !important;
+  position: relative;
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto 30px;
+  padding: 0;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  text-align: center;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.deck-wrap > .curtain-copy > .eyebrow {
+  margin-bottom: 16px;
+}
+
+.deck-wrap > .curtain-copy > .curtain-title {
+  font-size: clamp(38px, 9vw, 58px);
+  line-height: 1.08;
+  margin: 0;
+  opacity: 1;
+  background-position: 100% 0;
+  animation: title-gold-shimmer 5s ease-in-out infinite alternate;
+}
+
+.deck-wrap > .curtain-copy .curtain-skip {
+  display: none !important;
+}
+
+/* Deck remains visible while Three.js initializes */
+.deck-section {
+  overflow: visible !important;
+}
+
+.deck-section.curtain-playing .canvas-scroll,
+.deck-section.curtain-playing .deck-stage-shell {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
       .spread-modal-actions .button,
       .deck-controls .button,
       .mode-button {
@@ -6096,43 +6101,70 @@ if (deckBoostyOption) {
       else Promise.race([Promise.all([decodeHero, fontsReady]), new Promise((res) => setTimeout(res, 650))]).then(revealHero);
 
       if (!deckSection || !curtain) return;
-      let visited = false, ready = false, started = false, finished = false;
-      const cleanup = () => {
-        if (finished) return;
-        finished = true;
-        curtain.remove();
-        window.archetypesDeckReady = null;
-      };
-      document.querySelector('#curtainSkip')?.addEventListener('click', cleanup);
-      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
-      const begin = () => {
-        if (finished || !visited || !ready || started) return;
-        started = true;
-        deckSection.classList.add('curtain-playing');
-        curtain.addEventListener('animationend', (e) => {
-          if (e.target === curtain && (e.animationName === 'curtain-veil-seq' || e.animationName === 'curtain-veil-seq-mobile')) cleanup();
-        }, { once: true });
-        // Mobile: wait for slower sequence to finish (text first, then veil)
-        setTimeout(cleanup, isMobileCurtain ? 9800 : 7400);
-      };
-      window.archetypesDeckReady = () => { ready = true; begin(); };
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) cleanup();
-      else if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          if (entries[0].isIntersecting) {
-            visited = true;
-            // On mobile start only when more of the section is on screen
-            if (isMobileCurtain && entries[0].intersectionRatio < 0.28) return;
-            begin();
-            observer.disconnect();
-          }
-        }, { threshold: isMobileCurtain ? [0.28, 0.4, 0.55] : 0.12 });
-        observer.observe(deckSection);
-      } else {
-        visited = true;
-        begin();
-      }
-    })();
+
+const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
+
+if (isMobileCurtain) {
+  const curtainCopy = curtain.querySelector('#curtainCopy');
+  const deckWrap = deckSection.querySelector('.deck-wrap');
+  const deckHead = deckWrap?.querySelector('.deck-head-shell');
+
+  if (curtainCopy && deckWrap) {
+    deckWrap.insertBefore(curtainCopy, deckHead || deckWrap.firstChild);
+  }
+
+  // На мобильном заставка больше не запускается.
+  // Three.js загружает колоду независимо от неё.
+  return;
+}
+
+let visited = false, ready = false, started = false, finished = false;
+
+const cleanup = () => {
+  if (finished) return;
+  finished = true;
+  curtain.remove();
+  window.archetypesDeckReady = null;
+};
+
+document.querySelector('#curtainSkip')?.addEventListener('click', cleanup);
+
+const begin = () => {
+  if (finished || !visited || !ready || started) return;
+
+  started = true;
+  deckSection.classList.add('curtain-playing');
+
+  curtain.addEventListener('animationend', (e) => {
+    if (e.target === curtain && e.animationName === 'curtain-veil-seq') {
+      cleanup();
+    }
+  }, { once: true });
+
+  setTimeout(cleanup, 7400);
+};
+
+window.archetypesDeckReady = () => {
+  ready = true;
+  begin();
+};
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  cleanup();
+} else if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      visited = true;
+      begin();
+      observer.disconnect();
+    }
+  }, { threshold: 0.12 });
+
+  observer.observe(deckSection);
+} else {
+  visited = true;
+  begin();
+}
   </script>
 
   <script type="module">
