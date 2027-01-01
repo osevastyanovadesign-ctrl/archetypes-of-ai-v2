@@ -3800,7 +3800,7 @@ box-shadow:
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards{
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 2px !important;
+  gap: 8px !important;
   width: calc(100% + 16px) !important;
   max-width: none !important;
   margin: 0 0 0 -8px !important;
@@ -7527,6 +7527,7 @@ const paidSpreadToggle = comp.querySelector('[data-paid-spread-toggle]');
 if (paidSpreadToggle) {
   const paidSpreadPanel = comp.querySelector('[data-paid-spread-panel]');
   const originalParent = paidSpreadToggle.parentElement;
+  const keepToggleBelowCards = comp.dataset.count === '3';
 
   paidSpreadToggle.addEventListener('click', () => {
     const isOpen = paidSpreadToggle.getAttribute('aria-expanded') !== 'true';
@@ -7536,9 +7537,15 @@ if (paidSpreadToggle) {
 
     if (isOpen) {
       paidSpreadPanel.hidden = false;
-      paidSpreadPanel.appendChild(paidSpreadToggle);
+
+      if (!keepToggleBelowCards) {
+        paidSpreadPanel.appendChild(paidSpreadToggle);
+      }
     } else {
-      originalParent.insertBefore(paidSpreadToggle, paidSpreadPanel);
+      if (!keepToggleBelowCards) {
+        originalParent.insertBefore(paidSpreadToggle, paidSpreadPanel);
+      }
+
       paidSpreadPanel.hidden = true;
     }
 
