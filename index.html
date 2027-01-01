@@ -3538,6 +3538,19 @@ box-shadow:
       .spread-modal-canvas{
         background: transparent !important;
       }
+      
+      /* All collapse buttons — always after the interpretation text */
+      .spread-composition .pushup-card > .reading-toggle,
+      .spread-composition .paid-spread-panel > .paid-spread-toggle{
+        position: relative !important;
+        inset: auto !important;
+        transform: none !important;
+        order: 999 !important;
+        align-self: flex-start !important;
+        margin: 18px 0 0 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
     }
 
     /* Feedback strip + form */
