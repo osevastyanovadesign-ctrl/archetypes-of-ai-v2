@@ -961,6 +961,13 @@ a{-webkit-tap-highlight-color:transparent}
   height: 100vh;
   pointer-events: none;
   z-index: 1125;
+  background: transparent !important;
+  opacity: 0;
+  visibility: hidden;
+}
+.modal-overlay.open .spread-modal-canvas{
+  opacity: 1;
+  visibility: visible;
 }
 /* Modal card FX layer — light dust only, no full-block shine */
 .modal-card-fx-layer{
@@ -1201,7 +1208,7 @@ a{-webkit-tap-highlight-color:transparent}
 .spread-composition[data-mode="paid-reading"] .reading-toggle:hover{
   background: rgba(250,246,237,.35);
   border-color: rgba(168,137,83,.48);
-color: #817052;
+  color: #817052;
 }
 
 .spread-composition[data-mode="paid-reading"] .reading-toggle-arrow{
@@ -5269,7 +5276,25 @@ html.modal-scroll-lock body {
 
 
 
+
 /* simultaneous reveal removed — no mobile curtain */
+
+/* MOBILE ONLY: interpretation toggle needs visible background */
+@media (max-width: 760px) {
+  .spread-composition[data-mode="paid-reading"] .reading-toggle,
+  .spread-composition[data-mode="paid-reading"] .paid-spread-toggle {
+    border: 1px solid rgba(168,137,83,.4) !important;
+    border-radius: 999px !important;
+    background: rgba(250, 248, 245, 0.94) !important;
+    color: #5f5138 !important;
+    box-shadow: 0 8px 18px rgba(58, 49, 37, 0.1) !important;
+  }
+  .spread-composition[data-mode="paid-reading"] .reading-toggle:hover,
+  .spread-composition[data-mode="paid-reading"] .paid-spread-toggle:hover {
+    background: rgba(255, 252, 245, 0.98) !important;
+    border-color: rgba(168,137,83,.55) !important;
+  }
+}
 
 
 
@@ -5512,10 +5537,12 @@ html.modal-scroll-lock body {
     top: auto !important;
   }
 
-  /* Gallery / browse: keep card fixed in view while text scrolls */
+  /* Gallery / browse: card + text scroll together with the modal */
   .spread-modal[data-mode="browse"] {
     display: flex !important;
     flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
   }
   .spread-modal[data-mode="browse"] .spread-composition {
     display: flex !important;
@@ -5523,12 +5550,12 @@ html.modal-scroll-lock body {
     align-items: center !important;
   }
   .spread-modal[data-mode="browse"] .slot-3d-box {
-    position: sticky !important;
-    top: 8px !important;
+    position: relative !important;
+    top: auto !important;
     z-index: 5 !important;
     margin-left: auto !important;
     margin-right: auto !important;
-    max-height: min(58dvh, 420px) !important;
+    max-height: none !important;
   }
   .spread-modal[data-mode="browse"] .pushup-card {
     position: relative !important;
@@ -5958,7 +5985,6 @@ html.modal-scroll-lock body {
   <button class="button" id="spreadOrderReadingBtn" type="button" data-reading-open data-i18n="orderReading">Индивидуальный разбор</button>
   <button class="button secondary" id="spreadFeedbackBtn" type="button" data-i18n="feedbackFab">Отзыв</button>
   <button class="button secondary" id="spreadOrderDeckBtn" type="button" data-i18n="getDeck">Приобрести колоду</button>
-  <button class="button secondary" id="spreadCloseBtn" type="button" data-i18n="closeBtn">Закрыть</button>
 </div>
     </div>
   </div>
@@ -7700,6 +7726,7 @@ document.addEventListener('click', (e) => {
         try {
           modalRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
           modalRenderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+          modalRenderer.setClearColor(0x000000, 0);
           modalRenderer.shadowMap.enabled = true;
           modalRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
           modalRenderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -8095,35 +8122,37 @@ const readingToggle = comp.querySelector('[data-reading-toggle]');
 if (readingToggle) {
   const readingPanel = comp.querySelector('[data-pushup-idx="0"]');
 
-  readingToggle.addEventListener('click', () => {
-    const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
-
+  const setOneCardReadingOpen = (isOpen) => {
     readingToggle.setAttribute('aria-expanded', String(isOpen));
     readingToggle.closest('.spread-slot')?.classList.toggle('is-reading-open', isOpen);
 
     if (readingPanel) {
       if (isOpen) {
-        // Always at the bottom of the interpretation block
         readingPanel.appendChild(readingToggle);
-      } else {
+      } else if (readingToggle.parentElement === readingPanel) {
         readingPanel.before(readingToggle);
       }
     }
 
     readingPanel?.classList.toggle('is-revealed', isOpen);
+    if (readingPanel) readingPanel.style.maxHeight = '';
 
-    if (readingPanel) {
-      readingPanel.style.maxHeight = '';
+    const label = readingToggle.querySelector('span:not(.reading-toggle-arrow)');
+    if (label) {
+      label.textContent = isOpen
+        ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
+        : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
     }
+    const arrow = readingToggle.querySelector('.reading-toggle-arrow');
+    if (arrow) arrow.textContent = isOpen ? '↑' : '↓';
 
     modalLayoutAnimatingUntil = performance.now() + 900;
     scheduleModalRender();
+  };
 
-    readingToggle.querySelector('span').textContent = isOpen
-      ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
-      : (lang === 'ru' ? 'Открыть толкование' : 'Open interpretation');
-
-    readingToggle.querySelector('.reading-toggle-arrow').textContent = isOpen ? '↑' : '↓';
+  readingToggle.addEventListener('click', () => {
+    const isOpen = readingToggle.getAttribute('aria-expanded') !== 'true';
+    setOneCardReadingOpen(isOpen);
   });
 }
 
@@ -8344,7 +8373,6 @@ function closeDeckOrderModal() {
 }
 
 $('#spreadOrderDeckBtn')?.addEventListener('click', openDeckOrderModal);
-$('#spreadCloseBtn')?.addEventListener('click', closeSpreadModal);
 $('#spreadShareBtn')?.addEventListener('click', shareSpread);
 
 $('#deckOrderClose')?.addEventListener('click', closeDeckOrderModal);
