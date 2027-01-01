@@ -955,17 +955,23 @@ a{-webkit-tap-highlight-color:transparent}
 }
 
 .spread-modal-canvas{
+  /* Default <canvas> is 300×150 black at top-left — hide completely until modal opens */
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
+  top: 0;
+  left: 0;
+  width: 0 !important;
+  height: 0 !important;
   pointer-events: none;
   z-index: 1125;
   background: transparent !important;
+  display: none !important;
   opacity: 0;
   visibility: hidden;
 }
 .modal-overlay.open .spread-modal-canvas{
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
   opacity: 1;
   visibility: visible;
 }
@@ -5537,32 +5543,72 @@ html.modal-scroll-lock body {
     top: auto !important;
   }
 
-  /* Gallery / browse: card + text scroll together with the modal */
+  /* Gallery / browse mobile: one scrollable plate — card + text in document flow */
+  .modal-overlay.open:has(.spread-modal[data-mode="browse"]) {
+    padding: 10px !important;
+    align-items: center !important;
+  }
   .spread-modal[data-mode="browse"] {
     display: flex !important;
     flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: min(92dvh, 92vh) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    border-radius: 18px !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-modal-head {
+    flex-shrink: 0 !important;
   }
   .spread-modal[data-mode="browse"] .spread-composition {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
+    width: 100% !important;
+    gap: 14px !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    position: relative !important;
+    transform: none !important;
   }
   .spread-modal[data-mode="browse"] .slot-3d-box {
     position: relative !important;
     top: auto !important;
-    z-index: 5 !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    left: auto !important;
+    z-index: 1 !important;
+    width: min(280px, 72vw) !important;
+    max-width: 280px !important;
+    margin: 4px auto 8px !important;
     max-height: none !important;
+    transform: none !important;
+  }
+  .spread-modal[data-mode="browse"] .slot-3d-box.no-webgl .slot-3d-fallback {
+    opacity: 1 !important;
+    border: 1px solid rgba(168, 137, 83, 0.45);
+    box-shadow: 0 14px 32px rgba(40, 39, 37, 0.16);
   }
   .spread-modal[data-mode="browse"] .pushup-card {
     position: relative !important;
+    top: auto !important;
+    left: auto !important;
     transform: none !important;
     width: 100% !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
+
 
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
@@ -5971,7 +6017,7 @@ html.modal-scroll-lock body {
 
   <!-- UNIFIED 3D SPREAD & GALLERY MODAL (WITH PUSH-UP WINDOWS) -->
   <div class="modal-overlay" id="spreadModal" role="dialog" aria-modal="true" aria-labelledby="spreadModalHeading">
-    <canvas class="spread-modal-canvas" id="modal3DCanvas"></canvas>
+    <canvas class="spread-modal-canvas" id="modal3DCanvas" width="0" height="0" aria-hidden="true"></canvas>
     <div class="modal-card-fx-layer" id="modalCardFxLayer" aria-hidden="true"></div>
     <div class="spread-modal" id="spreadModalCard">
       <button class="modal-close-btn" id="spreadModalClose" type="button" aria-label="Закрыть">×</button>
@@ -8188,7 +8234,10 @@ if (paidSpreadToggle) {
     scheduleModalRender();
   });
 }
-      const hasWebGL = Boolean(ensureModalRenderer());
+      // Mobile gallery/browse: CSS image inside modal (scrolls with content). Fixed WebGL canvas was floating outside the plate.
+      const isMobileView = window.matchMedia('(max-width: 760px)').matches;
+      const preferCssCard = isMobileView && mode === 'browse';
+      const hasWebGL = !preferCssCard && Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
         const boxEl = comp.querySelector(`[data-slot-idx="${i}"]`);
         const pushupEl = comp.querySelector(`[data-pushup-idx="${i}"]`);
