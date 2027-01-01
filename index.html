@@ -2341,7 +2341,7 @@ box-shadow:
 }
     
 
-/* Free spread modal chrome — desktop: actions ABOVE cards (as before) */
+/* Free spread modal chrome — actions AFTER cards + reading */
 .spread-modal[data-mode="spread"]{
   display: flex;
   flex-direction: column;
@@ -2353,23 +2353,23 @@ box-shadow:
   order: 0;
   flex-shrink: 0;
 }
-.spread-modal[data-mode="spread"] .spread-modal-actions{
+.spread-modal[data-mode="spread"] .spread-composition{
   order: 1;
+  flex: 0 0 auto;
+  min-height: 0;
+}
+.spread-modal[data-mode="spread"] .spread-modal-actions{
+  order: 2;
   flex-shrink: 0;
   position: relative;
   z-index: 10;
   display: flex;
   visibility: visible;
   opacity: 1;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  margin: 0 auto 18px;
+  margin: 14px 0 8px;
   gap: 10px;
-}
-.spread-modal[data-mode="spread"] .spread-composition{
-  order: 2;
-  flex: 0 0 auto;
-  min-height: 0;
 }
 .spread-modal[data-mode="spread"] .modal-close-btn{
   position: absolute;
@@ -5528,6 +5528,172 @@ html.modal-scroll-lock body {
     line-height: 1.55 !important;
     color: var(--muted) !important;
   }
+}
+
+
+/* ============================================================
+   Gallery (browse) modal — card stays put, text scrolls
+   Top-tarot style: sticky card + readable interpretation
+   ============================================================ */
+
+/* Desktop: two columns, card sticky, text scrolls in its column */
+@media (min-width: 761px) {
+  .spread-modal[data-mode="browse"] {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 92vh !important;
+    overflow: hidden !important; /* modal shell does not scroll as a whole */
+  }
+  .spread-modal[data-mode="browse"] .spread-modal-head {
+    flex-shrink: 0 !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-composition {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-slot {
+    display: grid !important;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) !important;
+    gap: clamp(28px, 3.5vw, 56px) !important;
+    align-items: start !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+  .spread-modal[data-mode="browse"] .slot-3d-box {
+    position: sticky !important;
+    top: 8px !important;
+    align-self: start !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    z-index: 3 !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card {
+    align-self: stretch !important;
+    max-height: calc(92vh - 88px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 8px !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-title {
+    font-size: clamp(26px, 2.4vw, 34px) !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-text,
+  .spread-modal[data-mode="browse"] .pushup-card .reading-body,
+  .spread-modal[data-mode="browse"] .pushup-card p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+}
+
+/* Mobile: card sticky under header, interpretation scrolls under it */
+@media (max-width: 760px) {
+  .spread-modal[data-mode="browse"] {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: min(94dvh, 94vh) !important;
+    overflow: hidden !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-modal-head {
+    flex-shrink: 0 !important;
+    position: relative !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-composition {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .spread-modal[data-mode="browse"] .slot-3d-box {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    width: min(240px, 62vw) !important;
+    max-width: 240px !important;
+    margin: 0 auto !important;
+    /* soft fade so text doesn't clash under card edges */
+    background: linear-gradient(to bottom, var(--paper) 70%, transparent) !important;
+    padding-bottom: 6px !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 4px 20px !important;
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-title {
+    font-size: 24px !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-text,
+  .spread-modal[data-mode="browse"] .pushup-card .reading-body,
+  .spread-modal[data-mode="browse"] .pushup-card p {
+    font-size: 14.5px !important;
+    line-height: 1.7 !important;
+  }
+}
+
+
+
+/* Safe: never squash tarot cards to square; do not clip 3D boxes */
+.spread-modal .slot-3d-box {
+  aspect-ratio: 9 / 16 !important;
+  height: auto !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Desktop/mobile spreads: modal may scroll — never clip the card viewport */
+.spread-modal[data-mode="spread"],
+.spread-modal[data-mode="paid-reading"] {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+/* Actions under the whole reading, same pill style as interpretation toggle */
+@media (min-width: 761px) {
+  .spread-modal[data-mode="spread"] .spread-modal-actions,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-actions {
+    order: 3 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    margin: 16px 0 8px !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-modal-actions .button,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-actions .button {
+    min-height: 44px !important;
+    padding: 0 18px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(168,137,83,.45) !important;
+    background: #efe8dc !important;
+    color: #5c4f3a !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: .08em !important;
+    text-transform: uppercase !important;
+    width: auto !important;
+  }
+}
+
+/* Toggle always after text block, full-width on mobile — not inside paragraphs */
+.spread-composition .reading-toggle,
+.spread-composition .paid-spread-toggle {
+  flex-shrink: 0 !important;
 }
 
 </style>
