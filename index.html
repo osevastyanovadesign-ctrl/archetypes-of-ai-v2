@@ -3669,10 +3669,10 @@ box-shadow:
       }
       .canvas-scroll{
         min-height: 240px;
-        max-height: 52vh;
+        max-height: none;
       }
       .canvas-scroll canvas{
-        max-height: 52vh;
+        max-height: none;
       }
 
       /* Spreads: never clip; reading always under cards */
@@ -4339,7 +4339,7 @@ box-shadow:
       }
       .canvas-scroll{
         margin-bottom: 8px;
-        max-height: 52vh !important;
+        max-height: none !important;
       }
       .spread-modal-actions .button,
       .deck-controls .button,
@@ -5003,7 +5003,136 @@ box-shadow:
     padding: 20px 18px !important;
   }
 }
-  </style>
+  
+/* MOBILE ONLY: no veil — title + gold shimmer, deck visible immediately */
+@media (max-width: 760px) {
+  .deck-curtain,
+  .deck-section.curtain-playing .deck-curtain {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px 16px 12px !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    animation: none !important;
+    filter: none !important;
+    min-height: 0 !important;
+  }
+  .deck-curtain .curtain-copy,
+  .deck-section.curtain-playing .curtain-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    pointer-events: none !important;
+  }
+  .deck-curtain .curtain-title,
+  .deck-section.curtain-playing .curtain-title {
+    animation: title-gold-shimmer 3.2s ease-in-out both !important;
+    margin-bottom: 0 !important;
+  }
+  .deck-curtain .curtain-skip {
+    display: none !important;
+  }
+  /* Never hide the deck on mobile */
+  .deck-section.curtain-playing .canvas-scroll,
+  .deck-section.curtain-playing .deck-stage-shell {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .deck-section {
+    overflow: visible !important;
+  }
+}
+
+
+/* MOBILE ONLY: hide text "Закрыть" in spread actions (backdrop / × still work) */
+@media (max-width: 760px) {
+  #spreadCloseBtn {
+    display: none !important;
+  }
+}
+/* === MOBILE CARD ZOOM (high specificity — must win over earlier !important layout) === */
+@media (max-width: 760px) {
+  /* Max in-row sizes */
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(46vw, 176px) !important;
+    max-width: 176px !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(30.5vw, 124px) !important;
+    max-width: 124px !important;
+  }
+
+  /* Hide non-focused cards completely when one is zoomed */
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot:not(.is-card-zoom),
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot:not(.is-card-zoom),
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="2"] .paid-spread-cards .spread-slot:not(.is-card-zoom),
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="3"] .paid-spread-cards .spread-slot:not(.is-card-zoom) {
+    position: absolute !important;
+    left: -9999px !important;
+    top: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: none !important;
+    z-index: 0 !important;
+  }
+
+  /* Centered zoomed card */
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="2"] .paid-spread-cards,
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="3"] .paid-spread-cards,
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="2"] .paid-spread-cards,
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="3"] .paid-spread-cards {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: min(92vw, 460px) !important;
+    position: relative !important;
+  }
+
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot.is-card-zoom,
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot.is-card-zoom,
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="2"] .paid-spread-cards .spread-slot.is-card-zoom,
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="3"] .paid-spread-cards .spread-slot.is-card-zoom {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 30 !important;
+    transform: none !important;
+  }
+
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot.is-card-zoom .slot-3d-box,
+  .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot.is-card-zoom .slot-3d-box,
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="2"] .paid-spread-cards .spread-slot.is-card-zoom .slot-3d-box,
+  .spread-composition.has-card-zoom[data-mode="spread"][data-count="3"] .paid-spread-cards .spread-slot.is-card-zoom .slot-3d-box {
+    width: min(82vw, 320px) !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+}
+
+</style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
 <body>
@@ -6004,16 +6133,16 @@ closeBtn: 'Закрыть',
           }
           return best;
         };
-        // 78 cards: 6×13 is tall on phones; prefer 7–8 cols for a shorter fan
-        const preferred = mobile ? 7 : (availableWidth >= 1100 ? 13 : 10);
+        // Desktop spacing unchanged. Mobile mirrors desktop proportions (from mobile-tuned build).
+        const preferred = mobile ? 8 : (availableWidth >= 1100 ? 13 : 10);
         const cols = pickCols(preferred, Math.max(1, count));
-        const stepX = mobile ? 0.92 : 1.18;
-        const stepZ = mobile ? 0.88 : 1.14;
-        const padTop = mobile ? 1.25 : 1.9;
-        const padBottom = mobile ? 1.1 : 1.05;
+        const stepX = mobile ? 1.02 : 1.18;
+        const stepZ = mobile ? 0.98 : 1.14;
+        const padTop = mobile ? 1.35 : 1.9;
+        const padBottom = mobile ? 1.2 : 1.05;
         const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.12 + 0.1;
         const pixelScale = mobile
-          ? Math.min(58, availableWidth / (gridWidth + 0.65))
+          ? Math.min(64, availableWidth / (gridWidth + 0.5))
           : Math.min(86, availableWidth / (gridWidth + 0.9));
         const rows = Math.max(1, Math.ceil(count / cols));
         const worldHeight = (rows - 1) * stepZ + CARD_H + padTop + padBottom;
@@ -6096,24 +6225,34 @@ if (deckBoostyOption) {
       else Promise.race([Promise.all([decodeHero, fontsReady]), new Promise((res) => setTimeout(res, 650))]).then(revealHero);
 
       if (!deckSection || !curtain) return;
+      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
+
+      // Mobile: no veil — keep title + shimmer, deck visible from load
+      if (isMobileCurtain) {
+        deckSection.classList.remove('curtain-playing');
+        const skip = document.querySelector('#curtainSkip');
+        if (skip) skip.hidden = true;
+        window.archetypesDeckReady = null;
+        return;
+      }
+
       let visited = false, ready = false, started = false, finished = false;
       const cleanup = () => {
         if (finished) return;
         finished = true;
+        deckSection.classList.remove('curtain-playing');
         curtain.remove();
         window.archetypesDeckReady = null;
       };
       document.querySelector('#curtainSkip')?.addEventListener('click', cleanup);
-      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
       const begin = () => {
         if (finished || !visited || !ready || started) return;
         started = true;
         deckSection.classList.add('curtain-playing');
         curtain.addEventListener('animationend', (e) => {
-          if (e.target === curtain && (e.animationName === 'curtain-veil-seq' || e.animationName === 'curtain-veil-seq-mobile')) cleanup();
+          if (e.target === curtain && e.animationName === 'curtain-veil-seq') cleanup();
         }, { once: true });
-        // Mobile: wait for slower sequence to finish (text first, then veil)
-        setTimeout(cleanup, isMobileCurtain ? 9800 : 7400);
+        setTimeout(cleanup, 7400);
       };
       window.archetypesDeckReady = () => { ready = true; begin(); };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) cleanup();
@@ -6121,12 +6260,10 @@ if (deckBoostyOption) {
         const observer = new IntersectionObserver((entries) => {
           if (entries[0].isIntersecting) {
             visited = true;
-            // On mobile start only when more of the section is on screen
-            if (isMobileCurtain && entries[0].intersectionRatio < 0.28) return;
             begin();
             observer.disconnect();
           }
-        }, { threshold: isMobileCurtain ? [0.28, 0.4, 0.55] : 0.12 });
+        }, { threshold: 0.12 });
         observer.observe(deckSection);
       } else {
         visited = true;
@@ -7577,7 +7714,30 @@ if (paidSpreadToggle) {
         modalSlots.push(slot);
 
         // Pointer drag to inspect in 3D + click to flip to back
-        const dState = { active: false, moved: false, sx: 0, sy: 0, x: 0, y: 0 };
+        const dState = { active: false, moved: false, sx: 0, sy: 0, x: 0, y: 0, lastTap: 0 };
+        const mobileMq = window.matchMedia('(max-width: 760px)');
+        const toggleCardZoom = () => {
+          const compEl = document.getElementById('spreadComposition');
+          const slotEl = boxEl.closest('.spread-slot');
+          if (!compEl || !slotEl) return;
+          const already = slotEl.classList.contains('is-card-zoom');
+          compEl.querySelectorAll('.spread-slot.is-card-zoom').forEach((el) => el.classList.remove('is-card-zoom'));
+          compEl.classList.remove('has-card-zoom');
+          if (!already) {
+            slotEl.classList.add('is-card-zoom');
+            compEl.classList.add('has-card-zoom');
+          }
+          modalLayoutAnimatingUntil = performance.now() + 600;
+          // force layout so WebGL scissor follows centered slot
+          void compEl.offsetWidth;
+          requestAnimationFrame(() => {
+            scheduleModalRender();
+            requestAnimationFrame(() => {
+              void compEl.offsetWidth;
+              scheduleModalRender();
+            });
+          });
+        };
         boxEl.addEventListener('pointerdown', (e) => {
           dState.active = true;
           dState.moved = false;
@@ -7585,11 +7745,13 @@ if (paidSpreadToggle) {
           dState.sy = e.clientY;
           dState.x = e.clientX;
           dState.y = e.clientY;
-          boxEl.setPointerCapture(e.pointerId);
+          try { boxEl.setPointerCapture(e.pointerId); } catch (_) {}
         });
         boxEl.addEventListener('pointermove', (e) => {
           if (!dState.active) return;
-          if (Math.hypot(e.clientX - dState.sx, e.clientY - dState.sy) > 5) {
+          // Higher threshold on touch so slight finger jitter is not treated as drag
+          const thresh = mobileMq.matches ? 14 : 5;
+          if (Math.hypot(e.clientX - dState.sx, e.clientY - dState.sy) > thresh) {
             dState.moved = true;
             boxEl.classList.add('dragging');
           }
@@ -7606,14 +7768,29 @@ if (paidSpreadToggle) {
           const wasClick = !dState.moved && e.type === 'pointerup';
           dState.active = false;
           boxEl.classList.remove('dragging');
-          if (wasClick) flipModalSlot(slot);
+          if (!wasClick) return;
+          // Gallery / browse: same as desktop — only flip (do not touch gallery zoom)
+          if (mode === 'browse' || !mobileMq.matches) {
+            flipModalSlot(slot);
+            return;
+          }
+          // Mobile spreads only: tap = zoom center, double-tap = flip
+          const now = performance.now();
+          const dbl = now - dState.lastTap < 300;
+          dState.lastTap = now;
+          if (dbl) {
+            flipModalSlot(slot);
+            return;
+          }
+          toggleCardZoom();
         };
         boxEl.addEventListener('pointerup', finishDrag);
         boxEl.addEventListener('pointercancel', finishDrag);
         boxEl.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            flipModalSlot(slot);
+            if (mobileMq.matches) toggleCardZoom();
+            else flipModalSlot(slot);
           }
         });
 
@@ -7673,6 +7850,8 @@ if (paidSpreadToggle) {
         modalRaf = 0;
       }
       $('#spreadModal')?.classList.remove('open');
+      $('#spreadComposition')?.classList.remove('has-card-zoom');
+      $('#spreadComposition')?.querySelectorAll('.spread-slot.is-card-zoom').forEach((el) => el.classList.remove('is-card-zoom'));
       clearModalCardFx();
       if (modalScene) {
         modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
