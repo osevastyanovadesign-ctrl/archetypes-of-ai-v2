@@ -2178,12 +2178,16 @@ box-shadow:
     gap: 9px;
   }
 
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result{
-    font-size: 13px;
-    line-height: 1.55;
+    .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result{
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
     max-height: 58vh;
     overflow-y: auto;
-    min-height: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.55;
+    padding-right: 6px;
   }
 }
     /* Three-card spread — prevent interpretation plate from covering cards.
