@@ -5133,31 +5133,42 @@ box-shadow:
 }
 
 
-/* MOBILE ONLY: gallery modal — card + text one scroll; top never clipped */
+/* MOBILE ONLY: gallery modal — CSS card in flow; one scroll; no fixed WebGL */
 @media (max-width: 760px) {
-  /* flex-start: centered tall modal was cutting the top of the card off-screen */
+  .modal-overlay.open.css-card-mode .spread-modal-canvas,
+  .modal-overlay.open.css-card-mode .modal-card-fx-layer,
+  .modal-overlay.open:has(.spread-modal[data-mode="browse"]) .spread-modal-canvas,
+  .modal-overlay.open:has(.spread-modal[data-mode="browse"]) .modal-card-fx-layer {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
   .modal-overlay.open:has(.spread-modal[data-mode="browse"]) {
     align-items: flex-start !important;
     justify-content: center !important;
-    padding: 8px 10px 16px !important;
+    padding: 8px 10px 20px !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
   }
+
+  /* Plate does NOT own scroll — no clipping. Overlay scrolls the whole plate. */
   .spread-modal[data-mode="browse"] {
     position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    /* modal scrolls inside; height limited but starts from TOP of overlay */
-    max-height: min(96dvh, 96vh) !important;
-    margin: 0 auto !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    -webkit-overflow-scrolling: touch !important;
-    padding: 48px 14px 24px !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 auto 12px !important;
+    overflow: visible !important;
+    padding: 48px 14px 28px !important;
     border-radius: 18px !important;
   }
+
   .spread-modal[data-mode="browse"] > .modal-close-btn {
     position: absolute !important;
     top: 10px !important;
@@ -5165,22 +5176,17 @@ box-shadow:
     left: auto !important;
     float: none !important;
     z-index: 40 !important;
-    margin: 0 !important;
   }
+
   .spread-modal[data-mode="browse"] .spread-modal-head {
-    flex-shrink: 0 !important;
-    margin: 0 0 8px !important;
+    position: relative !important;
+    
+    top: auto !important;
+    margin: 0 0 10px !important;
     padding: 0 44px 0 4px !important;
-    min-height: 0 !important;
   }
-  .spread-modal[data-mode="browse"] .spread-composition {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 100% !important;
-    gap: 12px !important;
-    min-height: 0 !important;
-  }
+
+  .spread-modal[data-mode="browse"] .spread-composition,
   .spread-modal[data-mode="browse"] .spread-slot {
     display: flex !important;
     flex-direction: column !important;
@@ -5188,43 +5194,46 @@ box-shadow:
     width: 100% !important;
     position: relative !important;
     transform: none !important;
+    gap: 12px !important;
   }
-  /* slightly smaller so full card fits under × without top crop */
+
   .spread-modal[data-mode="browse"] .slot-3d-box {
     position: relative !important;
     top: auto !important;
     left: auto !important;
-    width: min(220px, 58vw) !important;
-    max-width: 220px !important;
+    width: min(240px, 64vw) !important;
+    max-width: 240px !important;
     aspect-ratio: 9 / 16 !important;
     height: auto !important;
-    margin: 0 auto 12px !important;
-    max-height: none !important;
+    margin: 0 auto 14px !important;
     overflow: visible !important;
     transform: none !important;
     flex-shrink: 0 !important;
+    z-index: 1 !important;
   }
-  .spread-modal[data-mode="browse"] .slot-3d-box.no-webgl .slot-3d-fallback {
+
+  .spread-modal[data-mode="browse"] .slot-3d-box.no-webgl .slot-3d-fallback,
+  .spread-modal[data-mode="browse"] .slot-3d-fallback {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
     opacity: 1 !important;
+    visibility: visible !important;
     pointer-events: none !important;
     object-fit: cover !important;
-    border: 1px solid rgba(168, 137, 83, 0.42);
-    border-radius: inherit;
-    box-shadow: 0 12px 28px rgba(40, 39, 37, 0.14);
+    border-radius: inherit !important;
+    border: 1px solid rgba(168, 137, 83, 0.42) !important;
+    box-shadow: 0 12px 28px rgba(40, 39, 37, 0.14) !important;
   }
+
   .spread-modal[data-mode="browse"] .pushup-card,
   .spread-modal[data-mode="browse"] .pushup-card.is-revealed {
     position: relative !important;
     width: 100% !important;
-    max-width: 100% !important;
     opacity: 1 !important;
     transform: none !important;
     max-height: none !important;
-    pointer-events: auto !important;
   }
 }
 
@@ -7924,7 +7933,20 @@ if (paidSpreadToggle) {
       });
 
       const overlay = $('#spreadModal');
+      overlay.classList.toggle('css-card-mode', Boolean(typeof preferCssCard !== 'undefined' && preferCssCard));
       overlay.classList.add('open');
+      {
+        const modalCanvas = $('#modal3DCanvas');
+        if (modalCanvas) {
+          if (typeof preferCssCard !== 'undefined' && preferCssCard) {
+            modalCanvas.style.display = 'none';
+            modalCanvas.style.visibility = 'hidden';
+          } else {
+            modalCanvas.style.display = '';
+            modalCanvas.style.visibility = '';
+          }
+        }
+      }
             if (isPaid && verifiedPaidOrder) {
         const readingTarget = comp.querySelector('[data-generated-reading]');
         if (readingTarget) {
@@ -7952,7 +7974,11 @@ if (paidSpreadToggle) {
         cancelAnimationFrame(modalRaf);
         modalRaf = 0;
       }
-      $('#spreadModal')?.classList.remove('open');
+      $('#spreadModal')?.classList.remove('open', 'css-card-mode');
+      {
+        const mc = $('#modal3DCanvas');
+        if (mc) { mc.style.display = ''; mc.style.visibility = ''; }
+      }
       $('#spreadComposition')?.classList.remove('has-card-zoom');
       $('#spreadComposition')?.querySelectorAll('.spread-slot.is-card-zoom').forEach((el) => el.classList.remove('is-card-zoom'));
       clearModalCardFx();
