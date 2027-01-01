@@ -7769,10 +7769,12 @@ if (paidSpreadToggle) {
           dState.active = false;
           boxEl.classList.remove('dragging');
           if (!wasClick) return;
-          if (!mobileMq.matches) {
+          // Gallery / browse: same as desktop — only flip (do not touch gallery zoom)
+          if (mode === 'browse' || !mobileMq.matches) {
             flipModalSlot(slot);
             return;
           }
+          // Mobile spreads only: tap = zoom center, double-tap = flip
           const now = performance.now();
           const dbl = now - dState.lastTap < 300;
           dState.lastTap = now;
@@ -7856,7 +7858,7 @@ if (paidSpreadToggle) {
       }
       modalSlots = [];
       resetCurrentSpread({ keepMode: false });
-      try { modalReturnFocus?.focus?.({ preventScroll: true }); } catch (_) { try { modalReturnFocus?.focus?.(); } catch (__) {} }
+      modalReturnFocus?.focus?.();
       modalReturnFocus = null;
     }
 function openDeckOrderModal() {
