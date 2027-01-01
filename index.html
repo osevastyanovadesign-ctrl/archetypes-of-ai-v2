@@ -2593,26 +2593,24 @@ box-shadow:
         position: relative !important;
       }
 
-      .spread-composition[data-mode="paid-reading"] .paid-spread-cards{
+            .spread-composition[data-mode="paid-reading"] .paid-spread-cards{
         display: grid !important;
         grid-column: 1 !important;
         grid-row: 1 !important;
-        grid-auto-flow: column !important;
-        grid-auto-columns: min(70vw, 240px) !important;
-        grid-template-columns: none !important;
-        justify-content: start !important;
+        grid-auto-flow: row !important;
+        grid-auto-columns: auto !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        justify-content: center !important;
         align-items: start !important;
         width: 100% !important;
         max-width: 100% !important;
-        margin: 0 !important;
-        padding: 4px 4px 10px !important;
-        gap: 12px !important;
-        overflow-x: auto !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        gap: 10px !important;
+        overflow: visible !important;
+        overflow-x: visible !important;
         overflow-y: visible !important;
-        scroll-snap-type: x mandatory !important;
-        scroll-padding-inline: 8px !important;
-        -webkit-overflow-scrolling: touch !important;
-        scrollbar-width: none !important;
+        scroll-snap-type: none !important;
         transform: none !important;
       }
 
