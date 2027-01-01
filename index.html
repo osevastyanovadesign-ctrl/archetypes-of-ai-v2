@@ -5008,6 +5008,54 @@ box-shadow:
     padding: 20px 18px !important;
   }
 }
+    /* MOBILE — THREE CARDS IN ONE CONTINUOUS ROW */
+@media (max-width: 760px) {
+
+  .spread-composition[data-count="3"] .paid-spread-cards {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    position: relative !important;
+  }
+
+  .spread-composition[data-count="3"] .paid-spread-cards .spread-slot {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    pointer-events: auto !important;
+    z-index: 1 !important;
+  }
+
+  .spread-composition[data-count="3"] .paid-spread-cards .slot-3d-box {
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    aspect-ratio: 9 / 16 !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+  }
+
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
