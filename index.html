@@ -1168,14 +1168,17 @@ a{-webkit-tap-highlight-color:transparent}
 }
 
 /* Paid reading button — soft gold */
-.spread-composition[data-mode="paid-reading"] .reading-toggle{
+.spread-composition[data-mode="paid-reading"] .reading-toggle,
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle,
+.spread-composition[data-mode="spread"] .reading-toggle,
+.spread-composition .reading-toggle{
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
   min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid rgba(168,137,83,.42);
+  padding: 0 20px;
+  border: 1px solid rgba(168,137,83,.45);
   border-radius: 999px;
   background: #efe8dc;
   color: #5c4f3a;
@@ -1186,6 +1189,8 @@ a{-webkit-tap-highlight-color:transparent}
   text-transform: uppercase;
   cursor: pointer;
   z-index: 8;
+  opacity: 1;
+  visibility: visible;
   transition: background .25s ease, border-color .25s ease,
              color .25s ease, transform .2s ease;
 }
@@ -1198,7 +1203,10 @@ a{-webkit-tap-highlight-color:transparent}
   margin: 0;
 }
 
-.spread-composition[data-mode="paid-reading"] .reading-toggle:hover{
+.spread-composition[data-mode="paid-reading"] .reading-toggle:hover,
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle:hover,
+.spread-composition[data-mode="spread"] .reading-toggle:hover,
+.spread-composition .reading-toggle:hover{
   background: #e6ddce;
   border-color: rgba(168,137,83,.6);
   color: #473e30;
@@ -5417,6 +5425,114 @@ html.modal-scroll-lock body {
   }
 }
 
+
+/* ============================================================
+   MOBILE-ONLY: actions grid, hide close, curtain → section head
+   Desktop styles above are untouched.
+   ============================================================ */
+@media (max-width: 760px) {
+  /* --- Buttons under interpretation: 2×2 grid, compact --- */
+  .spread-modal-actions,
+  .spread-modal[data-mode="spread"] .spread-modal-actions,
+  #spreadModalActions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    flex-direction: unset !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 10px auto 12px !important;
+    padding: 0 !important;
+  }
+  .spread-modal-actions .button,
+  #spreadModalActions .button {
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.08em !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+  /* Remove "Закрыть" under interpretation — X also hidden on mobile modal */
+  #spreadCloseBtn {
+    display: none !important;
+  }
+  .spread-modal .modal-close-btn,
+  #spreadModalClose {
+    display: none !important;
+  }
+
+  /* --- Curtain: hide overlay veil; gold title lives in deck head --- */
+  .deck-curtain,
+  #deckCurtain {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+  }
+  /* No compact stage lock from curtain on mobile */
+  .deck-section:has(#deckCurtain),
+  .deck-section.curtain-playing {
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .deck-section:has(#deckCurtain) .deck-workspace,
+  .deck-section.curtain-playing .deck-workspace {
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .deck-section.curtain-playing .canvas-scroll,
+  .deck-section.curtain-playing .deck-stage-shell,
+  .deck-section.curtain-playing .deck-bottom {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* Deck head becomes the mobile title block (gold + subtitle) */
+  .deck-head-shell {
+    width: min(100%, calc(100% - 28px)) !important;
+    margin: 0 auto 16px !important;
+  }
+  .deck-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 10px !important;
+    grid-template-columns: none !important;
+  }
+  .deck-head .eyebrow {
+    margin-bottom: 0 !important;
+  }
+  .deck-head .section-title {
+    font: 500 clamp(28px, 7.2vw, 40px)/1.08 var(--serif) !important;
+    letter-spacing: 0.02em !important;
+    margin: 0 !important;
+    text-align: center !important;
+    color: #c5a15b !important;
+    background: linear-gradient(110deg, #8f672b 0%, #c2a15c 35%, #e4ce93 50%, #b18a43 65%, #8f672b 100%) !important;
+    background-size: 220% 100% !important;
+    background-position: 100% 0 !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    animation: title-gold-shimmer 3s ease-in-out 0.2s both !important;
+  }
+  .deck-head .section-intro {
+    max-width: 34em !important;
+    margin: 0 auto !important;
+    justify-self: center !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    color: var(--muted) !important;
+  }
+}
+
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -6678,7 +6794,18 @@ const DIRECTIONS = [
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
       delete document.body.dataset.modalScrollY;
-      window.scrollTo(0, y);
+      // Restore exact page position (desktop + mobile). Double rAF avoids jump-to-top after reflow.
+      const restore = () => {
+        window.scrollTo({ top: y, left: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+        if (Math.abs((window.scrollY || window.pageYOffset || 0) - y) > 1) {
+          window.scrollTo(0, y);
+        }
+      };
+      restore();
+      requestAnimationFrame(() => {
+        restore();
+        requestAnimationFrame(restore);
+      });
     }
 
     let modalMode = 'browse';
@@ -8194,8 +8321,14 @@ if (paidSpreadToggle) {
       }
       modalSlots = [];
       resetCurrentSpread({ keepMode: false });
-      modalReturnFocus?.focus?.();
+      const focusEl = modalReturnFocus;
       modalReturnFocus = null;
+      // preventScroll: closing must not jump the page to the focused control
+      try {
+        focusEl?.focus?.({ preventScroll: true });
+      } catch (_) {
+        focusEl?.focus?.();
+      }
     }
 function openDeckOrderModal() {
   $('#deckOrderModal')?.classList.add('open');
