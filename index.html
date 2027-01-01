@@ -2699,34 +2699,38 @@ box-shadow:
         position: relative !important;
       }
 
-      /* ——— THREE CARDS: hero-style fan (free + paid) ———
-         Center card larger & front; side cards angled; all 3D interactive.
-         Plate stays full-width under the fan. */
+      /* ——— THREE CARDS: open fan, no clipping box (free + paid) ———
+         Flex row + mild rotate; z-index + WebGL paint order keep center in front.
+         3D flip/drag unchanged. */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards{
-        display: block !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: flex-end !important;
         position: relative !important;
         width: 100% !important;
         max-width: 100% !important;
-        height: min(62vw, 360px) !important;
-        min-height: 300px !important;
+        height: auto !important;
+        min-height: 0 !important;
         margin: 0 auto !important;
-        padding: 8px 0 16px !important;
+        padding: 28px 4px 32px !important;
         overflow: visible !important;
+        gap: 0 !important;
         grid-auto-flow: unset !important;
         grid-auto-columns: unset !important;
         grid-template-columns: none !important;
-        gap: 0 !important;
         scroll-snap-type: none !important;
         -webkit-overflow-scrolling: auto !important;
         transform: none !important;
       }
 
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot{
-        position: absolute !important;
-        top: 50% !important;
-        left: 50% !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
         margin: 0 !important;
-        flex: none !important;
+        flex: 0 0 auto !important;
         width: auto !important;
         min-width: 0 !important;
         height: auto !important;
@@ -2739,12 +2743,12 @@ box-shadow:
 
       /* Left card */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"]{
-        transform: translate(calc(-50% - 30vw), -46%) rotate(-12deg) !important;
+        transform: translate(18px, 8px) rotate(-10deg) !important;
         z-index: 1 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] .slot-3d-box{
-        width: min(36vw, 136px) !important;
-        max-width: 136px !important;
+        width: min(34vw, 132px) !important;
+        max-width: 132px !important;
         margin: 0 !important;
         pointer-events: auto !important;
         position: relative !important;
@@ -2752,12 +2756,12 @@ box-shadow:
 
       /* Center card — hero focus */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"]{
-        transform: translate(-50%, -52%) rotate(1deg) scale(1.06) !important;
+        transform: translate(0, -6px) rotate(0deg) scale(1.08) !important;
         z-index: 3 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] .slot-3d-box{
-        width: min(46vw, 172px) !important;
-        max-width: 172px !important;
+        width: min(44vw, 168px) !important;
+        max-width: 168px !important;
         margin: 0 !important;
         pointer-events: auto !important;
         position: relative !important;
@@ -2765,12 +2769,12 @@ box-shadow:
 
       /* Right card */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"]{
-        transform: translate(calc(-50% + 30vw), -46%) rotate(12deg) !important;
+        transform: translate(-18px, 8px) rotate(10deg) !important;
         z-index: 2 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] .slot-3d-box{
-        width: min(36vw, 136px) !important;
-        max-width: 136px !important;
+        width: min(34vw, 132px) !important;
+        max-width: 132px !important;
         margin: 0 !important;
         pointer-events: auto !important;
         position: relative !important;
@@ -3785,43 +3789,48 @@ box-shadow:
 
       /* Keep 3-card hero fan (do not flatten to a row) */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards{
-        display: block !important;
-        position: relative !important;
-        height: min(62vw, 360px) !important;
-        min-height: 300px !important;
-        gap: 0 !important;
-        overflow: visible !important;
+        display: flex !important;
+        flex-direction: row !important;
         flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: flex-end !important;
+        position: relative !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 0 !important;
+        padding: 28px 4px 32px !important;
+        overflow: visible !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot{
-        position: absolute !important;
-        top: 50% !important;
-        left: 50% !important;
-        flex: none !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        flex: 0 0 auto !important;
         pointer-events: none !important;
         background: transparent !important;
+        overflow: visible !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"]{
-        transform: translate(calc(-50% - 30vw), -46%) rotate(-12deg) !important;
+        transform: translate(18px, 8px) rotate(-10deg) !important;
         z-index: 1 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"]{
-        transform: translate(-50%, -52%) rotate(1deg) scale(1.06) !important;
+        transform: translate(0, -6px) rotate(0deg) scale(1.08) !important;
         z-index: 3 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"]{
-        transform: translate(calc(-50% + 30vw), -46%) rotate(12deg) !important;
+        transform: translate(-18px, 8px) rotate(10deg) !important;
         z-index: 2 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] .slot-3d-box,
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] .slot-3d-box{
-        width: min(36vw, 136px) !important;
-        max-width: 136px !important;
+        width: min(34vw, 132px) !important;
+        max-width: 132px !important;
         pointer-events: auto !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] .slot-3d-box{
-        width: min(46vw, 172px) !important;
-        max-width: 172px !important;
+        width: min(44vw, 168px) !important;
+        max-width: 168px !important;
         pointer-events: auto !important;
       }
       /* Reading panel — full width under cards (never over them) */
@@ -5058,19 +5067,28 @@ box-shadow:
     display: none !important;
   }
 }
+
+/* 3-card fan: never clip rotated cards in the modal plate */
+@media (max-width: 760px) {
+  .spread-modal[data-mode="spread"],
+  .spread-modal[data-mode="paid-reading"] {
+    overflow: visible !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+    overflow: visible !important;
+  }
+}
+
 /* === MOBILE CARD ZOOM (high specificity — must win over earlier !important layout) === */
 @media (max-width: 760px) {
-  /* Max in-row sizes */
+  /* Default in-row sizes only for 2-card pair (3-card sizes set in fan block) */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
     width: min(46vw, 176px) !important;
     max-width: 176px !important;
   }
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .slot-3d-box,
-  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
-    width: min(30.5vw, 124px) !important;
-    max-width: 124px !important;
-  }
+  /* Do NOT force a single width on all 3 cards — that cut the fan and the center card */
 
   /* Hide non-focused cards completely when one is zoomed */
   .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot:not(.is-card-zoom),
@@ -7436,7 +7454,16 @@ document.addEventListener('click', (e) => {
         modalRenderer.clear();
         modalRenderer.setScissorTest(true);
 
-        modalSlots.forEach((slot, idx) => {
+        // Paint low z-index first so the front card is not "cut" by neighbors
+        const paintOrder = modalSlots
+          .map((slot, idx) => {
+            const slotEl = slot.boxEl?.closest?.('.spread-slot') || slot.boxEl;
+            const z = slotEl ? (parseInt(getComputedStyle(slotEl).zIndex, 10) || 0) : idx;
+            return { slot, idx, z };
+          })
+          .sort((a, b) => a.z - b.z || a.idx - b.idx);
+
+        paintOrder.forEach(({ slot, idx }) => {
           const d = slot;
           const diffY = d.targetRotY - d.mesh.cardGroup.rotation.y;
           const diffX = d.targetRotX - d.mesh.cardGroup.rotation.x;
@@ -7458,10 +7485,11 @@ document.addEventListener('click', (e) => {
           const left = sRect.left - cRect.left;
           const bottom = cRect.bottom - sRect.bottom;
 
-          const clipLeft = Math.max(left, cardBounds.left - cRect.left);
-          const clipRight = Math.min(left + sw, cardBounds.right - cRect.left);
-          const clipBottom = Math.max(bottom, cRect.bottom - cardBounds.bottom);
-          const clipTop = Math.min(bottom + sh, cRect.bottom - cardBounds.top);
+          // Do not clip cards against the modal plate — only against the canvas
+          const clipLeft = Math.max(0, left);
+          const clipRight = Math.min(left + sw, cRect.width);
+          const clipBottom = Math.max(0, bottom);
+          const clipTop = Math.min(bottom + sh, cRect.height);
           if (clipRight <= clipLeft || clipTop <= clipBottom) return;
 
           modalCamera.position.set(idx * 10, 0, 5.1);
