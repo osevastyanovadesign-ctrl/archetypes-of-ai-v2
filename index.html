@@ -5242,12 +5242,7 @@ html.modal-scroll-lock,
 html.modal-scroll-lock body {
   overflow: hidden !important;
   overscroll-behavior: none !important;
-  height: 100% !important;
-}
-html.modal-scroll-lock body {
-  position: fixed !important;
-  width: 100% !important;
-  /* do NOT set touch-action:none here — it blocks scrolling inside the modal on iOS */
+  /* no position:fixed — it was resetting scroll to top on close */
 }
 .modal-overlay.open {
   touch-action: manipulation;
@@ -6785,11 +6780,14 @@ const DIRECTIONS = [
       document.documentElement.classList.remove('modal-scroll-lock');
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
       delete document.body.dataset.modalScrollY;
-      // position was never fixed — only correct if something else moved scroll
-      if (Math.abs((window.scrollY || window.pageYOffset || 0) - y) > 2) {
-        window.scrollTo(0, y);
-      }
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => window.scrollTo(0, y));
     }
 
     let modalMode = 'browse';
@@ -8077,8 +8075,8 @@ if (readingToggle) {
 
     if (readingPanel) {
       if (isOpen) {
-        // Always at the bottom of the interpretation block
-        readingPanel.appendChild(readingToggle);
+        // After interpretation text, not inside it — near action buttons
+        readingPanel.after(readingToggle);
       } else {
         readingPanel.before(readingToggle);
       }
@@ -8116,8 +8114,8 @@ if (paidSpreadToggle) {
 
     if (isOpen) {
       paidSpreadPanel.hidden = false;
-      // Collapse control under the text, not above it
-      paidSpreadPanel.appendChild(paidSpreadToggle);
+      // After interpretation, next to other bottom actions — not inside the text
+      paidSpreadPanel.after(paidSpreadToggle);
     } else {
       originalParent.insertBefore(paidSpreadToggle, paidSpreadPanel);
       paidSpreadPanel.hidden = true;
