@@ -1161,8 +1161,8 @@ a{-webkit-tap-highlight-color:transparent}
 .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box{
   position: relative;
   left: 0;
-  width: min(460px, 48vw);
-  max-width: 460px;
+  width: min(420px, 44vw);
+  max-width: 420px;
   margin: 0 auto;
   transition: left .8s cubic-bezier(.22,.8,.25,1);
 }
@@ -1192,7 +1192,7 @@ a{-webkit-tap-highlight-color:transparent}
 
 .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle{
   position: absolute;
-  left: calc(50% + min(254px, 24vw) + 18px);
+  left: calc(50% + min(230px, 22vw) + 18px);
   top: 50%;
   transform: translateY(-50%);
   margin: 0;
@@ -1250,7 +1250,7 @@ color: #817052;
 
 /* Preserve card position */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box{
-  left: -210px;
+  left: -180px;
 }
 
 /* Close button */
@@ -1329,7 +1329,7 @@ box-shadow:
 
 /* Card moves left when interpretation opens */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box{
-  left: -210px;
+  left: -180px;
 }
 
 /* Close button */
@@ -2873,9 +2873,9 @@ box-shadow:
       }
 
       .spread-modal[data-mode="browse"] .slot-3d-box{
-        width: min(340px, 86vw) !important;
-        max-width: 340px !important;
-        margin: 10px auto 4px !important;
+        width: min(300px, 78vw) !important;
+        max-width: 300px !important;
+        margin: 0 auto !important;
       }
 
       .spread-modal[data-mode="browse"] .pushup-card{
@@ -5058,16 +5058,6 @@ box-shadow:
     display: none !important;
   }
 }
-/* Hide modal close while a card is zoomed (2/3-card mobile) */
-@media (max-width: 760px) {
-  .modal-overlay.open:has(.spread-composition.has-card-zoom) .modal-close-btn,
-  .spread-modal:has(.spread-composition.has-card-zoom) > .modal-close-btn {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-}
-
 /* === MOBILE CARD ZOOM (high specificity — must win over earlier !important layout) === */
 @media (max-width: 760px) {
   /* Max in-row sizes */
@@ -5163,7 +5153,7 @@ box-shadow:
     height: auto !important;
     margin: 0 auto 12px !important;
     overflow: visible !important;
-    padding: 40px 12px 24px !important;
+    padding: 48px 14px 28px !important;
     border-radius: 18px !important;
   }
 
@@ -5178,8 +5168,9 @@ box-shadow:
 
   .spread-modal[data-mode="browse"] .spread-modal-head {
     position: relative !important;
+    
     top: auto !important;
-    margin: 0 0 6px !important;
+    margin: 0 0 10px !important;
     padding: 0 44px 0 4px !important;
   }
 
@@ -5191,18 +5182,18 @@ box-shadow:
     width: 100% !important;
     position: relative !important;
     transform: none !important;
-    gap: 18px !important;
+    gap: 12px !important;
   }
 
   .spread-modal[data-mode="browse"] .slot-3d-box {
     position: relative !important;
     top: auto !important;
     left: auto !important;
-    width: min(340px, 86vw) !important;
-    max-width: 340px !important;
+    width: min(300px, 78vw) !important;
+    max-width: 300px !important;
     aspect-ratio: 9 / 16 !important;
     height: auto !important;
-    margin: 10px auto 4px !important;
+    margin: 0 auto 14px !important;
     overflow: visible !important;
     transform: none !important;
     flex-shrink: 0 !important;
@@ -7888,12 +7879,7 @@ if (paidSpreadToggle) {
             flipModalSlot(slot);
             return;
           }
-          // Single-card spreads: only flip, no zoom/tap enlarge
-          if (count === 1) {
-            flipModalSlot(slot);
-            return;
-          }
-          // Mobile 2/3-card spreads: tap = zoom center, double-tap = flip
+          // Mobile spreads only: tap = zoom center, double-tap = flip
           const now = performance.now();
           const dbl = now - dState.lastTap < 300;
           dState.lastTap = now;
@@ -7908,7 +7894,7 @@ if (paidSpreadToggle) {
         boxEl.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            if (mobileMq.matches && count > 1) toggleCardZoom();
+            if (mobileMq.matches) toggleCardZoom();
             else flipModalSlot(slot);
           }
         });
