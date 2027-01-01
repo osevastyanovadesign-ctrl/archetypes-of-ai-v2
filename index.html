@@ -1,5 +1,5 @@
 <!doctype html>   
-<html lang="ru">     
+<html lang="ru">    
 <head>
   <meta charset="utf-8"> 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -5133,25 +5133,31 @@ box-shadow:
 }
 
 
-/* MOBILE ONLY: gallery modal — card + text one scroll, CSS card, text open */
+/* MOBILE ONLY: gallery modal — card + text one scroll; top never clipped */
 @media (max-width: 760px) {
+  /* flex-start: centered tall modal was cutting the top of the card off-screen */
   .modal-overlay.open:has(.spread-modal[data-mode="browse"]) {
-    padding: 10px !important;
-    align-items: center !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 8px 10px 16px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
   }
   .spread-modal[data-mode="browse"] {
     position: relative !important;
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;
-    max-height: min(92dvh, 92vh) !important;
+    max-width: 100% !important;
+    /* modal scrolls inside; height limited but starts from TOP of overlay */
+    max-height: min(96dvh, 96vh) !important;
+    margin: 0 auto !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     -webkit-overflow-scrolling: touch !important;
-    padding: 52px 14px 22px !important; /* room under × */
+    padding: 48px 14px 24px !important;
     border-radius: 18px !important;
   }
-  /* × always top-right (sticky+float was jumping to the left in flex column) */
   .spread-modal[data-mode="browse"] > .modal-close-btn {
     position: absolute !important;
     top: 10px !important;
@@ -5163,15 +5169,17 @@ box-shadow:
   }
   .spread-modal[data-mode="browse"] .spread-modal-head {
     flex-shrink: 0 !important;
-    margin-bottom: 4px !important;
-    padding-right: 44px !important;
+    margin: 0 0 8px !important;
+    padding: 0 44px 0 4px !important;
+    min-height: 0 !important;
   }
   .spread-modal[data-mode="browse"] .spread-composition {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     width: 100% !important;
-    gap: 14px !important;
+    gap: 12px !important;
+    min-height: 0 !important;
   }
   .spread-modal[data-mode="browse"] .spread-slot {
     display: flex !important;
@@ -5181,15 +5189,16 @@ box-shadow:
     position: relative !important;
     transform: none !important;
   }
+  /* slightly smaller so full card fits under × without top crop */
   .spread-modal[data-mode="browse"] .slot-3d-box {
     position: relative !important;
     top: auto !important;
     left: auto !important;
-    width: min(260px, 68vw) !important;
-    max-width: 260px !important;
+    width: min(220px, 58vw) !important;
+    max-width: 220px !important;
     aspect-ratio: 9 / 16 !important;
     height: auto !important;
-    margin: 4px auto 14px !important;
+    margin: 0 auto 12px !important;
     max-height: none !important;
     overflow: visible !important;
     transform: none !important;
@@ -5205,7 +5214,7 @@ box-shadow:
     object-fit: cover !important;
     border: 1px solid rgba(168, 137, 83, 0.42);
     border-radius: inherit;
-    box-shadow: 0 14px 32px rgba(40, 39, 37, 0.16);
+    box-shadow: 0 12px 28px rgba(40, 39, 37, 0.14);
   }
   .spread-modal[data-mode="browse"] .pushup-card,
   .spread-modal[data-mode="browse"] .pushup-card.is-revealed {
