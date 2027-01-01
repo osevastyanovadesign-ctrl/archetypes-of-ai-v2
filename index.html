@@ -2171,39 +2171,23 @@ box-shadow:
     align-items: stretch;
   }
 
-    .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel{
-    max-height: none;
-    height: auto;
-    overflow: visible;
-    box-sizing: border-box;
-    padding: 15px 16px;
-    gap: 8px;
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel{
+    max-height: 72vh;
+    overflow: hidden;
+    padding: 18px 20px;
+    gap: 9px;
   }
 
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result{
+    .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result{
     width: 100%;
-    flex: 0 0 auto;
+    flex: 1 1 auto;
     min-height: 0;
-    max-height: none;
-    overflow: visible;
+    max-height: 58vh;
+    overflow-y: auto;
     overflow-wrap: anywhere;
-    font-size: 12.5px;
-    line-height: 1.5;
-    padding: 0;
-  }
-
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result .reading-body,
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result .reading-body p{
-    max-height: none;
-    overflow: visible;
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-
-  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-user-question{
-    margin-bottom: 4px;
-    font-size: 12px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.55;
+    padding-right: 6px;
   }
 }
     /* Three-card spread — prevent interpretation plate from covering cards.
@@ -7353,16 +7337,21 @@ if (paidSpreadToggle) {
   paidSpreadToggle.addEventListener('click', () => {
     const isOpen = paidSpreadToggle.getAttribute('aria-expanded') !== 'true';
 
-       if (isOpen) {
-      paidSpreadPanel.hidden = false;
+    paidSpreadToggle.setAttribute('aria-expanded', String(isOpen));
+    comp.classList.toggle('is-paid-spread-open', isOpen);
 
-      if (window.matchMedia('(max-width: 760px)').matches) {
-        paidSpreadPanel.after(paidSpreadToggle);
-      } else {
-        paidSpreadPanel.appendChild(paidSpreadToggle);
+    if (isOpen) {
+      paidSpreadPanel.hidden = false;
+      paidSpreadPanel.appendChild(paidSpreadToggle);
+      toggleInPanel = true;
+    } else {
+      if (toggleInPanel) {
+        originalParent.insertBefore(paidSpreadToggle, paidSpreadPanel);
+        toggleInPanel = false;
       }
 
-      toggleInPanel = true;
+      paidSpreadPanel.hidden = true;
+    }
 
     paidSpreadToggle.querySelector('span').textContent = isOpen
       ? (lang === 'ru' ? 'Свернуть толкование' : 'Close interpretation')
