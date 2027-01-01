@@ -6755,36 +6755,54 @@ async function generatePaidReading(cardsList, target) {
       const rest = cards.map((c) => c.image).filter((u) => u && !heroUrls.includes(u));
       const mobile = window.innerWidth < 760;
 
-      // 1) Critical only — card back + hero (do not flood mobile network)
+      // 1) Critical only — card back + hero faces (LCP / first screen)
       const critical = [back, ...heroUrls].filter(Boolean);
       critical.forEach((u) => preloadDecodedImage(u, { priority: 'high' }));
 
-      // 2) First gallery row — fewer on mobile, lower priority so LCP wins
-      const firstRow = rest.slice(0, mobile ? 4 : 8);
+      // 2) Tiny first gallery row — mobile: 2, desktop: 6 — low priority after paint
+      const firstRow = rest.slice(0, mobile ? 2 : 6);
       const startRow = () => firstRow.forEach((u) => preloadDecodedImage(u, { priority: 'low' }));
-      if ('requestIdleCallback' in window) requestIdleCallback(startRow, { timeout: 400 });
-      else setTimeout(startRow, 200);
+      if ('requestIdleCallback' in window) requestIdleCallback(startRow, { timeout: mobile ? 1200 : 500 });
+      else setTimeout(startRow, mobile ? 600 : 250);
 
-      // 3) Remaining — small batches only when idle (after first paint)
+      // 3) Rest of deck — idle batches. On mobile wait until #gallery is near viewport
+      //    so first open / hero / curtain are not fighting 70 image downloads.
       const queue = rest.slice(firstRow.length);
       if (companion) queue.push(companion);
       let idx = 0;
       const BATCH = mobile ? 2 : 6;
       const pump = () => {
         if (document.hidden) {
-          setTimeout(pump, 800);
+          setTimeout(pump, 900);
           return;
         }
         const end = Math.min(queue.length, idx + BATCH);
         for (; idx < end; idx++) preloadDecodedImage(queue[idx]);
         if (idx < queue.length) {
-          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 600 });
-          else setTimeout(pump, mobile ? 120 : 40);
+          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: mobile ? 1200 : 600 });
+          else setTimeout(pump, mobile ? 220 : 50);
         }
       };
-      if (queue.length) {
-        if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 900 });
-        else setTimeout(pump, 500);
+      const startQueue = () => {
+        if (!queue.length) return;
+        if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: mobile ? 2000 : 900 });
+        else setTimeout(pump, mobile ? 1000 : 500);
+      };
+      if (mobile && 'IntersectionObserver' in window) {
+        const gal = document.getElementById('gallery');
+        if (gal) {
+          const gio = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              gio.disconnect();
+              startQueue();
+            }
+          }, { rootMargin: '180px 0px', threshold: 0.01 });
+          gio.observe(gal);
+        } else {
+          startQueue();
+        }
+      } else {
+        startQueue();
       }
     }
 
@@ -8087,7 +8105,7 @@ if (deckBoostyOption) {
             <span class="gallery-edge-right" aria-hidden="true"></span>
             <span class="gallery-edge-bottom" aria-hidden="true"></span>
             <div class="gallery-face">
-              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" loading="${i < (window.innerWidth < 760 ? 4 : 8) ? 'eager' : 'lazy'}" decoding="async"${i < 4 ? ' fetchpriority="high"' : ''}>
+              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" loading="${i < (window.innerWidth < 760 ? 2 : 6) ? 'eager' : 'lazy'}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
               ${drawnIds.includes(c.id) ? `<span class="drawn-tag">${t('drawnTag')}</span>` : ''}
             </div>
           </div>
@@ -9729,8 +9747,6 @@ openSpreadModal([...pickedCards], {
       $('#year').textContent = new Date().getFullYear();
       loadDraws();
       setupHeroCardShuffle();
-      bindHeroParticles();
-      setupAboutShowcase();
       setupPreviewMode();
       rendererEventSetup();
 
@@ -9743,12 +9759,20 @@ openSpreadModal([...pickedCards], {
         updateDeckState();
       }
       setupCardOfDay();
-      setupSocialProof();
       setupFeedback();
-      setupScrollReveals();
+
+      // Non-critical chrome after first paint — particles, about, social, reveals
+      const idleExtras = () => {
+        try { bindHeroParticles(); } catch (_) {}
+        try { setupAboutShowcase(); } catch (_) {}
+        try { setupSocialProof(); } catch (_) {}
+        try { setupScrollReveals(); } catch (_) {}
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(idleExtras, { timeout: 1800 });
+      else setTimeout(idleExtras, 400);
 
       setInterval(expireDailyDraws, 30000);
-      // Images: critical first; rest idle (see scheduleBackgroundPreload)
+      // Images: critical first; bulk of deck waits for gallery on mobile
       scheduleBackgroundPreload();
 
       const params = new URLSearchParams(location.search);
@@ -9758,22 +9782,23 @@ openSpreadModal([...pickedCards], {
       const isReload = nav?.type === 'reload';
       const needsModalSoon = Boolean(sharedSpread || (slug && !isReload));
 
-      // Three.js: load when deck is near viewport (or immediately if deep-link modal)
+      // Three.js: load only when deck is near (mobile: almost on-screen — frees first paint)
       const startThree = () => initThree().catch((err) => console.error('Deck init failed', err));
       if (needsModalSoon) {
         startThree();
       } else {
         const deckEl = $('#deck') || $('#canvasScroll');
+        const mobileView = window.innerWidth < 760;
         if (deckEl && 'IntersectionObserver' in window) {
           const io = new IntersectionObserver((entries) => {
             if (entries.some((e) => e.isIntersecting)) {
               io.disconnect();
               startThree();
             }
-          }, { rootMargin: '200px 0px', threshold: 0.01 });
+          }, { rootMargin: mobileView ? '40px 0px' : '200px 0px', threshold: 0.01 });
           io.observe(deckEl);
         } else {
-          setTimeout(startThree, 600);
+          setTimeout(startThree, mobileView ? 1200 : 600);
         }
       }
 
