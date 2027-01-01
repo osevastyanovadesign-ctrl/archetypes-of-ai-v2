@@ -4590,16 +4590,149 @@ box-shadow:
     padding: 20px 18px !important;
   }
 }
-    /* Mobile — four action buttons in two rows */
-@media (max-width: 760px) {
-  #spreadCloseBtn{
-    display: none !important;
-  }
+    /* =========================================================
+   SPREAD MODAL — unified button system
+   Same visual language on desktop and mobile
+   ========================================================= */
 
+/* Bottom action buttons */
+.spread-modal .spread-modal-actions .button{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 46px !important;
+  padding: 0 20px !important;
+  border: 1px solid #c5ad83 !important;
+  border-radius: 999px !important;
+  background: #f7f2e9 !important;
+  color: #59472d !important;
+  box-shadow: 0 3px 12px rgba(80,62,35,.07) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .09em !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  white-space: normal !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+  transition: background .2s ease, border-color .2s ease,
+              color .2s ease, transform .2s ease !important;
+}
+
+/* Main action */
+.spread-modal #spreadOrderReadingBtn{
+  background: #a88953 !important;
+  border-color: #a88953 !important;
+  color: #fffdf8 !important;
+  box-shadow: 0 5px 16px rgba(100,75,35,.18) !important;
+}
+
+/* Secondary actions */
+.spread-modal .spread-modal-actions .button.secondary{
+  background: #f7f2e9 !important;
+  border-color: #c5ad83 !important;
+  color: #59472d !important;
+}
+
+/* Hover */
+.spread-modal .spread-modal-actions .button:hover{
+  background: #eee3d1 !important;
+  border-color: #a88953 !important;
+  color: #40311e !important;
+  transform: translateY(-1px) !important;
+}
+
+.spread-modal #spreadOrderReadingBtn:hover{
+  background: #927344 !important;
+  border-color: #927344 !important;
+  color: #ffffff !important;
+}
+
+/* Open / collapse interpretation */
+.spread-modal .reading-toggle{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-height: 46px !important;
+  padding: 0 24px !important;
+  border: 1px solid #b99b68 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg,#fffefa 0%,#f5efe4 100%) !important;
+  color: #59472d !important;
+  box-shadow: 0 4px 14px rgba(80,62,35,.10) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+  transition: background .2s ease, border-color .2s ease,
+              color .2s ease, transform .2s ease !important;
+}
+
+.spread-modal .reading-toggle:hover{
+  background: #eee3d1 !important;
+  border-color: #a88953 !important;
+  color: #40311e !important;
+}
+
+.spread-modal .reading-toggle-arrow{
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+/* Expand text control, when present */
+.spread-modal .reading-expand{
+  color: #80663e !important;
+  border-bottom-color: rgba(168,137,83,.55) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Top close button */
+.spread-modal .modal-close-btn{
+  width: 40px !important;
+  height: 40px !important;
+  border: 1px solid #c5ad83 !important;
+  border-radius: 50% !important;
+  background: #faf8f3 !important;
+  color: #59472d !important;
+  box-shadow: 0 3px 12px rgba(80,62,35,.08) !important;
+}
+
+.spread-modal .modal-close-btn:hover{
+  background: #eee3d1 !important;
+  border-color: #a88953 !important;
+  color: #40311e !important;
+}
+
+/* Keyboard focus */
+.spread-modal button:focus-visible{
+  outline: 2px solid #a88953 !important;
+  outline-offset: 3px !important;
+}
+
+/* Desktop action row */
+.spread-modal[data-mode="spread"] .spread-modal-actions{
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 0 auto 18px !important;
+}
+
+/* Mobile: same buttons, compact two-column layout */
+@media (max-width: 760px){
   .spread-modal[data-mode="spread"] .spread-modal-actions{
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: auto auto !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
     gap: 9px !important;
     width: 100% !important;
     padding: 0 4px !important;
@@ -4607,53 +4740,25 @@ box-shadow:
     box-sizing: border-box !important;
   }
 
-  .spread-modal[data-mode="spread"] .spread-modal-actions .button{
+  .spread-modal .spread-modal-actions .button{
     width: 100% !important;
     min-width: 0 !important;
-    white-space: normal !important;
-    justify-content: center !important;
-    text-align: center !important;
-    padding-left: 8px !important;
-    padding-right: 8px !important;
+    min-height: 46px !important;
+    padding: 6px 8px !important;
+    font-size: 9px !important;
+    letter-spacing: .06em !important;
   }
-}
-    /* Interpretation toggle — all spreads, desktop and mobile */
-.reading-toggle{
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 12px !important;
-  min-height: 48px !important;
-  padding: 0 28px !important;
-  background: linear-gradient(135deg, #fffefa 0%, #f5efe4 100%) !important;
-  border: 1px solid #b99b68 !important;
-  border-radius: 6px !important;
-  color: #59472d !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  letter-spacing: .09em !important;
-  text-transform: uppercase !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  box-shadow: 0 4px 16px rgba(80, 62, 35, .13),
-              inset 0 1px 0 rgba(255,255,255,.95) !important;
-  cursor: pointer !important;
-}
 
-.reading-toggle:hover{
-  background: #eee3d1 !important;
-  border-color: #a88953 !important;
-  color: #40311e !important;
-}
-    /* Collapse interpretation — shared position for all spreads */
-.spread-composition .pushup-card > .reading-toggle,
-.spread-composition .paid-spread-panel > .paid-spread-toggle{
-  position: relative !important;
-  inset: auto !important;
-  transform: none !important;
-  order: 999 !important;
-  align-self: flex-start !important;
-  margin: 18px 0 0 !important;
+  .spread-modal .reading-toggle{
+    min-height: 44px !important;
+    padding: 0 18px !important;
+    font-size: 10px !important;
+  }
+
+  .spread-modal .modal-close-btn{
+    width: 36px !important;
+    height: 36px !important;
+  }
 }
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
