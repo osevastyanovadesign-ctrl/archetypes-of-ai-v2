@@ -6012,8 +6012,8 @@ closeBtn: 'Закрыть',
         // 78 cards: 6×13 is tall on phones; prefer 7–8 cols for a shorter fan
         const preferred = mobile ? 7 : (availableWidth >= 1100 ? 13 : 10);
         const cols = pickCols(preferred, Math.max(1, count));
-        const stepX = mobile ? 0.92 : 1.18;
-        const stepZ = mobile ? 0.88 : 1.14;
+        const stepX = 1.18;
+        const stepZ = 1.14;
         const padTop = mobile ? 1.25 : 1.9;
         const padBottom = mobile ? 1.1 : 1.05;
         const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.12 + 0.1;
