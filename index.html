@@ -3796,6 +3796,52 @@ box-shadow:
         margin-top: 14px !important;
         width: 100% !important;
       }
+      /* THREE CARDS — equal individual containers, no overlap */
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards{
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot{
+  position: relative !important;
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot .slot-3d-box{
+  position: relative !important;
+  flex: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  aspect-ratio: 9 / 16 !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+}
 
       /* Modal 3D canvas: don't leave black corner */
       .spread-modal-canvas{
