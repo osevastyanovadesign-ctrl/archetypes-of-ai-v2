@@ -5156,6 +5156,54 @@ box-shadow:
   }
 }
 
+
+/* MOBILE ONLY: no veil — title + gold shimmer, deck visible immediately */
+@media (max-width: 760px) {
+  .deck-curtain,
+  .deck-section.curtain-playing .deck-curtain {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px 16px 12px !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    animation: none !important;
+    filter: none !important;
+    min-height: 0 !important;
+  }
+  .deck-curtain .curtain-copy,
+  .deck-section.curtain-playing .curtain-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    pointer-events: none !important;
+  }
+  .deck-curtain .curtain-title,
+  .deck-section.curtain-playing .curtain-title {
+    animation: title-gold-shimmer 3.2s ease-in-out both !important;
+    margin-bottom: 0 !important;
+  }
+  .deck-curtain .curtain-skip {
+    display: none !important;
+  }
+  /* Never hide the deck on mobile */
+  .deck-section.curtain-playing .canvas-scroll,
+  .deck-section.curtain-playing .deck-stage-shell {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .deck-section {
+    overflow: visible !important;
+  }
+}
+
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -6249,24 +6297,34 @@ if (deckBoostyOption) {
       else Promise.race([Promise.all([decodeHero, fontsReady]), new Promise((res) => setTimeout(res, 650))]).then(revealHero);
 
       if (!deckSection || !curtain) return;
+      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
+
+      // Mobile: no veil — keep title + shimmer, deck visible from load
+      if (isMobileCurtain) {
+        deckSection.classList.remove('curtain-playing');
+        const skip = document.querySelector('#curtainSkip');
+        if (skip) skip.hidden = true;
+        window.archetypesDeckReady = null;
+        return;
+      }
+
       let visited = false, ready = false, started = false, finished = false;
       const cleanup = () => {
         if (finished) return;
         finished = true;
+        deckSection.classList.remove('curtain-playing');
         curtain.remove();
         window.archetypesDeckReady = null;
       };
       document.querySelector('#curtainSkip')?.addEventListener('click', cleanup);
-      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
       const begin = () => {
         if (finished || !visited || !ready || started) return;
         started = true;
         deckSection.classList.add('curtain-playing');
         curtain.addEventListener('animationend', (e) => {
-          if (e.target === curtain && (e.animationName === 'curtain-veil-seq' || e.animationName === 'curtain-veil-seq-mobile')) cleanup();
+          if (e.target === curtain && e.animationName === 'curtain-veil-seq') cleanup();
         }, { once: true });
-        // Mobile: wait for slower sequence to finish (text first, then veil)
-        setTimeout(cleanup, isMobileCurtain ? 9800 : 7400);
+        setTimeout(cleanup, 7400);
       };
       window.archetypesDeckReady = () => { ready = true; begin(); };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) cleanup();
@@ -6274,12 +6332,10 @@ if (deckBoostyOption) {
         const observer = new IntersectionObserver((entries) => {
           if (entries[0].isIntersecting) {
             visited = true;
-            // On mobile start only when more of the section is on screen
-            if (isMobileCurtain && entries[0].intersectionRatio < 0.28) return;
             begin();
             observer.disconnect();
           }
-        }, { threshold: isMobileCurtain ? [0.28, 0.4, 0.55] : 0.12 });
+        }, { threshold: 0.12 });
         observer.observe(deckSection);
       } else {
         visited = true;
@@ -7870,7 +7926,7 @@ if (paidSpreadToggle) {
       }
       modalSlots = [];
       resetCurrentSpread({ keepMode: false });
-      modalReturnFocus?.focus?.();
+      try { modalReturnFocus?.focus?.({ preventScroll: true }); } catch (_) { try { modalReturnFocus?.focus?.(); } catch (__) {} }
       modalReturnFocus = null;
     }
 function openDeckOrderModal() {
