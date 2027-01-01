@@ -5200,8 +5200,12 @@ box-shadow:
     z-index: 1 !important;
   }
 
-  .spread-modal[data-mode="browse"] .slot-3d-box.no-webgl .slot-3d-fallback,
+  /* Fallback image only when WebGL is off — otherwise it doubles under the 3D card */
   .spread-modal[data-mode="browse"] .slot-3d-fallback {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  .spread-modal[data-mode="browse"] .slot-3d-box.no-webgl .slot-3d-fallback {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
