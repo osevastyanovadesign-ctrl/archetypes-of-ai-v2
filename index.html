@@ -5012,6 +5012,45 @@ box-shadow:
     padding-right: 8px !important;
   }
 }
+    /* Paid spread — clearly visible interpretation button */
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+
+  min-height: 48px !important;
+  padding: 0 28px !important;
+
+  background: linear-gradient(
+    135deg,
+    #fffefa 0%,
+    #f5efe4 100%
+  ) !important;
+
+  border: 1px solid #b99b68 !important;
+  border-radius: 6px !important;
+
+  color: #59472d !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .09em !important;
+  text-transform: uppercase !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow:
+    0 4px 16px rgba(80, 62, 35, .13),
+    inset 0 1px 0 rgba(255,255,255,.95) !important;
+
+  cursor: pointer !important;
+}
+
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle:hover{
+  background: #eee3d1 !important;
+  border-color: #a88953 !important;
+  color: #40311e !important;
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
