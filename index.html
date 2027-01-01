@@ -5422,6 +5422,12 @@ html.modal-scroll-lock body {
     font-weight: 600 !important;
     opacity: 1 !important;
     visibility: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
 }
 
@@ -5453,12 +5459,8 @@ html.modal-scroll-lock body {
     white-space: normal !important;
     line-height: 1.25 !important;
   }
-  /* Remove "Закрыть" under interpretation — X also hidden on mobile modal */
+  /* Only the text button "Закрыть" under interpretation — keep modal X */
   #spreadCloseBtn {
-    display: none !important;
-  }
-  .spread-modal .modal-close-btn,
-  #spreadModalClose {
     display: none !important;
   }
 
@@ -6755,21 +6757,16 @@ const DIRECTIONS = [
       const y = window.scrollY || window.pageYOffset || 0;
       document.documentElement.classList.add('modal-scroll-lock');
       document.body.dataset.modalScrollY = String(y);
-      document.body.style.top = '-' + y + 'px';
-      document.body.style.position = 'fixed';
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
-      document.body.style.overflow = 'hidden';
+      // overflow-only lock — keeps real scroll position (no jump on close on desktop)
       document.documentElement.style.overflow = 'hidden';
-      // Block page scroll only; allow pan inside modal panels (interpretation / cards area)
+      document.body.style.overflow = 'hidden';
       if (!window.__modalScrollGuards) {
         const scrollRoot = (t) => t && t.closest && t.closest(
           '.spread-modal, .dialog-card, .reading-dialog, #spreadModalCard, .paid-spread-panel, .pushup-card, .modal-overlay.open'
         );
         window.__modalTouchGuard = (e) => {
           if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
-          if (scrollRoot(e.target)) return; // let modal / reading scroll
+          if (scrollRoot(e.target)) return;
           e.preventDefault();
         };
         window.__modalWheelGuard = (e) => {
@@ -6786,26 +6783,13 @@ const DIRECTIONS = [
       if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
       const y = Number(document.body.dataset.modalScrollY || 0);
       document.documentElement.classList.remove('modal-scroll-lock');
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
       delete document.body.dataset.modalScrollY;
-      // Restore exact page position (desktop + mobile). Double rAF avoids jump-to-top after reflow.
-      const restore = () => {
-        window.scrollTo({ top: y, left: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
-        if (Math.abs((window.scrollY || window.pageYOffset || 0) - y) > 1) {
-          window.scrollTo(0, y);
-        }
-      };
-      restore();
-      requestAnimationFrame(() => {
-        restore();
-        requestAnimationFrame(restore);
-      });
+      // position was never fixed — only correct if something else moved scroll
+      if (Math.abs((window.scrollY || window.pageYOffset || 0) - y) > 2) {
+        window.scrollTo(0, y);
+      }
     }
 
     let modalMode = 'browse';
@@ -8298,7 +8282,7 @@ if (paidSpreadToggle) {
         bindReadingExpand(comp);
         bindModalCardParticles(comp);
       });
-      $('#spreadModalClose')?.focus();
+      try { $('#spreadModalClose')?.focus({ preventScroll: true }); } catch (_) { $('#spreadModalClose')?.focus(); }
     }
 
     function closeSpreadModal() {
