@@ -962,12 +962,10 @@ a{-webkit-tap-highlight-color:transparent}
   pointer-events: none;
   z-index: 1125;
   background: transparent !important;
-  opacity: 0;
-  visibility: hidden;
+  display: none; /* prevents black WebGL buffer flash on mobile */
 }
 .modal-overlay.open .spread-modal-canvas{
-  opacity: 1;
-  visibility: visible;
+  display: block;
 }
 /* Modal card FX layer — light dust only, no full-block shine */
 .modal-card-fx-layer{
@@ -1182,11 +1180,11 @@ a{-webkit-tap-highlight-color:transparent}
   gap: 14px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid rgba(168,137,83,.24);
-  border-radius: 4px;
-  background: transparent;
-  color: #9a8665;
-  box-shadow: none;
+  border: 1px solid rgba(168,137,83,.4);
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.94);
+  color: #5f5138;
+  box-shadow: 0 8px 18px rgba(58, 49, 37, 0.1);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: .08em;
@@ -1194,7 +1192,7 @@ a{-webkit-tap-highlight-color:transparent}
   cursor: pointer;
   z-index: 8;
   transition: background .25s ease, border-color .25s ease,
-             color .25s ease;
+             color .25s ease, box-shadow .25s ease;
 }
 
 .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle{
@@ -1206,14 +1204,41 @@ a{-webkit-tap-highlight-color:transparent}
 }
 
 .spread-composition[data-mode="paid-reading"] .reading-toggle:hover{
-  background: rgba(250,246,237,.35);
-  border-color: rgba(168,137,83,.48);
-  color: #817052;
+  background: rgba(255, 252, 245, 0.98);
+  border-color: rgba(168,137,83,.55);
+  color: #5f5138;
+  box-shadow: 0 10px 24px rgba(58, 49, 37, 0.12);
 }
 
 .spread-composition[data-mode="paid-reading"] .reading-toggle-arrow{
   font-size: 17px;
   line-height: 1;
+}
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(168,137,83,.4);
+  border-radius: 999px;
+  background: rgba(250, 248, 245, 0.94);
+  color: #5f5138;
+  box-shadow: 0 8px 18px rgba(58, 49, 37, 0.1);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 8;
+  transition: background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.spread-composition[data-mode="paid-reading"] .paid-spread-toggle:hover{
+  background: rgba(255, 252, 245, 0.98);
+  border-color: rgba(168,137,83,.55);
+  color: #5f5138;
+  box-shadow: 0 10px 24px rgba(58, 49, 37, 0.12);
 }
 
 /* Interpretation — adaptive height, no inner scrolling */
@@ -5537,32 +5562,66 @@ html.modal-scroll-lock body {
     top: auto !important;
   }
 
-  /* Gallery / browse: card + text scroll together with the modal */
+  /* Gallery / browse: full-screen plate so 3D card cannot stick out above modal */
+  .modal-overlay.open:has(.spread-modal[data-mode="browse"]) {
+    padding: 0 !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+  }
   .spread-modal[data-mode="browse"] {
     display: flex !important;
     flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    height: 100vh !important;
+    max-height: 100dvh !important;
+    max-height: 100vh !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
+    padding: max(12px, env(safe-area-inset-top, 0px)) 14px max(20px, env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
   }
   .spread-modal[data-mode="browse"] .spread-composition {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
+    width: 100% !important;
+    flex: 1 0 auto !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
   }
   .spread-modal[data-mode="browse"] .slot-3d-box {
     position: relative !important;
     top: auto !important;
     z-index: 5 !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin: 8px auto 16px !important;
+    width: min(280px, 72vw) !important;
+    max-width: 280px !important;
     max-height: none !important;
   }
   .spread-modal[data-mode="browse"] .pushup-card {
     position: relative !important;
     transform: none !important;
     width: 100% !important;
+    max-width: 100% !important;
+  }
+  .spread-modal[data-mode="browse"] .modal-close-btn {
+    position: sticky !important;
+    top: 0 !important;
+    align-self: flex-end !important;
+    float: none !important;
+    margin: 0 0 8px auto !important;
+    z-index: 20 !important;
   }
 }
+
 
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
@@ -7727,6 +7786,8 @@ document.addEventListener('click', (e) => {
           modalRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
           modalRenderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
           modalRenderer.setClearColor(0x000000, 0);
+          modalRenderer.setClearAlpha(0);
+          modalRenderer.autoClear = true;
           modalRenderer.shadowMap.enabled = true;
           modalRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
           modalRenderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -7817,9 +7878,11 @@ document.addEventListener('click', (e) => {
         const cardBounds = container.getBoundingClientRect();
         let moving = performance.now() < modalLayoutAnimatingUntil;
 
-        // Clear entire canvas once
+        // Clear entire canvas once (must stay fully transparent — no black bars)
+        modalRenderer.setClearColor(0x000000, 0);
+        modalRenderer.setClearAlpha(0);
         modalRenderer.setScissorTest(false);
-        modalRenderer.clear();
+        modalRenderer.clear(true, true, true);
         modalRenderer.setScissorTest(true);
 
         modalSlots.forEach((slot, idx) => {
