@@ -3689,40 +3689,46 @@ box-shadow:
         max-width: 280px !important;
       }
 
-      /* Keep 2-card hero pair (do not flatten to a row) */
+            /* Two cards — stable side-by-side layout */
       .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards,
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards{
-        display: block !important;
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards{
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
         position: relative !important;
-        height: min(58vw, 340px) !important;
-        min-height: 280px !important;
-        gap: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 10px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
         overflow: visible !important;
-        flex-wrap: nowrap !important;
+        transform: none !important;
       }
+
       .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot,
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot{
-        position: absolute !important;
-        top: 50% !important;
-        left: 50% !important;
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot{
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
         flex: none !important;
-        pointer-events: none !important;
-        background: transparent !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        margin: 0 !important;
+        overflow: visible !important;
       }
-      .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot[data-slot="0"],
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="0"]{
-        transform: translate(calc(-50% - 22vw), -50%) rotate(-9deg) !important;
-        z-index: 2 !important;
-      }
-      .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot[data-slot="1"],
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .spread-slot[data-slot="1"]{
-        transform: translate(calc(-50% + 22vw), -50%) rotate(9deg) !important;
-        z-index: 2 !important;
-      }
+
       .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box{
-        width: min(44vw, 168px) !important;
+      .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box{
+        width: min(100%, 168px) !important;
         max-width: 168px !important;
+        aspect-ratio: 9 / 16 !important;
+        margin: 0 auto !important;
         pointer-events: auto !important;
       }
       /* Reading panel — full width under cards (never over them) */
