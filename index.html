@@ -2519,54 +2519,6 @@ box-shadow:
       .paid-user-question{
         font-size: 13px !important;
       }
-      /* Shared reading area — always below cards on mobile (free + paid) */
-      .spread-composition[data-mode="paid-reading"] .paid-spread-reading,
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-reading,
-.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading,
-.spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-reading{
-        position: relative !important;
-        grid-column: 1 !important;
-        grid-row: 2 !important;
-        left: auto !important;
-        right: auto !important;
-        top: auto !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        transform: none !important;
-        align-items: stretch !important;
-        justify-content: flex-start !important;
-        gap: 12px !important;
-        margin: 8px 0 0 !important;
-        padding: 0 !important;
-        order: 2 !important;
-        flex-shrink: 0 !important;
-      }
-
-      .spread-composition[data-mode="paid-reading"] .paid-spread-cards{
-        order: 1 !important;
-        flex-shrink: 0 !important;
-      }
-
-      .spread-composition[data-mode="paid-reading"] .paid-spread-toggle{
-        align-self: center !important;
-        width: auto !important;
-        min-height: 40px !important;
-      }
-
-      .spread-composition[data-mode="paid-reading"] .paid-spread-panel,
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel,
-.spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel,
-.spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-panel{
-        position: relative !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        max-height: none !important;
-        height: auto !important;
-        overflow: visible !important;
-        padding: 18px 16px !important;
-        border-radius: 16px !important;
-        box-sizing: border-box !important;
-      }
 
       /* Generic slot size fallback inside reading modals */
       .spread-composition[data-mode="paid-reading"] .slot-3d-box{
