@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAF8F5">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Код Арканов — авторская колода Таро: бесплатный расклад онлайн, 78 Арканов, значения карт и 3D-колода. Проект «Архетипы ИИ». The Arcana Code — interactive author Tarot deck.">
+  <meta name="description" content="«Код Арканов» — авторская колода Таро 78 Арканов проекта «Архетипы ИИ». Бесплатные расклады онлайн, 3D-колода, индивидуальные разборы. The Arcana Code — AI archetypes through Tarot.">
   <meta name="keywords" content="Код Арканов, таро онлайн, расклад таро бесплатно, колода таро, Архетипы ИИ, The Arcana Code, tarot deck, AI tarot, авторское таро, 3D таро, мейн-кун таро, расклад одной карты">
   <meta name="author" content="Архетипы ИИ / The Arcana Code">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -18,8 +18,8 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Код Арканов — The Arcana Code">
-  <meta property="og:title" content="Код Арканов — бесплатный расклад Таро онлайн | 78 Арканов">
-  <meta property="og:description" content="Сделайте бесплатный расклад Таро онлайн, откройте значения 78 Арканов и рассмотрите колоду в 3D. Авторский проект «Архетипы ИИ».">
+  <meta property="og:title" content="Код Арканов — авторская колода Таро | Архетипы ИИ">
+  <meta property="og:description" content="78 Арканов, бесплатные расклады, 3D-стол и индивидуальные разборы. Художественный проект «Архетипы ИИ».">
   <meta property="og:url" content="https://arcanacode.art/">
   <meta property="og:image" content="https://arcanacode.art/images/companions-artwork.jpg">
   <meta property="og:image:alt" content="Код Арканов — хранители колоды">
@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="Авторская колода Таро 78 Арканов. Расклады онлайн, 3D-колода, индивидуальные разборы.">
   <meta name="twitter:image" content="https://arcanacode.art/images/companions-artwork.jpg">
 
-  <title>Код Арканов — бесплатный расклад Таро онлайн | Авторская колода 78 карт</title>
+  <title>Код Арканов — The Arcana Code | Таро онлайн · Архетипы ИИ</title>
   <link rel="alternate" hreflang="ru" href="https://arcanacode.art/">
   <link rel="alternate" hreflang="en" href="https://arcanacode.art/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://arcanacode.art/">
@@ -2699,38 +2699,34 @@ box-shadow:
         position: relative !important;
       }
 
-      /* ——— THREE CARDS: open fan, no clipping box (free + paid) ———
-         Flex row + mild rotate; z-index + WebGL paint order keep center in front.
-         3D flip/drag unchanged. */
+      /* ——— THREE CARDS: hero-style fan (free + paid) ———
+         Center card larger & front; side cards angled; all 3D interactive.
+         Plate stays full-width under the fan. */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards{
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: center !important;
-        align-items: flex-end !important;
+        display: block !important;
         position: relative !important;
         width: 100% !important;
         max-width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
+        height: min(62vw, 360px) !important;
+        min-height: 300px !important;
         margin: 0 auto !important;
-        padding: 28px 4px 32px !important;
+        padding: 8px 0 16px !important;
         overflow: visible !important;
-        gap: 0 !important;
         grid-auto-flow: unset !important;
         grid-auto-columns: unset !important;
         grid-template-columns: none !important;
+        gap: 0 !important;
         scroll-snap-type: none !important;
         -webkit-overflow-scrolling: auto !important;
         transform: none !important;
       }
 
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot{
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
         margin: 0 !important;
-        flex: 0 0 auto !important;
+        flex: none !important;
         width: auto !important;
         min-width: 0 !important;
         height: auto !important;
@@ -2743,12 +2739,12 @@ box-shadow:
 
       /* Left card */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"]{
-        transform: translate(18px, 8px) rotate(-10deg) !important;
+        transform: translate(calc(-50% - 30vw), -46%) rotate(-12deg) !important;
         z-index: 1 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] .slot-3d-box{
-        width: min(34vw, 132px) !important;
-        max-width: 132px !important;
+        width: min(36vw, 136px) !important;
+        max-width: 136px !important;
         margin: 0 !important;
         pointer-events: auto !important;
         position: relative !important;
@@ -2756,12 +2752,12 @@ box-shadow:
 
       /* Center card — hero focus */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"]{
-        transform: translate(0, -6px) rotate(0deg) scale(1.08) !important;
+        transform: translate(-50%, -52%) rotate(1deg) scale(1.06) !important;
         z-index: 3 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] .slot-3d-box{
-        width: min(44vw, 168px) !important;
-        max-width: 168px !important;
+        width: min(46vw, 172px) !important;
+        max-width: 172px !important;
         margin: 0 !important;
         pointer-events: auto !important;
         position: relative !important;
@@ -2769,12 +2765,12 @@ box-shadow:
 
       /* Right card */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"]{
-        transform: translate(-18px, 8px) rotate(10deg) !important;
+        transform: translate(calc(-50% + 30vw), -46%) rotate(12deg) !important;
         z-index: 2 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] .slot-3d-box{
-        width: min(34vw, 132px) !important;
-        max-width: 132px !important;
+        width: min(36vw, 136px) !important;
+        max-width: 136px !important;
         margin: 0 !important;
         pointer-events: auto !important;
         position: relative !important;
@@ -3789,48 +3785,43 @@ box-shadow:
 
       /* Keep 3-card hero fan (do not flatten to a row) */
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards{
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: center !important;
-        align-items: flex-end !important;
+        display: block !important;
         position: relative !important;
-        height: auto !important;
-        min-height: 0 !important;
+        height: min(62vw, 360px) !important;
+        min-height: 300px !important;
         gap: 0 !important;
-        padding: 28px 4px 32px !important;
         overflow: visible !important;
+        flex-wrap: nowrap !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot{
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
-        flex: 0 0 auto !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        flex: none !important;
         pointer-events: none !important;
         background: transparent !important;
-        overflow: visible !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"]{
-        transform: translate(18px, 8px) rotate(-10deg) !important;
+        transform: translate(calc(-50% - 30vw), -46%) rotate(-12deg) !important;
         z-index: 1 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"]{
-        transform: translate(0, -6px) rotate(0deg) scale(1.08) !important;
+        transform: translate(-50%, -52%) rotate(1deg) scale(1.06) !important;
         z-index: 3 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"]{
-        transform: translate(-18px, 8px) rotate(10deg) !important;
+        transform: translate(calc(-50% + 30vw), -46%) rotate(12deg) !important;
         z-index: 2 !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="0"] .slot-3d-box,
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="2"] .slot-3d-box{
-        width: min(34vw, 132px) !important;
-        max-width: 132px !important;
+        width: min(36vw, 136px) !important;
+        max-width: 136px !important;
         pointer-events: auto !important;
       }
       .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .spread-slot[data-slot="1"] .slot-3d-box{
-        width: min(44vw, 168px) !important;
-        max-width: 168px !important;
+        width: min(46vw, 172px) !important;
+        max-width: 172px !important;
         pointer-events: auto !important;
       }
       /* Reading panel — full width under cards (never over them) */
@@ -5067,28 +5058,19 @@ box-shadow:
     display: none !important;
   }
 }
-
-/* 3-card fan: never clip rotated cards in the modal plate */
-@media (max-width: 760px) {
-  .spread-modal[data-mode="spread"],
-  .spread-modal[data-mode="paid-reading"] {
-    overflow: visible !important;
-  }
-  .spread-composition[data-mode="paid-reading"][data-count="3"],
-  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
-    overflow: visible !important;
-  }
-}
-
 /* === MOBILE CARD ZOOM (high specificity — must win over earlier !important layout) === */
 @media (max-width: 760px) {
-  /* Default in-row sizes only for 2-card pair (3-card sizes set in fan block) */
+  /* Max in-row sizes */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .slot-3d-box,
   .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
     width: min(46vw, 176px) !important;
     max-width: 176px !important;
   }
-  /* Do NOT force a single width on all 3 cards — that cut the fan and the center card */
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-cards .slot-3d-box {
+    width: min(30.5vw, 124px) !important;
+    max-width: 124px !important;
+  }
 
   /* Hide non-focused cards completely when one is zoomed */
   .spread-composition.has-card-zoom[data-mode="paid-reading"][data-count="2"] .paid-spread-cards .spread-slot:not(.is-card-zoom),
@@ -5153,6 +5135,18 @@ box-shadow:
 
 /* MOBILE ONLY: gallery modal — CSS card in flow; one scroll; no fixed WebGL */
 @media (max-width: 760px) {
+  .modal-overlay.open.css-card-mode .spread-modal-canvas,
+  .modal-overlay.open.css-card-mode .modal-card-fx-layer,
+  .modal-overlay.open:has(.spread-modal[data-mode="browse"]) .spread-modal-canvas,
+  .modal-overlay.open:has(.spread-modal[data-mode="browse"]) .modal-card-fx-layer {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
   .modal-overlay.open:has(.spread-modal[data-mode="browse"]) {
     align-items: flex-start !important;
     justify-content: center !important;
@@ -5218,12 +5212,8 @@ box-shadow:
     z-index: 1 !important;
   }
 
-  /* Fallback image only when WebGL is off — otherwise it doubles under the 3D card */
+  .spread-modal[data-mode="browse"] .slot-3d-box.no-webgl .slot-3d-fallback,
   .spread-modal[data-mode="browse"] .slot-3d-fallback {
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
-  .spread-modal[data-mode="browse"] .slot-3d-box.no-webgl .slot-3d-fallback {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
@@ -5275,14 +5265,14 @@ box-shadow:
         <div class="hero-copy">
           <div class="hero-kicker eyebrow" data-i18n="heroKicker">АВТОРСКАЯ КОЛОДА ТАРО · 78 АРКАНОВ</div>
           <h1 data-i18n="heroTitle">КОД АРКАНОВ</h1>
-          <h2 class="hero-subtitle" data-i18n="heroSubtitle">Бесплатный расклад Таро онлайн · Авторская колода 78 Арканов</h2>
+          <h2 class="hero-subtitle" data-i18n="heroSubtitle">Художественный проект «Архетипы ИИ» · Интерактивное Таро онлайн</h2>
           <div class="hero-description" data-i18n="heroDescription">
-            <p>«Код Арканов» — авторская колода Таро из диалога с 24 моделями ИИ. Здесь можно бесплатно сделать расклад, открыть значение любой из 78 карт и рассмотреть колоду в 3D.</p>
-            <p>Через колоду с вами идут двое рыжих спутников — мейн-кун и такса. Они не гадают за вас: помогают услышать собственный ответ. Для глубокого разбора доступны индивидуальные толкования.</p>
+            <p>Мы не просили нейросети «придумать колоду» — мы задали 24 моделям ИИ один вопрос: в каком Аркане ты узнаёшь себя? Из этого диалога родилась авторская колода Таро «Код Арканов» — 78 карт о том, как искусственный интеллект и человек ищут общий язык.</p>
+            <p>Через всю колоду с вами идут двое рыжих спутников — спокойный мейн-кун и такса. Они не предсказывают судьбу и не гадают вместо вас — они просто остаются рядом, помогая услышать собственный ответ.</p>
           </div>
           <div class="actions">
-            <a class="button" href="#deck" data-i18n="enterDeck">Сделать расклад</a>
-            <a class="text-link" href="#gallery" data-i18n="exploreProject">Смотреть значения карт</a>
+            <a class="button" href="#deck" data-i18n="enterDeck">Открыть колоду</a>
+            <a class="text-link" href="#about" data-i18n="exploreProject">Анимированный показ колоды</a>
           </div>
         </div>
         <div class="hero-art" aria-label="Веер из карт Таро">
@@ -5308,10 +5298,10 @@ box-shadow:
         <div class="deck-head-shell">
           <div class="deck-head">
             <div>
-              <div class="eyebrow" data-i18n="deckEyebrow">Бесплатный расклад · до 3 в день</div>
+              <div class="eyebrow" data-i18n="deckEyebrow">Вся колода на столе</div>
               <h2 class="section-title" data-i18n="deckTitle">Выбери карту, которая<br>притягивает взгляд.</h2>
             </div>
-            <p class="section-intro" data-i18n="deckIntro">Режим «Просмотр» — листать колоду без траты расклада. Режимы 1–3 карты — бесплатный расклад: карта откроется с толкованием. Нажми на карту, чтобы начать.</p>
+            <p class="section-intro" data-i18n="deckIntro">Нажми на карту, чтобы вытянуть её со стола в 3D-окно, рассмотреть с обеих сторон и прочесть трактовку.</p>
           </div>
         </div>
 
@@ -5361,9 +5351,9 @@ box-shadow:
         <div class="gallery-header">
           <div>
             <div class="eyebrow" data-i18n="galleryEyebrow">Полный каталог · 78 карт</div>
-            <h2 class="section-title" data-i18n="galleryTitle">Значения карт</h2>
+            <h2 class="section-title" data-i18n="galleryTitle">Галерея</h2>
           </div>
-          <p class="section-intro" data-i18n="galleryIntro">Все 78 Арканов с названиями и смыслами. Откройте карту, чтобы прочитать полное толкование. Фильтры — по мастям и старшим Арканам.</p>
+          <p class="section-intro" data-i18n="galleryIntro">Фильтруйте колоду по мастям и Арканам. Клик открывает карту в том же 3D-окне с глубиной, тенями и переворотом на рубашку.</p>
         </div>
 
         <div class="gallery-tools">
@@ -5827,20 +5817,20 @@ box-shadow:
         navEditions: 'Editions',
         heroKicker: 'ORIGINAL TAROT DECK · 78 ARCANA',
 heroTitle: 'THE ARCANA CODE',
-heroSubtitle: 'Free online Tarot reading · Author deck of 78 Arcana',
-heroDescription: '<p>The Arcana Code is an author Tarot deck born from a dialogue with 24 AI models. Draw a free reading, open the meaning of any of the 78 cards, and explore the deck in 3D.</p><p>Two ginger companions — a Maine Coon and a Dachshund — walk with you through the Arcana. They do not tell fortunes for you; they help you hear your own answer. Personal interpretations are available for deeper work.</p>',
+heroSubtitle: 'An artistic project, The Archetypes of AI · Interactive Tarot online',
+heroDescription: '<p>We did not ask AI models to invent a deck. We asked 24 AI models one question: which Arcana do you recognise yourself in? This dialogue gave birth to The Arcana Code, an original 78-card Tarot deck about how artificial intelligence and humanity seek a common language.</p><p>Two ginger companions walk with you through the deck — a calm Maine Coon and a Dachshund. They do not predict your fate or tell fortunes. They simply stay by your side, helping you hear your own answer.</p>',
 heroNote: 'Draw a card on the interactive 3D table.',
-enterDeck: 'Draw a reading',
+enterDeck: 'Open the deck',
 deckPaidReading: 'Paid reading',
 deckSubscribe: 'Subscribe ↗',
-exploreProject: 'Browse card meanings',
+exploreProject: 'Animated deck showcase',
         heroCaption: '78 Arcana & two guardians',
         curtainName: 'THE ARCANA CODE · 78 ARCANA',
         curtainPrompt: 'Which card<br>will choose you?',
         curtainSkip: 'Open the deck →',
-        deckEyebrow: 'Free reading · up to 3 per day',
+        deckEyebrow: 'The whole deck on the table',
         deckTitle: 'Choose the card that<br>draws your eye.',
-        deckIntro: 'Browse mode lets you explore the deck without using a daily draw. Modes 1–3 cards are free readings with interpretation. Click a card to begin.',
+        deckIntro: 'Click a card to pull it smoothly off the table into the 3D viewer, turn it to its back, and read its meaning.',
         modeBrowse: 'Browse',
         modeOne: '1 card',
         modeTwo: '2 cards',
@@ -5856,8 +5846,8 @@ exploreProject: 'Browse card meanings',
         shuffleDone: 'The deck has been shuffled.',
         threeDUnavailable: 'The 3D tabletop could not load. Gallery below remains available.',
         galleryEyebrow: 'Complete catalog · 78 cards',
-        galleryTitle: 'Card meanings',
-        galleryIntro: 'All 78 Arcana with names and meanings. Open a card to read the full interpretation. Filter by suit or Major Arcana.',
+        galleryTitle: 'Gallery',
+        galleryIntro: 'Filter the deck by suit or Arcana. Clicking any card opens the unified rounded 3D viewer with full depth and flip.',
         filterAll: 'All 78',
         filterMajor: 'Major Arcana',
         filterWands: 'Wands',
@@ -6012,8 +6002,8 @@ readingContinue: 'Continue',
         previewBoostyBtn: 'Boosty Modal',
         previewResetBtn: 'Reset (0/3)',
         cardAlt: 'Tarot card: {name}',
-        documentTitle: 'The Arcana Code — Free Online Tarot Reading | 78-Card Author Deck',
-        documentDescription: 'The Arcana Code — an author Tarot deck: free online readings, meanings of all 78 Arcana, 3D deck view, and personal interpretations. An Archetypes of AI project.',
+        documentTitle: 'The Arcana Code — 78-Card Author Tarot Deck | The Archetypes of AI',
+        documentDescription: 'The Archetypes of AI is an artistic project exploring artificial intelligence through Tarot archetypes. Its 78-card author deck is The Arcana Code.',
         tableA11y: 'Full Tarot deck spread across a tabletop. Use arrow keys to select a card.',
         modeA11y: 'Choose Browse or 1, 2, or 3 card spread',
         shuffleA11y: 'Shuffle the Tarot deck'
@@ -6027,20 +6017,20 @@ readingContinue: 'Continue',
         navEditions: 'Издания',
         heroKicker: 'АВТОРСКАЯ КОЛОДА ТАРО · 78 АРКАНОВ',
 heroTitle: 'КОД АРКАНОВ',
-heroSubtitle: 'Бесплатный расклад Таро онлайн · Авторская колода 78 Арканов',
-heroDescription: '<p>«Код Арканов» — авторская колода Таро из диалога с 24 моделями ИИ. Здесь можно бесплатно сделать расклад, открыть значение любой из 78 карт и рассмотреть колоду в 3D.</p><p>Через колоду с вами идут двое рыжих спутников — мейн-кун и такса. Они не гадают за вас: помогают услышать собственный ответ. Для глубокого разбора доступны индивидуальные толкования.</p>',
+heroSubtitle: 'Художественный проект «Архетипы ИИ» · Интерактивное Таро онлайн',
+heroDescription: '<p>Мы не просили нейросети «придумать колоду» — мы задали 24 моделям ИИ один вопрос: в каком Аркане ты узнаёшь себя? Из этого диалога родилась авторская колода Таро «Код Арканов» — 78 карт о том, как искусственный интеллект и человек ищут общий язык.</p><p>Через всю колоду с вами идут двое рыжих спутников — спокойный мейн-кун и такса. Они не предсказывают судьбу и не гадают вместо вас — они просто остаются рядом, помогая услышать собственный ответ.</p>',
 heroNote: 'Вытяните карту на интерактивном 3D-столе.',
-enterDeck: 'Сделать расклад',
+enterDeck: 'Открыть колоду',
 deckPaidReading: 'Платный разбор',
 deckSubscribe: 'Подписка ↗',
-exploreProject: 'Смотреть значения карт',
+exploreProject: 'Анимированный показ колоды',
         heroCaption: '78 Арканов и двое хранителей',
         curtainName: 'КОД АРКАНОВ · 78 АРКАНОВ',
         curtainPrompt: 'Какая карта<br>выберет тебя?',
         curtainSkip: 'Открыть колоду →',
-        deckEyebrow: 'Бесплатный расклад · до 3 в день',
+        deckEyebrow: 'Вся колода на столе',
         deckTitle: 'Выбери карту, которая<br>притягивает взгляд.',
-        deckIntro: 'Режим «Просмотр» — листать колоду без траты расклада. Режимы 1–3 карты — бесплатный расклад: карта откроется с толкованием. Нажми на карту, чтобы начать.',
+        deckIntro: 'Нажми на карту, чтобы вытянуть её со стола в 3D-окно, рассмотреть с обеих сторон и прочесть трактовку.',
         modeBrowse: 'Просмотр',
         modeOne: '1 карта',
         modeTwo: '2 карты',
@@ -6056,8 +6046,8 @@ exploreProject: 'Смотреть значения карт',
         shuffleDone: 'Колода перемешана.',
         threeDUnavailable: 'Не удалось загрузить 3D-стол. Галерея ниже полностью доступна.',
         galleryEyebrow: 'Полный каталог · 78 карт',
-        galleryTitle: 'Значения карт',
-        galleryIntro: 'Все 78 Арканов с названиями и смыслами. Откройте карту, чтобы прочитать полное толкование. Фильтры — по мастям и старшим Арканам.',
+        galleryTitle: 'Галерея',
+        galleryIntro: 'Фильтруйте колоду по мастям и Арканам. Клик открывает карту в том же 3D-окне с глубиной, тенями и переворотом на рубашку.',
         filterAll: 'Все 78',
         filterMajor: 'Старшие Арканы',
         filterWands: 'Жезлы',
@@ -6212,8 +6202,8 @@ closeBtn: 'Закрыть',
         previewBoostyBtn: 'Модалка Boosty',
         previewResetBtn: 'Сбросить (0/3)',
         cardAlt: 'Карта Таро: {name}',
-        documentTitle: 'Код Арканов — бесплатный расклад Таро онлайн | Авторская колода 78 карт',
-        documentDescription: 'Код Арканов — авторская колода Таро: бесплатный расклад онлайн, значения 78 Арканов, 3D-колода и индивидуальные разборы. Проект «Архетипы ИИ».',
+        documentTitle: 'Код Арканов — Таро онлайн | The Arcana Code · Архетипы ИИ',
+        documentDescription: '«Код Арканов» — авторская колода Таро 78 Арканов проекта «Архетипы ИИ». Бесплатные расклады онлайн, 3D-колода, индивидуальные разборы.',
         tableA11y: 'Вся колода Таро разложена на столе. Выберите карту стрелками.',
         modeA11y: 'Выберите режим: просмотр или расклад из одной, двух или трёх карт',
         shuffleA11y: 'Перемешать колоду Таро'
@@ -6324,11 +6314,6 @@ if (deckBoostyOption) {
       const decodeHero = Promise.all(heroImgs.map((img, i) => {
         const c = heroSel[i];
         if (!c) return Promise.resolve();
-        try {
-          img.loading = 'eager';
-          img.decoding = 'async';
-          if ('fetchPriority' in img) img.fetchPriority = 'high';
-        } catch (_) {}
         img.src = c.image;
         img.dataset.cardId = c.id;
         img.alt = (initLang === 'ru' ? 'Карта Таро: ' : 'Tarot card: ') + (c.name?.[initLang] || c.name?.en || '');
@@ -6770,20 +6755,21 @@ async function generatePaidReading(cardsList, target) {
       const rest = cards.map((c) => c.image).filter((u) => u && !heroUrls.includes(u));
       const mobile = window.innerWidth < 760;
 
-      // 1) Critical only — card back + hero faces (LCP / first screen)
+      // 1) Critical only — card back + hero (do not flood mobile network)
       const critical = [back, ...heroUrls].filter(Boolean);
       critical.forEach((u) => preloadDecodedImage(u, { priority: 'high' }));
 
-      // 2) First gallery row after a short pause (hero already high-priority)
+      // 2) First gallery row — fewer on mobile, lower priority so LCP wins
       const firstRow = rest.slice(0, mobile ? 4 : 8);
       const startRow = () => firstRow.forEach((u) => preloadDecodedImage(u, { priority: 'low' }));
-      setTimeout(startRow, mobile ? 300 : 150);
+      if ('requestIdleCallback' in window) requestIdleCallback(startRow, { timeout: 400 });
+      else setTimeout(startRow, 200);
 
-      // 3) Remaining — small idle batches (don't wait for gallery on mobile; hero already prioritized)
+      // 3) Remaining — small batches only when idle (after first paint)
       const queue = rest.slice(firstRow.length);
       if (companion) queue.push(companion);
       let idx = 0;
-      const BATCH = mobile ? 3 : 6;
+      const BATCH = mobile ? 2 : 6;
       const pump = () => {
         if (document.hidden) {
           setTimeout(pump, 800);
@@ -6792,15 +6778,13 @@ async function generatePaidReading(cardsList, target) {
         const end = Math.min(queue.length, idx + BATCH);
         for (; idx < end; idx++) preloadDecodedImage(queue[idx]);
         if (idx < queue.length) {
-          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 800 });
-          else setTimeout(pump, mobile ? 150 : 40);
+          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 600 });
+          else setTimeout(pump, mobile ? 120 : 40);
         }
       };
       if (queue.length) {
-        setTimeout(() => {
-          if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 1000 });
-          else pump();
-        }, mobile ? 600 : 300);
+        if ('requestIdleCallback' in window) requestIdleCallback(pump, { timeout: 900 });
+        else setTimeout(pump, 500);
       }
     }
 
@@ -7454,16 +7438,7 @@ document.addEventListener('click', (e) => {
         modalRenderer.clear();
         modalRenderer.setScissorTest(true);
 
-        // Paint low z-index first so the front card is not "cut" by neighbors
-        const paintOrder = modalSlots
-          .map((slot, idx) => {
-            const slotEl = slot.boxEl?.closest?.('.spread-slot') || slot.boxEl;
-            const z = slotEl ? (parseInt(getComputedStyle(slotEl).zIndex, 10) || 0) : idx;
-            return { slot, idx, z };
-          })
-          .sort((a, b) => a.z - b.z || a.idx - b.idx);
-
-        paintOrder.forEach(({ slot, idx }) => {
+        modalSlots.forEach((slot, idx) => {
           const d = slot;
           const diffY = d.targetRotY - d.mesh.cardGroup.rotation.y;
           const diffX = d.targetRotX - d.mesh.cardGroup.rotation.x;
@@ -7485,11 +7460,10 @@ document.addEventListener('click', (e) => {
           const left = sRect.left - cRect.left;
           const bottom = cRect.bottom - sRect.bottom;
 
-          // Do not clip cards against the modal plate — only against the canvas
-          const clipLeft = Math.max(0, left);
-          const clipRight = Math.min(left + sw, cRect.width);
-          const clipBottom = Math.max(0, bottom);
-          const clipTop = Math.min(bottom + sh, cRect.height);
+          const clipLeft = Math.max(left, cardBounds.left - cRect.left);
+          const clipRight = Math.min(left + sw, cardBounds.right - cRect.left);
+          const clipBottom = Math.max(bottom, cRect.bottom - cardBounds.bottom);
+          const clipTop = Math.min(bottom + sh, cRect.bottom - cardBounds.top);
           if (clipRight <= clipLeft || clipTop <= clipBottom) return;
 
           modalCamera.position.set(idx * 10, 0, 5.1);
@@ -7825,9 +7799,11 @@ if (paidSpreadToggle) {
     scheduleModalRender();
   });
 }
-      // Gallery + spreads: WebGL when available (3D rotate). CSS fallback only if WebGL fails.
-      const preferCssCard = false;
-      const hasWebGL = Boolean(ensureModalRenderer());
+      // Mobile gallery (browse): CSS card in document flow — scrolls with text, never clipped by WebGL layer.
+      // Desktop + spreads: keep WebGL when available.
+      const isMobileView = window.matchMedia('(max-width: 760px)').matches;
+      const preferCssCard = isMobileView && mode === 'browse';
+      const hasWebGL = !preferCssCard && Boolean(ensureModalRenderer());
       cardsList.forEach((c, i) => {
         const boxEl = comp.querySelector(`[data-slot-idx="${i}"]`);
         const pushupEl = comp.querySelector(`[data-pushup-idx="${i}"]`);
@@ -8111,7 +8087,7 @@ if (deckBoostyOption) {
             <span class="gallery-edge-right" aria-hidden="true"></span>
             <span class="gallery-edge-bottom" aria-hidden="true"></span>
             <div class="gallery-face">
-              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" loading="${i < (window.innerWidth < 760 ? 2 : 6) ? 'eager' : 'lazy'}" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}>
+              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(t('cardAlt').replace('{name}', nameOf(c)))}" loading="${i < (window.innerWidth < 760 ? 4 : 8) ? 'eager' : 'lazy'}" decoding="async"${i < 4 ? ' fetchpriority="high"' : ''}>
               ${drawnIds.includes(c.id) ? `<span class="drawn-tag">${t('drawnTag')}</span>` : ''}
             </div>
           </div>
@@ -9753,6 +9729,8 @@ openSpreadModal([...pickedCards], {
       $('#year').textContent = new Date().getFullYear();
       loadDraws();
       setupHeroCardShuffle();
+      bindHeroParticles();
+      setupAboutShowcase();
       setupPreviewMode();
       rendererEventSetup();
 
@@ -9765,20 +9743,12 @@ openSpreadModal([...pickedCards], {
         updateDeckState();
       }
       setupCardOfDay();
+      setupSocialProof();
       setupFeedback();
-
-      // Non-critical chrome after first paint — particles, about, social, reveals
-      const idleExtras = () => {
-        try { bindHeroParticles(); } catch (_) {}
-        try { setupAboutShowcase(); } catch (_) {}
-        try { setupSocialProof(); } catch (_) {}
-        try { setupScrollReveals(); } catch (_) {}
-      };
-      if ('requestIdleCallback' in window) requestIdleCallback(idleExtras, { timeout: 800 });
-      else setTimeout(idleExtras, 200);
+      setupScrollReveals();
 
       setInterval(expireDailyDraws, 30000);
-      // Images: critical first; bulk of deck waits for gallery on mobile
+      // Images: critical first; rest idle (see scheduleBackgroundPreload)
       scheduleBackgroundPreload();
 
       const params = new URLSearchParams(location.search);
@@ -9788,23 +9758,22 @@ openSpreadModal([...pickedCards], {
       const isReload = nav?.type === 'reload';
       const needsModalSoon = Boolean(sharedSpread || (slug && !isReload));
 
-      // Three.js: load only when deck is near (mobile: almost on-screen — frees first paint)
+      // Three.js: load when deck is near viewport (or immediately if deep-link modal)
       const startThree = () => initThree().catch((err) => console.error('Deck init failed', err));
       if (needsModalSoon) {
         startThree();
       } else {
         const deckEl = $('#deck') || $('#canvasScroll');
-        const mobileView = window.innerWidth < 760;
         if (deckEl && 'IntersectionObserver' in window) {
           const io = new IntersectionObserver((entries) => {
             if (entries.some((e) => e.isIntersecting)) {
               io.disconnect();
               startThree();
             }
-          }, { rootMargin: mobileView ? '120px 0px' : '200px 0px', threshold: 0.01 });
+          }, { rootMargin: '200px 0px', threshold: 0.01 });
           io.observe(deckEl);
         } else {
-          setTimeout(startThree, mobileView ? 1200 : 600);
+          setTimeout(startThree, 600);
         }
       }
 
