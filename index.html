@@ -3669,10 +3669,10 @@ box-shadow:
       }
       .canvas-scroll{
         min-height: 240px;
-        max-height: 52vh;
+        max-height: none;
       }
       .canvas-scroll canvas{
-        max-height: 52vh;
+        max-height: none;
       }
 
       /* Spreads: never clip; reading always under cards */
@@ -4339,7 +4339,7 @@ box-shadow:
       }
       .canvas-scroll{
         margin-bottom: 8px;
-        max-height: 52vh !important;
+        max-height: none !important;
       }
       .spread-modal-actions .button,
       .deck-controls .button,
@@ -5204,6 +5204,13 @@ box-shadow:
   }
 }
 
+
+/* MOBILE ONLY: hide text "Закрыть" in spread actions (backdrop / × still work) */
+@media (max-width: 760px) {
+  #spreadCloseBtn {
+    display: none !important;
+  }
+}
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -6205,16 +6212,16 @@ closeBtn: 'Закрыть',
           }
           return best;
         };
-        // 78 cards: 6×13 is tall on phones; prefer 7–8 cols for a shorter fan
-        const preferred = mobile ? 7 : (availableWidth >= 1100 ? 13 : 10);
+        // Desktop spacing unchanged. Mobile mirrors desktop proportions (from mobile-tuned build).
+        const preferred = mobile ? 8 : (availableWidth >= 1100 ? 13 : 10);
         const cols = pickCols(preferred, Math.max(1, count));
-        const stepX = mobile ? 0.92 : 1.18;
-        const stepZ = mobile ? 0.88 : 1.14;
-        const padTop = mobile ? 1.25 : 1.9;
-        const padBottom = mobile ? 1.1 : 1.05;
+        const stepX = mobile ? 1.02 : 1.18;
+        const stepZ = mobile ? 0.98 : 1.14;
+        const padTop = mobile ? 1.35 : 1.9;
+        const padBottom = mobile ? 1.2 : 1.05;
         const gridWidth = (cols - 1) * stepX + CARD_W + stepX * 0.12 + 0.1;
         const pixelScale = mobile
-          ? Math.min(58, availableWidth / (gridWidth + 0.65))
+          ? Math.min(64, availableWidth / (gridWidth + 0.5))
           : Math.min(86, availableWidth / (gridWidth + 0.9));
         const rows = Math.max(1, Math.ceil(count / cols));
         const worldHeight = (rows - 1) * stepZ + CARD_H + padTop + padBottom;
