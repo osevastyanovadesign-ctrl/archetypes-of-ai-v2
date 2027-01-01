@@ -5530,6 +5530,361 @@ html.modal-scroll-lock body {
   }
 }
 
+
+/* ============================================================
+   Gallery (browse) modal — card stays put, text scrolls
+   Top-tarot style: sticky card + readable interpretation
+   ============================================================ */
+
+/* Desktop: two columns, card sticky, text scrolls in its column */
+@media (min-width: 761px) {
+  .spread-modal[data-mode="browse"] {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 92vh !important;
+    overflow: hidden !important; /* modal shell does not scroll as a whole */
+  }
+  .spread-modal[data-mode="browse"] .spread-modal-head {
+    flex-shrink: 0 !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-composition {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-slot {
+    display: grid !important;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) !important;
+    gap: clamp(28px, 3.5vw, 56px) !important;
+    align-items: start !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
+  .spread-modal[data-mode="browse"] .slot-3d-box {
+    position: sticky !important;
+    top: 8px !important;
+    align-self: start !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    z-index: 3 !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card {
+    align-self: stretch !important;
+    max-height: calc(92vh - 88px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 8px !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-title {
+    font-size: clamp(26px, 2.4vw, 34px) !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-text,
+  .spread-modal[data-mode="browse"] .pushup-card .reading-body,
+  .spread-modal[data-mode="browse"] .pushup-card p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+}
+
+/* Mobile: card sticky under header, interpretation scrolls under it */
+@media (max-width: 760px) {
+  .spread-modal[data-mode="browse"] {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: min(94dvh, 94vh) !important;
+    overflow: hidden !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-modal-head {
+    flex-shrink: 0 !important;
+    position: relative !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-composition {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .spread-modal[data-mode="browse"] .slot-3d-box {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    width: min(240px, 62vw) !important;
+    max-width: 240px !important;
+    margin: 0 auto !important;
+    /* soft fade so text doesn't clash under card edges */
+    background: linear-gradient(to bottom, var(--paper) 70%, transparent) !important;
+    padding-bottom: 6px !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 4px 20px !important;
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-title {
+    font-size: 24px !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card .pushup-text,
+  .spread-modal[data-mode="browse"] .pushup-card .reading-body,
+  .spread-modal[data-mode="browse"] .pushup-card p {
+    font-size: 14.5px !important;
+    line-height: 1.7 !important;
+  }
+}
+
+
+/* ============================================================
+   Spreads (free + paid): agency-style layout
+   - cards keep 9:16 (never square)
+   - interpretation + actions live in one text column
+   - desktop 1-card mirrors gallery: card | text
+   ============================================================ */
+
+/* Hard lock tarot proportions everywhere in the modal */
+.spread-modal .slot-3d-box {
+  aspect-ratio: 9 / 16 !important;
+  height: auto !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+}
+
+/* ---- Desktop: free + paid reading chrome ---- */
+@media (min-width: 761px) {
+  .spread-modal[data-mode="spread"],
+  .spread-modal[data-mode="paid-reading"] {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 92vh !important;
+    overflow: hidden !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-modal-head,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-head {
+    order: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-composition,
+  .spread-modal[data-mode="paid-reading"] .spread-composition {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  /* Actions under text — same visual language as interpretation toggle */
+  .spread-modal[data-mode="spread"] .spread-modal-actions,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-actions {
+    order: 2 !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    margin: 12px 0 4px !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-modal-actions .button,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-actions .button {
+    min-height: 44px !important;
+    padding: 0 18px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(168,137,83,.45) !important;
+    background: #efe8dc !important;
+    color: #5c4f3a !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: .08em !important;
+    text-transform: uppercase !important;
+    width: auto !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,.55) inset, 0 2px 8px rgba(40,39,37,.06) !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-modal-actions .button:hover,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-actions .button:hover {
+    background: #e6ddce !important;
+    border-color: rgba(168,137,83,.6) !important;
+    color: #473e30 !important;
+  }
+
+  /* 1-card: gallery-like split — card sticky left, text scrolls right */
+  .spread-composition[data-mode="spread"][data-count="1"],
+  .spread-composition[data-mode="paid-reading"][data-count="1"] {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr) !important;
+    gap: clamp(24px, 3vw, 48px) !important;
+    align-items: start !important;
+    height: 100% !important;
+  }
+  .spread-composition[data-mode="spread"][data-count="1"] .spread-slot,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open {
+    display: contents !important; /* children join parent grid */
+  }
+  .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .slot-3d-box {
+    grid-column: 1 !important;
+    grid-row: 1 / span 3 !important;
+    position: sticky !important;
+    top: 8px !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    margin: 0 !important;
+    left: auto !important;
+    transform: none !important;
+    aspect-ratio: 9 / 16 !important;
+  }
+  .spread-composition[data-mode="spread"][data-count="1"] .reading-toggle,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .reading-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    justify-self: start !important;
+    margin: 0 0 10px !important;
+  }
+  .spread-composition[data-mode="spread"][data-count="1"] .pushup-card,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .pushup-card,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot.is-reading-open .pushup-card {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    max-height: calc(92vh - 160px) !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    padding: 4px 6px 8px 0 !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+  }
+
+  /* Multi-card: cards on top row, shared text below */
+  .spread-composition[data-mode="spread"][data-count="2"],
+  .spread-composition[data-mode="spread"][data-count="3"],
+  .spread-composition[data-mode="paid-reading"][data-count="2"],
+  .spread-composition[data-mode="paid-reading"][data-count="3"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-cards,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-cards {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box {
+    width: min(160px, 18vw) !important;
+    max-width: 180px !important;
+    aspect-ratio: 9 / 16 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading,
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* ---- Mobile spreads: cards on top, text + unified buttons below ---- */
+@media (max-width: 760px) {
+  .spread-modal[data-mode="spread"],
+  .spread-modal[data-mode="paid-reading"] {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: min(94dvh, 94vh) !important;
+    overflow: hidden !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-composition,
+  .spread-modal[data-mode="paid-reading"] .spread-composition {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-modal-actions,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-actions {
+    order: 2 !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    margin: 10px 0 4px !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-modal-actions .button,
+  .spread-modal[data-mode="paid-reading"] .spread-modal-actions .button {
+    width: 100% !important;
+    min-height: 42px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(168,137,83,.45) !important;
+    background: #efe8dc !important;
+    color: #5c4f3a !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+  }
+
+  .spread-modal .slot-3d-box {
+    aspect-ratio: 9 / 16 !important;
+    height: auto !important;
+  }
+
+  .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box,
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box {
+    width: min(260px, 68vw) !important;
+    max-width: 260px !important;
+    aspect-ratio: 9 / 16 !important;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .slot-3d-box {
+    width: min(40vw, 148px) !important;
+    max-width: 148px !important;
+    aspect-ratio: 9 / 16 !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="3"] .slot-3d-box {
+    width: min(30vw, 112px) !important;
+    max-width: 112px !important;
+    aspect-ratio: 9 / 16 !important;
+  }
+
+  .spread-composition[data-mode="paid-reading"] .reading-toggle,
+  .spread-composition[data-mode="paid-reading"] .paid-spread-toggle,
+  .spread-composition[data-mode="spread"] .reading-toggle {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
 </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
