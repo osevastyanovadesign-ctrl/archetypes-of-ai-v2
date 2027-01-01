@@ -1157,12 +1157,12 @@ a{-webkit-tap-highlight-color:transparent}
   transform: translateX(-90px);
 }
 
-/* Card */
+/* Card — unified desktop size */
 .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box{
   position: relative;
   left: 0;
-  width: min(460px, 48vw);
-  max-width: 460px;
+  width: min(420px, 48vw);
+  max-width: 420px;
   margin: 0 auto;
   transition: left .8s cubic-bezier(.22,.8,.25,1);
 }
@@ -1192,7 +1192,7 @@ a{-webkit-tap-highlight-color:transparent}
 
 .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle{
   position: absolute;
-  left: calc(50% + min(254px, 24vw) + 18px);
+  left: calc(50% + min(228px, 24vw) + 18px);
   top: 50%;
   transform: translateY(-50%);
   margin: 0;
@@ -1347,7 +1347,7 @@ box-shadow:
   height: auto;
   padding: 28px clamp(22px, 3vw, 38px);
   border-color: rgba(255, 255, 255, 0.9);
-background: linear-gradient(
+  background: linear-gradient(
   145deg,
   rgba(255, 255, 252, 0.72),
   rgba(248, 244, 235, 0.62)
@@ -2073,8 +2073,8 @@ box-shadow:
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  max-height: 78vh;
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
   padding: 28px clamp(22px, 3vw, 38px);
 
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -2226,7 +2226,11 @@ box-shadow:
   }
 
   .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-panel,
-.spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-panel{
+  .spread-composition[data-mode="paid-reading"][data-count="3"].is-paid-spread-open .paid-spread-panel{
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
     max-height: min(32vh, 300px) !important;
     overflow-y: auto !important;
     scrollbar-width: none !important;
