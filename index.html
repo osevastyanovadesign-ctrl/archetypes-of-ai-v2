@@ -2149,7 +2149,7 @@ box-shadow:
     transform: translateX(calc((min(100vw, 1324px) - 840px) / -2));
   }
 
-  /* Button and reading panel stay inside the composition */
+    /* Button and reading panel stay inside the composition */
   .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-reading{
     position: absolute;
     right: 0;
@@ -2169,6 +2169,21 @@ box-shadow:
     width: min(460px, 36%);
     transform: translateY(-50%);
     align-items: stretch;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel{
+    max-height: 72vh;
+    overflow: hidden;
+    padding: 18px 20px;
+    gap: 9px;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result{
+    font-size: 13px;
+    line-height: 1.55;
+    max-height: 58vh;
+    overflow-y: auto;
+    min-height: 0;
   }
 }
     /* Three-card spread — prevent interpretation plate from covering cards.
