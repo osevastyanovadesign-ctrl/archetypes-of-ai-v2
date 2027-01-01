@@ -2054,10 +2054,33 @@ box-shadow:
   justify-content: center;
 }
 
-.spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel{
-  width: 100%;
-  box-sizing: border-box;
-}
+  .spread-composition[data-mode="paid-reading"][data-count="2"].is-paid-spread-open .paid-spread-panel{
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    padding: 15px 16px;
+    gap: 8px;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-result{
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    font-size: 12.5px;
+    line-height: 1.5;
+    padding: 0;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-spread-panel .reading-body{
+    max-height: none;
+    overflow: visible;
+  }
+
+  .spread-composition[data-mode="paid-reading"][data-count="2"] .paid-user-question{
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
 
 /* Three cards: reading remains below */
 .spread-composition[data-mode="paid-reading"][data-count="3"] .paid-spread-reading{
