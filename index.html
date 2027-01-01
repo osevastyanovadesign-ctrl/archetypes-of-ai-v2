@@ -5026,6 +5026,17 @@ box-shadow:
   border-color: #a88953 !important;
   color: #40311e !important;
 }
+    /* Free 2-card spread — collapse button at the bottom of interpretation */
+.spread-modal[data-mode="spread"]
+.spread-composition[data-count="2"]
+.paid-spread-panel > .paid-spread-toggle {
+  position: relative !important;
+  inset: auto !important;
+  order: 999 !important;
+  align-self: flex-start !important;
+  margin: 18px 0 0 !important;
+  transform: none !important;
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
