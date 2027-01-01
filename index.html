@@ -1,4 +1,4 @@
-<!doctype html>    
+<!doctype html>   
 <html lang="ru">    
 <head>
   <meta charset="utf-8"> 
@@ -5196,43 +5196,8 @@ box-shadow:
 }
 
 
-/* --- Compact curtain (mobile): short stage, then full deck after open --- */
-@media (max-width: 760px) {
-  /* While curtain is in DOM / playing — section is a compact stage, not full deck height */
-  .deck-section:has(#deckCurtain),
-  .deck-section.curtain-playing {
-    max-height: min(70dvh, 520px) !important;
-    min-height: min(70dvh, 520px) !important;
-    overflow: hidden !important;
-  }
-  .deck-section:has(#deckCurtain) .deck-workspace,
-  .deck-section.curtain-playing .deck-workspace {
-    /* hide layout bulk under the veil without changing final deck metrics */
-    max-height: 0 !important;
-    overflow: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-  .deck-curtain {
-    position: absolute !important;
-    inset: 0 !important;
-    padding: 28px 20px !important;
-    justify-content: center !important;
-  }
-  .curtain-copy > .eyebrow {
-    margin-bottom: 14px !important;
-    font-size: 11px !important;
-  }
-  .curtain-title {
-    font-size: clamp(34px, 9.5vw, 52px) !important;
-    line-height: 1.08 !important;
-    margin: 0 0 18px !important;
-    letter-spacing: 0.04em !important;
-  }
-  .curtain-skip {
-    margin-top: 18px !important;
-  }
-}
+/* compact curtain removed */
+
 
 /* Modal open: do not scroll the page behind; only modal content scrolls */
 .modal-overlay.open {
@@ -5304,32 +5269,8 @@ html.modal-scroll-lock body {
 
 
 
-/* Smooth deck appearance after curtain */
-@media (max-width: 760px) {
-  .deck-section .deck-workspace,
-  .deck-section .deck-stage-shell,
-  .deck-section .canvas-scroll,
-  .deck-section .deck-bottom,
-  .deck-section .deck-modes-shell {
-    transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 0.8, 0.25, 1);
-  }
-  .deck-section.curtain-playing .deck-workspace,
-  .deck-section.curtain-playing .deck-stage-shell,
-  .deck-section.curtain-playing .canvas-scroll,
-  .deck-section.curtain-playing .deck-bottom,
-  .deck-section:has(#deckCurtain) .deck-workspace {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-workspace,
-  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-stage-shell,
-  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .canvas-scroll,
-  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-bottom,
-  .deck-section:not(.curtain-playing):not(:has(#deckCurtain)) .deck-modes-shell {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* simultaneous reveal removed — no mobile curtain */
+
 
 
 /* === MOBILE CARD ZOOM (high specificity — must win over earlier !important layout) === */
@@ -5403,6 +5344,196 @@ html.modal-scroll-lock body {
     width: min(82vw, 320px) !important;
     max-width: 320px !important;
     margin: 0 auto !important;
+  }
+}
+
+
+/* ========== MOBILE: no curtain — static gold title + deck always visible ========== */
+@media (max-width: 760px) {
+  .deck-curtain {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 28px 16px 12px !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+    animation: none !important;
+  }
+  .deck-section.curtain-playing .deck-curtain,
+  .deck-section .deck-curtain {
+    animation: none !important;
+  }
+  .curtain-copy {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    pointer-events: none !important;
+  }
+  .curtain-copy > .eyebrow {
+    margin-bottom: 12px !important;
+    font-size: 11px !important;
+  }
+  .curtain-title {
+    font-size: clamp(32px, 9vw, 48px) !important;
+    line-height: 1.1 !important;
+    margin: 0 !important;
+    letter-spacing: 0.04em !important;
+    animation: title-gold-shimmer 4s ease-in-out infinite !important;
+  }
+  .curtain-skip {
+    display: none !important;
+  }
+  /* Never hide deck content on mobile */
+  .deck-section.curtain-playing .deck-head,
+  .deck-section.curtain-playing .deck-modes-shell,
+  .deck-section.curtain-playing .deck-workspace,
+  .deck-section.curtain-playing .deck-stage-shell,
+  .deck-section.curtain-playing .canvas-scroll,
+  .deck-section.curtain-playing .deck-bottom,
+  .deck-section:has(#deckCurtain) .deck-head,
+  .deck-section:has(#deckCurtain) .deck-modes-shell,
+  .deck-section:has(#deckCurtain) .deck-workspace,
+  .deck-section:has(#deckCurtain) .deck-stage-shell,
+  .deck-section:has(#deckCurtain) .canvas-scroll,
+  .deck-section:has(#deckCurtain) .deck-bottom,
+  .deck-section.curtain-playing .canvas-scroll,
+  .deck-section.curtain-playing .deck-stage-shell,
+  .deck-section.curtain-playing .deck-bottom {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    max-height: none !important;
+  }
+  .deck-section:has(#deckCurtain),
+  .deck-section.curtain-playing,
+  .deck-section.deck-reveal {
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* ----- 1-card spread: force visible layout ----- */
+  .spread-composition[data-mode="paid-reading"][data-count="1"],
+  .spread-composition[data-mode="spread"][data-count="1"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 200px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .spread-slot,
+  .spread-composition[data-mode="spread"][data-count="1"] .spread-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .slot-3d-box,
+  .spread-composition[data-mode="spread"][data-count="1"] .slot-3d-box {
+    display: block !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: min(280px, 72vw) !important;
+    max-width: 280px !important;
+    margin: 0 auto 12px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .spread-composition[data-mode="paid-reading"][data-count="1"] .reading-toggle,
+  .spread-composition[data-mode="spread"][data-count="1"] .reading-toggle {
+    display: inline-flex !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    margin: 8px auto 12px !important;
+    z-index: 5 !important;
+  }
+
+  /* Action buttons: two rows, smaller */
+  .spread-modal-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 12px 0 8px !important;
+    flex-direction: unset !important;
+  }
+  .spread-modal-actions[hidden] {
+    display: none !important;
+  }
+  .spread-modal-actions .button {
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 0 10px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.08em !important;
+  }
+  .spread-modal[data-mode="spread"] .spread-modal-actions {
+    display: grid !important;
+    order: 2 !important;
+  }
+
+  /* Close (X): fixed in modal corner; hide when a card is zoomed */
+  .spread-modal .modal-close-btn,
+  .spread-modal[data-mode="spread"] .modal-close-btn,
+  .spread-modal[data-mode="browse"] .modal-close-btn {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    float: none !important;
+    z-index: 20 !important;
+  }
+  .spread-composition.has-card-zoom ~ .modal-close-btn,
+  .spread-modal:has(.has-card-zoom) .modal-close-btn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .spread-modal-head {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  /* Gallery / browse: keep card fixed in view while text scrolls */
+  .spread-modal[data-mode="browse"] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .spread-modal[data-mode="browse"] .spread-composition {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .spread-modal[data-mode="browse"] .slot-3d-box {
+    position: sticky !important;
+    top: 8px !important;
+    z-index: 5 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-height: min(58dvh, 420px) !important;
+  }
+  .spread-modal[data-mode="browse"] .pushup-card {
+    position: relative !important;
+    transform: none !important;
+    width: 100% !important;
   }
 }
 
@@ -6500,37 +6631,54 @@ if (deckBoostyOption) {
 
       if (!deckSection || !curtain) return;
       let visited = false, ready = false, started = false, finished = false;
+      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
       const cleanup = () => {
         if (finished) return;
         finished = true;
+        deckSection.classList.add('deck-reveal');
         deckSection.classList.remove('curtain-playing');
-        curtain.remove();
+        // Desktop: remove veil. Mobile: keep static gold title (not a curtain).
+        if (!isMobileCurtain) {
+          curtain.remove();
+        } else {
+          curtain.classList.add('curtain-static');
+          document.querySelector('#curtainSkip')?.remove();
+        }
         window.archetypesDeckReady = null;
+        requestAnimationFrame(() => {
+          try { window.dispatchEvent(new Event('resize')); } catch (_) {}
+        });
       };
       document.querySelector('#curtainSkip')?.addEventListener('click', cleanup);
-      const isMobileCurtain = window.matchMedia('(max-width: 760px)').matches;
       const begin = () => {
         if (finished || !visited || !ready || started) return;
         started = true;
+        // Mobile: no veil animation — static title only
+        if (isMobileCurtain) {
+          cleanup();
+          return;
+        }
         deckSection.classList.add('curtain-playing');
         curtain.addEventListener('animationend', (e) => {
           if (e.target === curtain && (e.animationName === 'curtain-veil-seq' || e.animationName === 'curtain-veil-seq-mobile')) cleanup();
         }, { once: true });
-        // Mobile: wait for slower sequence to finish (text first, then veil)
-        setTimeout(cleanup, isMobileCurtain ? 9800 : 7400);
+        setTimeout(cleanup, 7400);
       };
       window.archetypesDeckReady = () => { ready = true; begin(); };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) cleanup();
-      else if ('IntersectionObserver' in window) {
+      else if (isMobileCurtain) {
+        // Mobile: show title + deck immediately, no observer delay for veil
+        visited = true;
+        ready = true;
+        cleanup();
+      } else if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           if (entries[0].isIntersecting) {
             visited = true;
-            // On mobile start only when more of the section is on screen
-            if (isMobileCurtain && entries[0].intersectionRatio < 0.28) return;
             begin();
             observer.disconnect();
           }
-        }, { threshold: isMobileCurtain ? [0.28, 0.4, 0.55] : 0.12 });
+        }, { threshold: 0.12 });
         observer.observe(deckSection);
       } else {
         visited = true;
