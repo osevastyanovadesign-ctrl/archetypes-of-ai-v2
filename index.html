@@ -3969,12 +3969,13 @@ box-shadow:
 }
 
 .deck-wrap > .curtain-copy > .curtain-title {
-  font-size: clamp(32px, 8vw, 42px);
-  line-height: 1.05;
+  font-size: clamp(40px, 10vw, 52px);
+  line-height: 1.02;
   margin: 0;
   opacity: 1;
   background-position: 100% 0;
   animation: title-gold-shimmer 5s ease-in-out infinite alternate;
+  text-align: left;
 }
 
 .deck-wrap > .curtain-copy .curtain-skip {
@@ -4879,10 +4880,17 @@ box-shadow:
     gap: 8px !important;
   }
 
-  .deck-head .section-title {
-  font-size: clamp(28px, 7.5vw, 34px) !important;
-  line-height: 1.05 !important;
-  margin: 6px 0 0 !important;
+  .deck-head .eyebrow {
+  display: none !important;
+}
+
+.deck-head .section-title {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 400 !important;
+  letter-spacing: .02em !important;
+  text-align: left !important;
+  margin: 4px 0 0 !important;
 }
 
   .deck-head .section-intro {
