@@ -5030,6 +5030,83 @@ main > .personal { order: 8; }
   main > #deck { order: 3; }
 }
 
+/* KEY OF THE DAY — unified gold button with a soft moving sheen */
+.card-day-toggle {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 46px !important;
+  padding: 0 24px !important;
+  border: 1px solid #a88953 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(
+    115deg,
+    #927344 0%,
+    #a88953 28%,
+    #c4a66e 50%,
+    #a88953 72%,
+    #927344 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  color: #fffdf8 !important;
+  box-shadow: 0 4px 14px rgba(100,75,35,.14) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .09em !important;
+  transition: box-shadow .3s ease, transform .3s ease !important;
+  animation: card-day-gold-flow 7s ease-in-out infinite;
+}
+
+.card-day-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255,255,255,.25) 48%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: card-day-sheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.card-day-toggle span {
+  position: relative;
+  z-index: 1;
+}
+
+.card-day-toggle:hover {
+  color: #fff !important;
+  border-color: #927344 !important;
+  box-shadow: 0 6px 18px rgba(100,75,35,.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+.card-day-toggle:focus-visible {
+  outline: 2px solid #a88953 !important;
+  outline-offset: 4px !important;
+}
+
+@keyframes card-day-gold-flow {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+
+@keyframes card-day-sheen {
+  0%, 35% { transform: translateX(-120%); }
+  75%, 100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-day-toggle,
+  .card-day-toggle::before {
+    animation: none !important;
+  }
+}
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
@@ -8315,7 +8392,14 @@ function setupCardOfDay() {
 
       let renderer, scene, camera, cardGroup, root;
       try {
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+        renderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: true,
+  antialias: true,
+  powerPreference: 'low-power',
+  premultipliedAlpha: false
+});
+renderer.setClearColor(0x000000, 0);
         renderer.setClearColor(0x000000, 0);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.shadowMap.enabled = true;
