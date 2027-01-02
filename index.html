@@ -5008,6 +5008,28 @@ box-shadow:
     display: none !important;
   }
 }
+    
+/* ADAPTIVE ORDER OF MAIN SECTIONS */
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+main > #home { order: 1; }
+main > #deck { order: 2; }
+main > #card-of-day { order: 3; }
+main > #gallery { order: 4; }
+main > #directions { order: 5; }
+main > #about { order: 6; }
+main > #editions { order: 7; }
+main > .personal { order: 8; }
+
+/* Mobile: bring the Key of the Day before the deck */
+@media (max-width: 760px) {
+  main > #card-of-day { order: 2; }
+  main > #deck { order: 3; }
+}
+
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
