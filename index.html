@@ -296,23 +296,45 @@ a{-webkit-tap-highlight-color:transparent}
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    /* Soft masonry-like vertical offset — not a hard grid */
-    .gallery-card:nth-child(6n+1){ transform: translateY(0); }
-    .gallery-card:nth-child(6n+2){ transform: translateY(9px); }
-    .gallery-card:nth-child(6n+3){ transform: translateY(-7px); }
-    .gallery-card:nth-child(6n+4){ transform: translateY(5px); }
-    .gallery-card:nth-child(6n+5){ transform: translateY(-5px); }
-    .gallery-card:nth-child(6n+6){ transform: translateY(8px); }
-    @media (max-width: 760px) {
-      .gallery-card:nth-child(6n+1),
-.gallery-card:nth-child(6n+2),
-.gallery-card:nth-child(6n+3),
-.gallery-card:nth-child(6n+4),
-.gallery-card:nth-child(6n+5),
-.gallery-card:nth-child(6n+6){ transform: translateY(0); }
-      .gallery-card:nth-child(odd){ transform: translateY(0); }
-      .gallery-card:nth-child(even){ transform: translateY(6px); }
-    }
+   /* Soft masonry-like vertical offset — not a hard grid */
+.gallery-card:nth-child(6n+1){ transform: translateY(0); }
+.gallery-card:nth-child(6n+2){ transform: translateY(9px); }
+.gallery-card:nth-child(6n+3){ transform: translateY(-7px); }
+.gallery-card:nth-child(6n+4){ transform: translateY(5px); }
+.gallery-card:nth-child(6n+5){ transform: translateY(-5px); }
+.gallery-card:nth-child(6n+6){ transform: translateY(8px); }
+
+@media (max-width: 760px) {
+  .gallery-card:nth-child(6n+1),
+  .gallery-card:nth-child(6n+2),
+  .gallery-card:nth-child(6n+3),
+  .gallery-card:nth-child(6n+4),
+  .gallery-card:nth-child(6n+5),
+  .gallery-card:nth-child(6n+6) {
+    transform: translateY(0);
+  }
+
+  .gallery-card:nth-child(odd) {
+    transform: translateY(0);
+  }
+
+  .gallery-card:nth-child(even) {
+    transform: translateY(6px);
+  }
+}
+
+/* Mobile Hero — disable text animation for iOS artifact test */
+@media (max-width: 760px) {
+  .hero-copy .hero-kicker,
+  .hero-copy h1,
+  .hero-copy .hero-subtitle,
+  .hero-copy .hero-description {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
     .gallery-image{position:relative;aspect-ratio:9/16;border-radius:var(--card-radius-x) / var(--card-radius-y);background:#e8e0d4;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)) translateZ(var(--tz,0px)) scale(var(--sc,1));box-shadow:0 10px 22px rgba(47,37,22,.11),0 2px 6px rgba(47,37,22,.06);transition:transform .42s var(--ease-spring),box-shadow .42s var(--ease)}
     .gallery-card:hover .gallery-image,
 .gallery-card:focus-visible .gallery-image{--ty:-6px;--tz:12px;box-shadow:0 24px 44px rgba(47,37,22,.22),0 8px 16px rgba(47,37,22,.1)}
