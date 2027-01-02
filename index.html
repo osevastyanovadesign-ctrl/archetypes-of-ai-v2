@@ -9344,7 +9344,13 @@ openSpreadModal([...pickedCards], {
           baseLookAt = new THREE.Vector3();
           liveLookAt = new THREE.Vector3();
         }
-        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+        renderer = new THREE.WebGLRenderer({
+  alpha: true,
+  antialias: true,
+  powerPreference: 'low-power',
+  premultipliedAlpha: false
+});
+renderer.setClearColor(0x000000, 0);
         renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
