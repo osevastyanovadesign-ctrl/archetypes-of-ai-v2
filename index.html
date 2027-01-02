@@ -5189,6 +5189,14 @@ main > .personal { order: 8; }
     animation: none !important;
   }
 }
+    @supports (-webkit-touch-callout: none) {
+  @media (max-width: 760px) {
+    .topbar {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+}
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
