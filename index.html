@@ -4849,13 +4849,11 @@ box-shadow:
     margin-bottom: 12px !important;
   }
 
-  /* Keep the complete SEO text in HTML,
+    /* Show the complete hero text on mobile */
      but limit its visual height on mobile */
-  .hero-description {
-    display: -webkit-box !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 3 !important;
-    overflow: hidden !important;
+    .hero-description {
+    display: block !important;
+    overflow: visible !important;
     font-size: 12px !important;
     line-height: 1.55 !important;
     max-width: 100% !important;
