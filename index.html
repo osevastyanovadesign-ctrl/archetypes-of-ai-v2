@@ -961,6 +961,11 @@ a{-webkit-tap-highlight-color:transparent}
   height: 100vh;
   pointer-events: none;
   z-index: 1125;
+  visibility: hidden;
+}
+
+body:has(#spreadModal.open) .spread-modal-canvas{
+  visibility: visible;
 }
 /* Modal card FX layer — light dust only, no full-block shine */
 .modal-card-fx-layer{
