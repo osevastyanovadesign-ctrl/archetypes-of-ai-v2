@@ -7138,7 +7138,14 @@ document.addEventListener('click', (e) => {
       if (!canvas || !THREE) return null;
       if (!modalRenderer) {
         try {
-          modalRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+          modalRenderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: true,
+  antialias: true,
+  powerPreference: 'high-performance',
+  premultipliedAlpha: false
+});
+modalRenderer.setClearColor(0x000000, 0);
           modalRenderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
           modalRenderer.shadowMap.enabled = true;
           modalRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
