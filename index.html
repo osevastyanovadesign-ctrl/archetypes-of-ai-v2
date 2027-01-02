@@ -5206,6 +5206,20 @@ main > .personal { order: 8; }
     }
   }
 }
+    /* iPhone diagnostic — isolate Hero from surrounding layers */
+@media (max-width: 760px) {
+  #home.hero {
+    position: relative !important;
+    z-index: 10 !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+  }
+
+  #home.hero .hero-grid {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+}
 
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
