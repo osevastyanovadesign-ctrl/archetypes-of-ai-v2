@@ -4811,6 +4811,89 @@ box-shadow:
     height: 36px !important;
   }
 }
+    /* MOBILE — compact hero, real 3D deck first */
+@media (max-width: 760px) {
+
+  /* Compact hero */
+  .hero {
+    min-height: 0 !important;
+    padding: 88px 0 24px !important;
+    overflow: visible !important;
+  }
+
+  .hero-grid {
+    display: block !important;
+    gap: 0 !important;
+  }
+
+  .hero-art {
+    display: none !important;
+  }
+
+  .hero-kicker {
+    margin-bottom: 14px !important;
+    font-size: 9px !important;
+    letter-spacing: .14em !important;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(42px, 12vw, 58px) !important;
+    line-height: .95 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .hero-subtitle {
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+    letter-spacing: .12em !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Keep the complete SEO text in HTML,
+     but limit its visual height on mobile */
+  .hero-description {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    max-width: 100% !important;
+  }
+
+  .hero-description p {
+    margin-bottom: 0 !important;
+  }
+
+  .hero-copy .actions {
+    margin-top: 14px !important;
+    gap: 14px !important;
+  }
+
+  /* Bring the real deck closer to the hero */
+  .deck-section {
+    padding: 24px 0 44px !important;
+  }
+
+  .deck-head-shell {
+    margin-bottom: 14px !important;
+  }
+
+  .deck-head {
+    gap: 8px !important;
+  }
+
+  .deck-head .section-title {
+    font-size: clamp(34px, 9vw, 44px) !important;
+    line-height: 1 !important;
+    margin: 8px 0 0 !important;
+  }
+
+  .deck-head .section-intro {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+}
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
 </head>
