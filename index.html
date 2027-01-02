@@ -6064,6 +6064,7 @@ const DIRECTIONS = [
     let pointerParallax = { x: 0, y: 0, tx: 0, ty: 0 };
     let hovered = null, keyboardIndex = 0, toastTimer = 0, revealTimers = [], modalTimers = [];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobileLiftEase = window.matchMedia('(max-width: 760px)').matches ? 0.16 : 0.12;
 
     // -----------------------------------------------------------------------
     // Gold dust particles on cards (gallery hover, hero ambient, spread open)
@@ -8881,7 +8882,7 @@ openSpreadModal([...pickedCards], {
           m.quaternion.slerp(targetQuaternion, 0.088);
           const flipLift = isBrowseFocus ? Math.sin(flipAngle) * CARD.width * targetScale * 0.42 : 0;
           const targetY = d.home.y + targetLift + flipLift;
-          m.position.y += (targetY - m.position.y) * 0.12;
+          m.position.y += (targetY - m.position.y) * mobileLiftEase;
           m.scale.setScalar(m.scale.x + (targetScale - m.scale.x) * 0.09);
 
           if (Math.abs(m.position.x - targetX) + Math.abs(m.position.y - targetY) + Math.abs(m.position.z - targetZ) + m.quaternion.angleTo(targetQuaternion) + Math.abs(m.scale.x - targetScale) > 0.003 || d.born) {
