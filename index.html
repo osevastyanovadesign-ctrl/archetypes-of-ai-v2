@@ -7622,30 +7622,22 @@ modalRenderer.setClearColor(0x000000, 0);
       const multiReading = isReadingLayout && count > 1;
 
       function freeCardBodyHtml(c) {
-        const parts = [];
-        parts.push(`<div class="pushup-meta">${escapeHtml(subtitleOf(c))}</div>`);
-        parts.push(`<h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>`);
-        const body = [];
-        if (voiceOf(c)) {
-          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardVoiceLabel'))}</div><p>${escapeHtml(voiceOf(c))}</p></div>`);
-        }
-        if (manifestoOf(c)) {
-          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardManifestoLabel'))}</div><p>${escapeHtml(manifestoOf(c))}</p></div>`);
-        }
-        if (meaningOf(c)) {
-          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardMeaningLabel'))}</div><p>${escapeHtml(meaningOf(c))}</p></div>`);
-        }
-        if (questionOf(c)) {
-          body.push(`<div class="pushup-question"><div class="pushup-question-label">${escapeHtml(t('cardQuestionLabel'))}</div><p>${escapeHtml(questionOf(c))}</p></div>`);
-        }
-        if (!manifestoOf(c) && !meaningOf(c) && descOf(c)) {
-          body.push(`<p class="pushup-text">${escapeHtml(descOf(c))}</p>`);
-        }
-        if (body.length) {
-          parts.push(`<div class="reading-body">${body.join('')}</div>`);
-        }
-        return parts.join('');
-      }
+  const placeholder = lang === 'ru'
+    ? 'Создаём толкование выбранной карты…'
+    : 'Creating your card interpretation…';
+
+  return `
+    <div class="pushup-meta">
+      ${lang === 'ru' ? 'КЛЮЧ КАРТЫ' : 'CARD INTERPRETATION'}
+    </div>
+
+    <h3 class="pushup-title">${escapeHtml(nameOf(c))}</h3>
+
+    <div class="reading-body" data-generated-reading>
+      <p class="pushup-text">${placeholder}</p>
+    </div>
+  `;
+}
 
       function paidOneCardBodyHtml() {
   const q = verifiedPaidOrder?.question
