@@ -6396,9 +6396,19 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     }
 
     const LINKS = {
-      ru: { boosty: 'https://boosty.to', personalReading: 'https://boosty.to', buyDeck: 'https://boosty.to' },
-      en: { boosty: 'https://boosty.to', personalReading: 'https://boosty.to', buyDeck: 'https://boosty.to' }
-    };
+  ru: {
+    boosty: 'https://boosty.to',
+    subscription: 'https://app.lava.top/products/88f62f7e-0c4b-4eaa-b8f5-d18b8d59cf82',
+    personalReading: 'https://boosty.to',
+    buyDeck: 'https://boosty.to'
+  },
+  en: {
+    boosty: 'https://boosty.to',
+    subscription: 'https://app.lava.top/products/1c735ad7-937b-43e1-bea0-06296530db64',
+    personalReading: 'https://boosty.to',
+    buyDeck: 'https://boosty.to'
+  }
+};
     
 
     
@@ -7308,6 +7318,13 @@ document.addEventListener('click', (e) => {
 
   if (boostyTrigger) {
     e.preventDefault();
+
+    if (boostyTrigger.dataset.boostyOpen === 'subscribe') {
+      const url = (LINKS[lang] || LINKS.ru).subscription;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     openBoostyModal();
   }
 });
