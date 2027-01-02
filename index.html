@@ -954,17 +954,23 @@ a{-webkit-tap-highlight-color:transparent}
   }
 }
 
-.spread-modal-canvas{
+.spread-modal-canvas {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
   pointer-events: none;
   z-index: 1125;
   visibility: hidden;
+  background: transparent !important;
 }
 
-body:has(#spreadModal.open) .spread-modal-canvas{
+body:has(#spreadModal.open) .spread-modal-canvas {
+  width: 100vw;
+  height: 100vh;
+  opacity: 1;
   visibility: visible;
 }
 /* Modal card FX layer — light dust only, no full-block shine */
@@ -7912,11 +7918,24 @@ if (paidSpreadToggle) {
       modalTimers.forEach((id) => clearTimeout(id));
       modalTimers = [];
       modalOpen = false;
-      if (modalRaf) {
-        cancelAnimationFrame(modalRaf);
-        modalRaf = 0;
-      }
-      $('#spreadModal')?.classList.remove('open');
+
+if (modalRaf) {
+  cancelAnimationFrame(modalRaf);
+  modalRaf = 0;
+}
+
+// Clear the WebGL canvas and release its screen-sized buffer
+if (modalRenderer) {
+  try {
+    modalRenderer.setScissorTest(false);
+    modalRenderer.clear(true, true, true);
+    modalRenderer.setSize(1, 1, false);
+  } catch (err) {
+    console.warn('Could not reset modal WebGL canvas', err);
+  }
+}
+
+$('#spreadModal')?.classList.remove('open');
       clearModalCardFx();
       if (modalScene) {
         modalSlots.forEach((s) => modalScene.remove(s.mesh.root));
