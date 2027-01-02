@@ -4920,7 +4920,83 @@ box-shadow:
     font-weight: 400 !important;
     letter-spacing: 0 !important;
   }
+}
+    /* =========================================================
+   SITE-WIDE BUTTON SYSTEM
+   Unified warm sand & gold palette
+   Spread modal keeps its existing styling
+   ========================================================= */
 
+/* Main actions */
+.button:not(.secondary) {
+  background: #a88953 !important;
+  border-color: #a88953 !important;
+  color: #fffdf8 !important;
+  box-shadow: 0 4px 14px rgba(100,75,35,.14) !important;
+}
+
+.button:not(.secondary):hover {
+  background: #927344 !important;
+  border-color: #927344 !important;
+  color: #ffffff !important;
+}
+
+/* Secondary actions */
+.button.secondary {
+  background: #f7f2e9 !important;
+  border: 1px solid #c5ad83 !important;
+  color: #59472d !important;
+  box-shadow: 0 3px 12px rgba(80,62,35,.07) !important;
+}
+
+.button.secondary:hover {
+  background: #eee3d1 !important;
+  border-color: #a88953 !important;
+  color: #40311e !important;
+}
+
+/* Deck mode selectors */
+.mode-button {
+  border: 1px solid #c5ad83 !important;
+  background: #f7f2e9 !important;
+  color: #59472d !important;
+}
+
+.mode-button.active {
+  border-color: #a88953 !important;
+  background: #e6ddce !important;
+  color: #473e30 !important;
+  font-weight: 600 !important;
+}
+
+/* Small utility buttons */
+.preview-dock button,
+.clear-button {
+  border-color: #c5ad83 !important;
+  background: #f7f2e9 !important;
+  color: #59472d !important;
+}
+
+.preview-dock button:hover,
+.clear-button:hover {
+  border-color: #a88953 !important;
+  background: #eee3d1 !important;
+  color: #40311e !important;
+}
+
+/* Disabled state */
+.button:disabled,
+.mode-button:disabled {
+  opacity: .42 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+/* Keyboard focus */
+.button:focus-visible,
+.mode-button:focus-visible {
+  outline: 2px solid #a88953 !important;
+  outline-offset: 3px !important;
 }
   </style>
   <script>try{history.scrollRestoration='manual';if(localStorage.getItem('archetypes-ai-language')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en-pending')}}catch{}</script>
