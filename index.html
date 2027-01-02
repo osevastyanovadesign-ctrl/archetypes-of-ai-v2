@@ -4926,32 +4926,91 @@ box-shadow:
     letter-spacing: 0 !important;
   }
 }
-    /* =========================================================
+   
+/* =========================================================
    SITE-WIDE BUTTON SYSTEM
-   Unified warm sand & gold palette
-   Spread modal keeps its existing styling
+   Unified gold buttons with a subtle moving sheen
    ========================================================= */
 
-/* Main actions */
-.button:not(.secondary) {
-  background: #a88953 !important;
-  border-color: #a88953 !important;
+/* All primary gold buttons */
+.button:not(.secondary),
+.spread-modal #spreadOrderReadingBtn,
+.card-day-toggle {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #a88953 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(
+    115deg,
+    #927344 0%,
+    #a88953 28%,
+    #c4a66e 50%,
+    #a88953 72%,
+    #927344 100%
+  ) !important;
+  background-size: 220% 100% !important;
+  background-position: 100% 0;
   color: #fffdf8 !important;
   box-shadow: 0 4px 14px rgba(100,75,35,.14) !important;
+  animation: gold-button-flow 8s ease-in-out infinite;
+  transition: box-shadow .3s ease, transform .3s ease !important;
 }
 
-.button:not(.secondary):hover {
-  background: #927344 !important;
+/* Soft light passing over the gold surface */
+.button:not(.secondary)::before,
+.spread-modal #spreadOrderReadingBtn::before,
+.card-day-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255,255,255,.25) 48%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: gold-button-sheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Hover */
+.button:not(.secondary):hover,
+.spread-modal #spreadOrderReadingBtn:hover,
+.card-day-toggle:hover {
+  background: linear-gradient(
+    115deg,
+    #927344 0%,
+    #a88953 28%,
+    #c4a66e 50%,
+    #a88953 72%,
+    #927344 100%
+  ) !important;
+  background-size: 220% 100% !important;
   border-color: #927344 !important;
   color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(100,75,35,.2) !important;
+  transform: translateY(-1px);
 }
 
-/* Secondary actions */
+/* Key of the Day — keep its position and typography */
+.card-day-toggle {
+  min-height: 44px !important;
+  padding: 0 18px !important;
+  font: 500 12px/1.2 'Manrope', Arial, sans-serif !important;
+  letter-spacing: .08em !important;
+}
+
+/* Secondary actions remain calm sand */
 .button.secondary {
   background: #f7f2e9 !important;
   border: 1px solid #c5ad83 !important;
   color: #59472d !important;
   box-shadow: 0 3px 12px rgba(80,62,35,.07) !important;
+  animation: none !important;
 }
 
 .button.secondary:hover {
@@ -4989,26 +5048,50 @@ box-shadow:
   color: #40311e !important;
 }
 
+/* Animation */
+@keyframes gold-button-flow {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+
+@keyframes gold-button-sheen {
+  0%, 35% { transform: translateX(-120%); }
+  75%, 100% { transform: translateX(120%); }
+}
+
 /* Disabled state */
 .button:disabled,
 .mode-button:disabled {
   opacity: .42 !important;
   cursor: not-allowed !important;
   box-shadow: none !important;
+  animation: none !important;
+}
+
+.button:disabled::before {
+  display: none !important;
 }
 
 /* Keyboard focus */
 .button:focus-visible,
-.mode-button:focus-visible {
+.mode-button:focus-visible,
+.card-day-toggle:focus-visible {
   outline: 2px solid #a88953 !important;
   outline-offset: 3px !important;
 }
-    @media (max-width: 760px) {
-  #spreadCloseBtn {
-    display: none !important;
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .button:not(.secondary),
+  .spread-modal #spreadOrderReadingBtn,
+  .card-day-toggle,
+  .button:not(.secondary)::before,
+  .spread-modal #spreadOrderReadingBtn::before,
+  .card-day-toggle::before {
+    animation: none !important;
   }
 }
-    
+
 /* ADAPTIVE ORDER OF MAIN SECTIONS */
 main {
   display: flex;
